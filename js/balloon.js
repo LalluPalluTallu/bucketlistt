@@ -29,10 +29,13 @@ const factsEl = $("#facts");
 const factEls = FACTS.map((f, i) => {
   const d = document.createElement("div");
   d.className = "fact " + (i % 2 === 0 ? "r" : "l");
-  d.innerHTML = '<p class="fn mono">FACT ' + String(i + 1).padStart(2, "0") + ' / ' + String(FACTS.length).padStart(2, "0") + '</p>' +
-    '<h3></h3><p></p><a target="_blank" rel="noopener"></a>';
-  d.querySelector("h3").textContent = f.h;
-  d.querySelector("p:not(.fn)").textContent = f.t;
+  const n = String(i + 1).padStart(2, "0");
+  d.innerHTML = '<span class="f-num" aria-hidden="true">' + n + '</span>' +
+    '<p class="fn mono">FACT ' + n + ' / ' + String(FACTS.length).padStart(2, "0") + '</p>' +
+    '<h3 class="fh"></h3><p class="ft"></p><a target="_blank" rel="noopener"></a>' +
+    '<i class="streak" style="--t:18%"></i><i class="streak" style="--t:52%;--d:.05s"></i><i class="streak" style="--t:84%;--d:.1s"></i>';
+  const h = d.querySelector("h3"); h.textContent = f.h; h.dataset.text = f.h;
+  d.querySelector(".ft").textContent = f.t;
   const a = d.querySelector("a"); a.href = f.src; a.textContent = "Source: " + f.by + " ↗";
   factsEl.appendChild(d);
   return d;

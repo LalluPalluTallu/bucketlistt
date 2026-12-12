@@ -502,6 +502,10 @@ function start() {
     const pop = clamp((heroT - 0.45) / 0.55, 0, 1);
     const exit = clamp(passT * 1.5, 0, 1);
     const R = narrow ? 2.7 : 3.4;
+    // Spiral staircase: every card sits one level below the one before it, and as you scroll the
+    // spiral turns and climbs, so the next card rises up into the front spot.
+    const DY = narrow ? 0.95 : 1.25;
+    const turned = -ring / (TAU / N);                // how far the spiral has turned, in cards
     let frontHit = null;
     if (pointerActive && !narrow) frontHit = hit(pointer.x, pointer.y);
     for (let i = 0; i < N; i++) {
@@ -510,8 +514,10 @@ function start() {
       const a = i * (TAU / N) + ring;
       const front = (Math.cos(a) + 1) / 2;
       const bob = reduce ? 0 : Math.sin(time * 0.8 + i * 1.9) * 0.07;
-      c.position.set(Math.sin(a) * (R + exit * 3), (i % 2 ? 0.25 : -0.2) + bob - (1 - stag) * 1.5 + exit * 1.5, Math.cos(a) * (R + exit * 3));
+      const lvl = -(i - turned) * DY;                // front card at 0, earlier ones above, later ones below
+      c.position.set(Math.sin(a) * (R + exit * 3), lvl + bob - (1 - stag) * 1.5 + exit * 1.5, Math.cos(a) * (R + exit * 3));
       c.lookAt(camera.position);
+      c.rotateY(Math.atan2(Math.sin(a), Math.cos(a)) * 0.55);   // side cards angle round the spiral instead of facing you flat
       const sc = stag <= 0 ? 0 : easeOutBack(stag) * (0.78 + 0.32 * Math.pow(front, 3));
       c.scale.setScalar(Math.max(sc, 0.0001));
       // Glitch decays; the front card gets a small random glitch now and then.
