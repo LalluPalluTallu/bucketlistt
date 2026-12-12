@@ -1,8 +1,8 @@
-// bungee.js: hype page for bungee.
-// The homepage rope hangs behind the page. At the top, a "living photo" (a CC0 photo split into layers
-// that move on their own: river flows, leaves sway, jumper swings, dust floats) loops until you scroll;
-// then it gets sucked into the rope, the rope braids tight and flashes, and the facts glitch in as the
-// camera travels down the rope. Then Guess the Damage (plays wow.mp3), Book now, and 4 floating videos.
+// bungee.js: hype page for bungee (same build as the bungee page).
+// The homepage rope hangs behind the page. At the top a landscape bungee video loops until you scroll;
+// then the playing video gets sucked into the rope, the rope braids tight and flashes, and the facts
+// glitch in as the camera travels down the rope. Then Guess the Damage (plays wow.mp3), 4 floating
+// videos, and Book now.
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
@@ -55,21 +55,9 @@ function showFact(i) {
   if (i >= 0) { const el = factEls[i]; el.classList.remove("out"); void el.offsetWidth; el.classList.add("on"); track("fact_" + (i + 1) + "_bungee"); }
 }
 
-/* ---------- Headline letters ---------- */
-const leap = $("#leap");
-const chars = [];
-leap.querySelectorAll(".leap-line").forEach((line) => {
-  const txt = line.textContent; line.textContent = "";
-  [...txt].forEach((c, i) => {
-    const s = document.createElement("span"); s.className = "ch"; s.textContent = c === " " ? " " : c;
-    s.dataset.k = (i - (txt.length - 1) / 2) / ((txt.length - 1) / 2); // -1 … 1 from centre
-    line.appendChild(s); chars.push(s);
-  });
-});
-
 /* ---------- Guess the Damage ---------- */
-const bungee = (typeof ACTIVITIES !== "undefined" && ACTIVITIES.find((a) => a.id === "bungee")) || { priceFrom: 3600 };
-const PRICE = bungee.priceFrom || 3600;
+const act = (typeof ACTIVITIES !== "undefined" && ACTIVITIES.find((a) => a.id === "bungee")) || {};
+const PRICE = act.priceFrom || 3600;
 const fmt = (n) => "₹" + n.toLocaleString("en-IN");
 const wow = new Audio("assets/bungee/wow.mp3"); wow.preload = "auto";
 const guess = $("#guess"), guessVal = $("#guessVal");
@@ -408,22 +396,18 @@ function init3D() {
 
 
 
-  /* ---------- Living photo ---------- */
-  // Layers cut from the CC0 photo: background (jumper painted out), jumper + cord cut-out, and an
-  // effects map (red = water, green = leaves). Each moves on its own so the still photo feels filmed.
-  const mgr = new THREE.LoadingManager();
-  mgr.onProgress = (u, l, t) => setLoad(l / t * .95);
-  const tl = new THREE.TextureLoader(mgr);
-  const tex = (url, srgb = true) => { const t = tl.load(url); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; };
-  const tBg = tex("assets/bungee/hero/bg.jpg"), tFg = tex("assets/bungee/hero/fg.webp"), tFx = tex("assets/bungee/hero/fx.png", false);
-  // where the cut-out sits inside the 1920×1280 photo (pixels → 0…1, y down)
-  const FG = [110 / 1920, -8 / 1280, 1015 / 1920, 1197 / 1280];
-  const ZP = 1.6;                                            // photo plane sits just in front of the rope
+  /* ---------- Hero video ---------- */
+  // The landscape video plays (muted, looping) on a 3D plane fitted to #heroFrame, so it can bend and
+  // get swallowed by the rope while it keeps playing.
+  const vid = $("#heroVideo");
+  const vtex = new THREE.VideoTexture(vid);
+  vtex.colorSpace = THREE.SRGBColorSpace; vtex.minFilter = THREE.LinearFilter; vtex.generateMipmaps = false;
+  const ZP = 1.6;                                            // video plane sits just in front of the rope
   const photoU = {
-    tBg: { value: tBg }, tFg: { value: tFg }, tFx: { value: tFx },
-    uFg: { value: new THREE.Vector4(...FG) }, uTime: { value: 0 }, uSuck: { value: 0 },
+    tVid: { value: vtex }, uVA: { value: 16 / 9 }, uTime: { value: 0 }, uSuck: { value: 0 },
     uSize: { value: new THREE.Vector2(1, 1) }, uCenter: { value: new THREE.Vector2() }, uPx: { value: new THREE.Vector2(1, 1) },
-    uPar: { value: new THREE.Vector2() }, uZ: { value: ZP }, uGain: { value: 1.32 },
+    uPar: { value: new THREE.Vector2() }, uZ: { value: ZP }, uRad: { value: frameEl.classList.contains("wide") ? 0 : 22 },
+    uCon: { value: 1.22 }, uSat: { value: 1.18 }, uSharp: { value: 0.7 }, uGain: { value: 0.95 },
   };
   const photo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, mobile ? 90 : 160, mobile ? 110 : 100), new THREE.ShaderMaterial({
     uniforms: photoU, transparent: true, depthWrite: false, side: THREE.DoubleSide,
@@ -443,73 +427,34 @@ function init3D() {
         vec3 q;
         q.x = s * r * cos(phi);
         q.z = mix(0.0, -uZ, k) + s * r * sin(phi) * 0.9;
-        q.y = mix(p.y, p.y * 0.55 - 3.0 * k, k);                            // and gets pulled down into it
+        q.y = mix(p.y, p.y * 0.55 - 3.0 * k, k);                           // and gets pulled down into it
         vK = k;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(q, 1.0);
       }`,
     fragmentShader: /* glsl */`
-      uniform sampler2D tBg, tFg, tFx; uniform vec4 uFg; uniform vec2 uPx, uPar; uniform float uTime, uSuck, uGain;
+      uniform sampler2D tVid; uniform vec2 uPx, uPar; uniform float uTime, uSuck, uGain, uVA, uRad, uCon, uSat, uSharp;
       varying vec2 vUv; varying float vK;
-      const float IMG = 1.5;                                               // photo is 3:2
       float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-      float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-        return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
-      vec3 bgAt(vec2 u) { return texture2D(tBg, vec2(u.x, 1.0 - u.y)).rgb; }
-      // frame uv → photo uv (y down), "cover" fit around a focus point, with zoom
-      vec2 cover(vec2 uv, vec2 focus, float zoom) {
-        float a = uPx.x / uPx.y;
-        vec2 sc = a > IMG ? vec2(1.0, IMG / a) : vec2(a / IMG, 1.0);
-        vec2 hw = sc / zoom * 0.5;
-        focus = clamp(focus, hw, 1.0 - hw);
-        return focus + (vec2(uv.x, 1.0 - uv.y) - 0.5) * sc / zoom;
-      }
       float sdBox(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
       void main() {
-        float t = uTime;
-        float zoom = 1.04 + 0.025 * sin(t * 0.21);                         // slow drone push-in and back
-        vec2 drift = vec2(sin(t * 0.13), cos(t * 0.17)) * 0.006 + uPar * 0.012;
-        vec2 focus = vec2(0.42, 0.42);
-        // background: leaves sway, river flows
-        vec2 ub = cover(vUv, focus + drift * 0.55, zoom);
-        vec4 fx = texture2D(tFx, vec2(ub.x, 1.0 - ub.y));
-        ub += fx.g * 0.0022 * vec2(sin(t * 1.7 + ub.y * 60.0), cos(t * 1.3 + ub.x * 50.0));
-        vec2 dir = vec2(0.012, 0.004);
-        float p1 = fract(t * 0.07), p2 = fract(t * 0.07 + 0.5);
-        vec2 n = vec2(vn(ub * 34.0 + t * 0.25), vn(ub * 34.0 + 9.0 - t * 0.25)) - 0.5;
-        vec3 c1 = bgAt(ub + (dir * p1 + n * 0.004) * fx.r), c2 = bgAt(ub + (dir * p2 + n * 0.004) * fx.r);
-        vec3 col = mix(c1, c2, abs(1.0 - 2.0 * p1));
-        float spark = pow(vn(ub * vec2(320.0, 170.0) + vec2(t * 1.6, t * 0.3)), 40.0) * fx.r;
-        col += spark * 0.6;
-        // jumper layer: more parallax (closer), swings a touch on the cord, breathes with the bounce
-        vec2 uf = cover(vUv, focus + drift * 1.5, zoom);
-        vec2 piv = vec2(0.6, -0.35);
-        float ang = 0.014 * sin(t * 0.85) + 0.006 * sin(t * 2.1);
-        vec2 rel = uf - piv; rel = mat2(cos(ang), sin(ang), -sin(ang), cos(ang)) * rel;
-        rel /= 1.0 + 0.01 * sin(t * 1.6);
-        uf = piv + rel;
-        vec2 fu = (uf - uFg.xy) / uFg.zw;
-        if (fu.x > 0.0 && fu.x < 1.0 && fu.y > 0.0 && fu.y < 1.0) {
-          vec4 f = texture2D(tFg, vec2(fu.x, 1.0 - fu.y));
-          col = mix(col, f.rgb, f.a);
-        }
-        // light: warm sun leaking from the top right, floating dust, vignette, grain
         float a = uPx.x / uPx.y;
-        vec2 sv = (vUv - vec2(0.95, 1.08)) * vec2(a, 1.0);
-        col += vec3(1.0, 0.78, 0.45) * exp(-length(sv) * 2.6) * (0.32 + 0.06 * sin(t * 0.7));
-        for (int L = 0; L < 3; L++) {
-          float fl = float(L);
-          vec2 g = vUv * vec2(a, 1.0) * (9.0 + fl * 6.0) + vec2(-t * (0.12 + fl * 0.07), t * (0.05 + fl * 0.03));
-          vec2 id = floor(g), fp = fract(g) - 0.5;
-          vec2 o = vec2(h21(id), h21(id + 3.1)) - 0.5;
-          float on = step(0.9, h21(id + 7.7));
-          col += vec3(1.0, 0.93, 0.8) * on * smoothstep(0.045 - fl * 0.01, 0.0, length(fp - o * 0.7)) * (0.25 + 0.2 * sin(t * 2.0 + id.x));
-        }
+        vec2 sc = a > uVA ? vec2(1.0, uVA / a) : vec2(a / uVA, 1.0);          // "cover" fit
+        float zoom = 1.03 + 0.012 * sin(uTime * 0.2);
+        vec2 uv = 0.5 + (vUv - 0.5) * sc / zoom + uPar * 0.008;
+        // Grade: sharpen, then saturation and an S-curve for contrast, so the footage reads crisp and punchy
+        vec2 tx = 1.0 / vec2(1920.0, 1080.0);
+        vec3 c0 = texture2D(tVid, uv).rgb;
+        vec3 bl = (texture2D(tVid, uv + vec2(tx.x, 0.0)).rgb + texture2D(tVid, uv - vec2(tx.x, 0.0)).rgb
+                 + texture2D(tVid, uv + vec2(0.0, tx.y)).rgb + texture2D(tVid, uv - vec2(0.0, tx.y)).rgb) * 0.25;
+        vec3 col = clamp(c0 + (c0 - bl) * uSharp, 0.0, 1.0);
+        col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, uSat);
+        col = clamp((col - 0.5) * uCon + 0.5, 0.0, 1.0);
+        col = mix(col, col * col * (3.0 - 2.0 * col), 0.45);
         col *= uGain;
-        col *= mix(1.0, 0.72, smoothstep(0.45, 0.95, length((vUv - 0.5) * vec2(1.0, 1.15))));
-        col += (h21(vUv * uPx + fract(t) * 100.0) - 0.5) * 0.035;
-        // sucked in: turns into hot red light as it disappears into the rope
-        col = mix(col, vec3(1.6, 0.32, 0.16), smoothstep(0.25, 0.85, vK));
-        float alpha = 1.0 - smoothstep(-1.0, 1.0, sdBox((vUv - 0.5) * uPx, uPx * 0.5, 22.0 * (1.0 - uSuck)));
+        col *= mix(1.0, 0.85, smoothstep(0.55, 1.0, length((vUv - 0.5) * vec2(1.0, 1.15))));
+        col += (h21(vUv * uPx + fract(uTime) * 100.0) - 0.5) * 0.015;
+        col = mix(col, vec3(1.6, 0.32, 0.16), smoothstep(0.25, 0.85, vK));  // turns to hot light as it goes in
+        float alpha = 1.0 - smoothstep(-1.0, 1.0, sdBox((vUv - 0.5) * uPx, uPx * 0.5, uRad * (1.0 - uSuck)));
         alpha *= 1.0 - smoothstep(0.7, 1.0, vK);
         if (alpha < 0.005) discard;
         gl_FragColor = vec4(col, alpha);
@@ -608,9 +553,8 @@ function init3D() {
 
     // text
     cue.style.visibility = p > 0.025 ? "hidden" : "visible";
-    const spreadTxt = smooth(0.04, 0.2, p);
-    leap.style.opacity = (1 - smooth(0.12, 0.22, p)).toFixed(3);
-    for (const ch of chars) { const kk = +ch.dataset.k; ch.style.transform = "translate(" + (kk * spreadTxt * 60).toFixed(2) + "vw," + (Math.abs(kk) * spreadTxt * -8).toFixed(2) + "vh) rotate(" + (kk * spreadTxt * 25).toFixed(1) + "deg)"; }
+    if (photo.visible && vid.paused) vid.play().catch(() => {});
+    if (!photo.visible && !vid.paused) vid.pause();
     const fi = Math.floor((p - 0.34) / (0.6 / FACTS.length));   // the facts share p = .34 … .94
     showFact(p >= 0.34 && fi < FACTS.length ? fi : -1);
 
@@ -626,5 +570,15 @@ function init3D() {
     composer.render();
   }
 
-  mgr.onLoad = () => { resize(); hideLoader(); requestAnimationFrame(frame); };
+  let started = false;
+  function go() {
+    if (started) return; started = true;
+    if (vid.videoWidth) photoU.uVA.value = vid.videoWidth / vid.videoHeight;
+    resize(); hideLoader(); requestAnimationFrame(frame);
+  }
+  vid.addEventListener("loadeddata", go);
+  vid.addEventListener("progress", () => { try { if (vid.duration) setLoad(vid.buffered.end(0) / vid.duration); } catch (e) {} });
+  vid.play().catch(() => {});
+  if (vid.readyState >= 2) go();
+  setTimeout(go, 9000);                                     // never keep people stuck on the loader
 }

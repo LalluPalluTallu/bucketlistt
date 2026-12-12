@@ -55,8 +55,15 @@ Then open http://localhost:5173 (opening `index.html` directly also works, but s
 
 - `assets/bungee/hero/`: “Victoria Bungee jumping” by Poni Abraham (Wikimedia Commons, CC0), split into layers (background, jumper cut-out, water/leaf map) for the moving hero.
 - `assets/bungee/real/`: the 4 jump videos supplied by the team. `assets/bungee/wow.mp3`: sound supplied by the team.
-- `assets/paragliding/`: hero video and the 4 paragliding videos supplied by the team (`paragliding.html`). Price from bucketlistt.com/paragliding (Mussoorie short fly, ₹1,500).
-- `assets/zipline/`: hero video and the 4 zipline videos supplied by the team (`zipline.html`). Price from bucketlistt.com/zipline (Zipline over Ganga 800 m, ₹1,900).
-- `assets/rafting/`: hero video and the 4 rafting videos supplied by the team (`rafting.html`). Price from bucketlistt.com/river-rafting (16 km with video, ₹1,250).
-- `assets/balloon/`: hero video and the 4 flight videos supplied by the team (`balloon.html`). Price from bucketlistt.com/hot-air-balloon (₹17,000, Indian adult).
+- `assets/paragliding/`: the 4 paragliding videos supplied by the team (hero video credited below) (`paragliding.html`). Price from bucketlistt.com/paragliding (Mussoorie short fly, ₹1,500).
+- `assets/zipline/`: the 4 zipline videos supplied by the team (hero video credited below) (`zipline.html`). Price from bucketlistt.com/zipline (Zipline over Ganga 800 m, ₹1,900).
+- `assets/rafting/`: the 4 rafting videos supplied by the team (hero video credited below) (`rafting.html`). Price from bucketlistt.com/river-rafting (16 km with video, ₹1,250).
+- `assets/balloon/`: the 4 flight videos supplied by the team (hero video credited below) (`balloon.html`). Price from bucketlistt.com/hot-air-balloon (₹17,000, Indian adult).
 - `assets/bungee/bungee-jump.mp4`: our own bungee video (audio removed).
+
+### Top (hero) videos, from Wikimedia Commons
+- `assets/bungee/hero.mp4`: “Bungeesprung von der Jauntalbrücke” by Daniel Haas, CC BY 3.0, trimmed.
+- `assets/rafting/hero.mp4`: “Rogue River rafting (22529644830)” by BLM Oregon & Washington, public domain, trimmed.
+- `assets/balloon/hero.mp4`: “Cappadocia 4K - TURKEY” by Yasin İlcebay, CC BY 3.0, trimmed and cropped.
+- `assets/paragliding/hero.mp4`: “Paragliding above Madeira Portugal as viewed from FPV drone” by SE FPV, CC BY 3.0, trimmed.
+- `assets/zipline/hero.mp4`: “1500 m zipline la Vallee des Couleurs Mauritius” by Matt Redfern, CC BY 3.0, trimmed.

@@ -9,12 +9,12 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Let go. Fall free. Bungee in Rishikesh.">
   <meta property="og:description" content="Scroll to jump, then guess what it costs.">
-  <meta property="og:image" content="https://lallupallutallu.github.io/bucketlistt/assets/bungee/hero/photo.jpg">
+  <meta property="og:image" content="https://lallupallutallu.github.io/bucketlistt/assets/bungee/hero.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/bungee.css?v=9">
+  <link rel="stylesheet" href="css/bungee.css?v=10">
 
   <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free). Visitors never log in. -->
   <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -46,15 +46,12 @@
     <section class="story" id="story" aria-label="Bungee jump, scroll to jump">
       <div class="stage" id="stage">
         <!-- Where the photo sits (the 3D photo is sized to this box; the <img> is only for no-3D) -->
-        <div class="hero-frame" id="heroFrame">
-          <img class="hero-still" src="assets/bungee/hero/photo.jpg" alt="A jumper dives head-first over a jungle river on a blue bungee cord">
+        <h1 class="sr-only">Bungee jumping in Rishikesh</h1>
+        <!-- Where the video sits (the 3D video plane is sized to this box; the <video> feeds it) -->
+        <div class="hero-frame wide" id="heroFrame">
+          <video class="hero-vid" id="heroVideo" src="assets/bungee/hero.mp4" poster="assets/bungee/hero.jpg" muted playsinline loop autoplay preload="auto" aria-label="A bungee jumper bounces on the cord above a green river as a raft comes to pick them up"></video>
         </div>
-
-        <h1 class="leap" id="leap" aria-label="Let go. Fall free.">
-          <span class="leap-line" data-line="0">LET GO.</span>
-          <span class="leap-line" data-line="1">FALL FREE.</span>
-        </h1>
-        <p class="mono scroll-cue" id="scrollCue">SCROLL TO JUMP ↓</p>
+        <p class="mono scroll-cue" id="scrollCue">SCROLL ↓</p>
 
         <!-- Fact cards (filled from js/bungee.js), they glitch in right, left, right… -->
         <div class="facts" id="facts" aria-live="polite"></div>
@@ -120,11 +117,11 @@
   <footer class="footer">
     <p class="foot-tag">#TheNextBet · upGrad School of Technology × upStart Labs</p>
     <p>An independent hackathon project by GOD'S FAVOURITE, built for bucketlistt. Not the official Bucketlistt website.</p>
-    <p class="credits">Top photo: “Victoria Bungee jumping” by Poni Abraham, Wikimedia Commons, CC0. Facts sources: <span id="factSources"></span></p>
+    <p class="credits">Top video: <a href="https://commons.wikimedia.org/wiki/File:Bungeesprung_von_der_Jauntalbruecke.webm" target="_blank" rel="noopener">“Bungeesprung von der Jauntalbrücke”</a> by Daniel Haas, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, trimmed. Jump videos supplied by the team. Facts sources: <span id="factSources"></span></p>
   </footer>
 
   <script src="js/data.js?v=6"></script>
   <script src="js/track.js"></script>
-  <script type="module" src="js/bungee.js?v=25"></script>
+  <script type="module" src="js/bungee.js?v=30"></script>
 </body>
 </html>

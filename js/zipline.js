@@ -407,7 +407,7 @@ function init3D() {
     tVid: { value: vtex }, uVA: { value: 16 / 9 }, uTime: { value: 0 }, uSuck: { value: 0 },
     uSize: { value: new THREE.Vector2(1, 1) }, uCenter: { value: new THREE.Vector2() }, uPx: { value: new THREE.Vector2(1, 1) },
     uPar: { value: new THREE.Vector2() }, uZ: { value: ZP }, uRad: { value: frameEl.classList.contains("wide") ? 0 : 22 },
-    uCon: { value: 1.22 }, uSat: { value: 1.18 }, uSharp: { value: 0.7 }, uGain: { value: 1.25 },
+    uCon: { value: 1.22 }, uSat: { value: 1.18 }, uSharp: { value: 0.7 }, uGain: { value: 1.0 },
   };
   const photo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, mobile ? 90 : 160, mobile ? 110 : 100), new THREE.ShaderMaterial({
     uniforms: photoU, transparent: true, depthWrite: false, side: THREE.DoubleSide,

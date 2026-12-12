@@ -39,8 +39,8 @@ main, .footer { position: relative; z-index: 1; }
 .hero-frame { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
   width: min(84vw, 128svh); aspect-ratio: 16 / 9; border-radius: 22px; }
 /* Feeds the 3D video plane; kept on screen but invisible so browsers keep decoding frames */
-/* Video pages: the player runs edge to edge across the screen, with the rope hanging below it */
-.hero-frame.wide { width: 100vw; height: min(56.25vw, 76svh); aspect-ratio: auto; top: 5svh; transform: translateX(-50%); border-radius: 0; }
+/* Video pages: on desktop the video fills the whole screen; scrolling sucks it into the rope */
+.hero-frame.wide { width: 100vw; height: 100vh; height: 100svh; aspect-ratio: auto; top: 0; transform: translateX(-50%); border-radius: 0; }
 .hero-frame.wide .hero-vid { border-radius: 0; }
 .hero-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; opacity: 0; pointer-events: none; }
 .no-3d .hero-vid { position: static; opacity: 1; display: block; }
