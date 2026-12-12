@@ -48,3 +48,7 @@ Then open http://localhost:5173 (opening `index.html` directly also works, but s
 ## Events counted (GoatCounter → Events)
 
 `cta_pick_adventure`, `cta_parent_pass_hero`, `cta_parent_pass_block`, `hype_open_<id>`, `book_click_<id>_home`, `book_click_site_footer`, `share_whatsapp_home`, `share_native_home`, `arrived_from_share`.
+
+## Credits
+
+- `assets/hero-token.glb` (used by `index-flat.html`): "Low Poly Mountain Free" by Poly Craftsman, https://sketchfab.com/3d-models/low-poly-mountain-free-dabda46f9be2416c93a4b584be17786b, licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
