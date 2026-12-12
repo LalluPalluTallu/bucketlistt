@@ -406,7 +406,7 @@ function init3D() {
   const photoU = {
     tVid: { value: vtex }, uVA: { value: 16 / 9 }, uTime: { value: 0 }, uSuck: { value: 0 },
     uSize: { value: new THREE.Vector2(1, 1) }, uCenter: { value: new THREE.Vector2() }, uPx: { value: new THREE.Vector2(1, 1) },
-    uPar: { value: new THREE.Vector2() }, uZ: { value: ZP }, uRad: { value: frameEl.classList.contains("wide") ? 0 : 22 },
+    uPar: { value: new THREE.Vector2() }, uZ: { value: ZP }, uRad: { value: 20 },
     uCon: { value: 1.22 }, uSat: { value: 1.18 }, uSharp: { value: 0.7 }, uGain: { value: 1.0 },
   };
   const photo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, mobile ? 90 : 160, mobile ? 110 : 100), new THREE.ShaderMaterial({
@@ -454,7 +454,20 @@ function init3D() {
         col *= mix(1.0, 0.85, smoothstep(0.55, 1.0, length((vUv - 0.5) * vec2(1.0, 1.15))));
         col += (h21(vUv * uPx + fract(uTime) * 100.0) - 0.5) * 0.015;
         col = mix(col, vec3(1.6, 0.32, 0.16), smoothstep(0.25, 0.85, vK));  // turns to hot light as it goes in
-        float alpha = 1.0 - smoothstep(-1.0, 1.0, sdBox((vUv - 0.5) * uPx, uPx * 0.5, uRad * (1.0 - uSuck)));
+        // Living border: a hot gradient that flows round the frame, two bright comets chasing each other
+        vec2 pp = (vUv - 0.5) * uPx;
+        float sd = sdBox(pp, uPx * 0.5, uRad * (1.0 - uSuck));
+        float ang = atan(pp.y * uPx.x / uPx.y, pp.x);
+        float hue = fract(ang / 6.28318 + uTime * 0.09);
+        vec3 bc = mix(vec3(1.0, 0.3, 0.03), vec3(1.0, 0.68, 0.12), smoothstep(0.0, 0.5, hue) - smoothstep(0.5, 1.0, hue));
+        bc = mix(bc, vec3(1.0, 0.1, 0.36), smoothstep(0.62, 0.8, hue) * (1.0 - smoothstep(0.8, 0.98, hue)));
+        float comet = pow(max(cos(ang - uTime * 1.1), 0.0), 40.0) + pow(max(cos(ang - uTime * 1.1 + 3.14159), 0.0), 40.0);
+        float bw = 5.0 + 2.0 * sin(uTime * 2.0 + ang * 3.0);
+        float ring = smoothstep(-bw - 1.0, -bw, sd);
+        float pulse = 0.85 + 0.15 * sin(uTime * 3.0);
+        col += bc * exp(sd / 16.0) * (0.1 + comet * 0.45) * (1.0 - ring);     // soft inner glow
+        col = mix(col, bc * (0.85 + comet * 1.4) * pulse, ring);                 // the rim itself (bright, so it blooms)
+        float alpha = 1.0 - smoothstep(-1.0, 1.0, sd);
         alpha *= 1.0 - smoothstep(0.7, 1.0, vK);
         if (alpha < 0.005) discard;
         gl_FragColor = vec4(col, alpha);
