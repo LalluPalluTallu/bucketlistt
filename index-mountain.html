@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Parent Pass × bucketlistt: pick your adventure</title>
+  <meta name="description" content="Pick your adventure, watch it, get the yes from home. A #TheNextBet project by GOD'S FAVOURITE.">
+  <meta name="theme-color" content="#1B1633">
+
+  <!-- Link preview for WhatsApp / Instagram -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Everyone says yesss. Then cold feet says no.">
+  <meta property="og:description" content="Pick your adventure, watch it, get the yes from home.">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home3d.css?v=5">
+
+  <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free).
+       This is for US to count visitors. Visitors never log in or sign up. -->
+  <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <!-- Fixed background: dusk sky + sun glow, then the 3D scene on top -->
+  <div class="sky" aria-hidden="true"><div class="sun-glow"></div></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Parent Pass, back to top">
+      <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28 L12 12 L17 19 L21 14 L30 28 Z" fill="#EE3124"/><path d="M12 12 V3" stroke="#FFF4DE" stroke-width="2"/><path d="M12 3 L20 5.5 L12 8 Z" fill="#F5B301"/></svg>
+      <span class="brand-name">Parent Pass</span>
+      <span class="brand-x">× bucketlistt</span>
+    </a>
+    <div class="topbar-actions">
+      <button class="btn btn-small btn-glass btn-icon" id="soundBtn" type="button" aria-pressed="false" aria-label="Play music">🔇</button>
+      <button class="btn btn-small btn-glass" id="shareBtn" type="button">Send to squad 📲</button>
+    </div>
+  </header>
+  <!-- Background music: starts on the visitor's first tap/click (browsers block sound before that) -->
+  <audio id="bgm" src="assets/music.mp3" loop preload="none"></audio>
+
+  <main id="main">
+    <!-- 1. HERO: the mountain revolves in the middle -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">#TheNextBet · for friend groups</p>
+        <h1 class="hero-title">
+          <span class="line">Everyone says "yesss".</span>
+          <span class="line accent">Then cold feet says no.</span>
+        </h1>
+        <p class="hero-sub">Pick your adventure. Watch it. Get the yes from home.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#orbit" data-track="cta_pick_adventure">Pick your adventure ↓</a>
+          <a class="btn btn-glass" href="#parent-pass" data-track="cta_parent_pass_hero">Get a Parent Pass 🔓</a>
+        </div>
+        <p class="trust">Verified operators · Real POV videos · Powered by bucketlistt</p>
+      </div>
+      <a class="scroll-cue" href="#orbit" aria-label="Scroll to the adventures"><span></span>Scroll to explore</a>
+    </section>
+
+    <!-- 2. ORBIT: scroll turns the 5 adventures around the mountain.
+         The section is tall; the inner part sticks to the screen while you scroll through it. -->
+    <section class="orbit" id="orbit" aria-labelledby="orbit-title">
+      <div class="orbit-sticky">
+        <div class="orbit-head">
+          <p class="eyebrow">Choose your adventure</p>
+          <h2 id="orbit-title">Five ways to get the whole squad screaming.</h2>
+        </div>
+
+        <!-- Info for the card that is in front right now (filled by js/home3d.js) -->
+        <div class="card-panel" id="cardPanel" aria-live="polite">
+          <p class="cp-index" id="cpIndex">01 / 05</p>
+          <h3 class="cp-name" id="cpName">Bungee</h3>
+          <p class="cp-cities" id="cpCities"></p>
+          <p class="cp-tag" id="cpTag"></p>
+          <div class="cp-fear" id="cpFear" aria-label="Fear meter"></div>
+          <p class="cp-tease">Think you know what it costs? Find out at the end 👀</p>
+          <a class="btn btn-primary" id="cpBtn" href="activity.html?a=bungee" data-track="hype_open_bungee">Open hype page →</a>
+        </div>
+
+        <nav class="orbit-dots" id="orbitDots" aria-label="Jump to an adventure"></nav>
+      </div>
+
+      <!-- Shown instead of the 3D scene on devices without WebGL -->
+      <div class="fallback-grid" id="fallbackGrid"></div>
+    </section>
+
+    <!-- 3. PARENT PASS -->
+    <section class="pass" id="parent-pass" aria-labelledby="pass-title">
+      <div class="pass-grid">
+        <div class="glass pass-copy reveal">
+          <p class="eyebrow eyebrow-safe">Parent Pass</p>
+          <h2 id="pass-title">Mummy won't allow? Send her a Parent Pass.</h2>
+          <ol class="steps">
+            <li><span class="step-icon" aria-hidden="true">🫣</span><div><b>Tap what's worrying you</b><span>Safety, parents, "I'll be the only girl".</span></div></li>
+            <li><span class="step-icon" aria-hidden="true">🪪</span><div><b>Get a clean card</b><span>The plan + safety facts, in words parents trust.</span></div></li>
+            <li><span class="step-icon" aria-hidden="true">✅</span><div><b>Send it to Mummy/Papa on WhatsApp</b><span>They tap "Allowed ✅". You tell the squad you're in.</span></div></li>
+          </ol>
+          <a class="btn btn-safe" href="parent-pass.html" data-track="cta_parent_pass_block">Make my Parent Pass 🔓</a>
+        </div>
+
+        <div class="phone reveal" aria-hidden="true">
+          <div class="phone-notch"></div>
+          <div class="chat-head"><span class="avatar">M</span><div><b>Mummy 💛</b><small>online</small></div></div>
+          <div class="chat">
+            <div class="bubble out pass-card">
+              <div class="pc-top">🎟️ PARENT PASS</div>
+              <div class="pc-title">Rafting in Rishikesh</div>
+              <ul>
+                <li>✔ Verified adventure operator</li>
+                <li>✔ Going with the squad (6 friends)</li>
+                <li>✔ Full plan inside</li>
+              </ul>
+              <div class="pc-btn">Tap to read →</div>
+            </div>
+            <div class="bubble in reply">Allowed ✅ Dhyan rakhna 😘</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BOOK NOW -->
+    <section class="book" id="book" aria-labelledby="book-title">
+      <div class="book-inner reveal">
+        <p class="eyebrow">Last step</p>
+        <h2 id="book-title">One squad. One adventure.<br><span class="accent">Zero cold feet.</span></h2>
+        <a class="btn btn-book" id="bookNow" href="https://www.bucketlistt.com/?utm_source=thenextbet&amp;utm_medium=webapp&amp;utm_campaign=gods_fav&amp;utm_content=site_booknow" target="_blank" rel="noopener" data-out="site_booknow">Book now on bucketlistt ↗</a>
+        <p class="book-note">Opens bucketlistt.com · verified adventure operators</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="foot-tag">#TheNextBet · upGrad School of Technology × upStart Labs</p>
+    <p>An independent hackathon project by GOD'S FAVOURITE, built for bucketlistt. Not the official Bucketlistt website.</p>
+  </footer>
+
+  <!-- Three.js (3D scene) + physical sky. If they fail to load, the page shows a flat card grid instead. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Sky.js"></script>
+  <!-- Our code (order matters: data → track → home3d) -->
+  <script src="js/data.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/home3d.js?v=17"></script>
+</body>
+</html>

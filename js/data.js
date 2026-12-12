@@ -1,0 +1,36 @@
+// EDIT THIS FILE to change activities, prices and links.
+// priceFrom: per-person price in ₹ from bucketlistt.com, or null if not checked yet. NEVER guess.
+// priceFrom is ONLY used by the hype pages' "Guess the Damage" slider. Never shown on the homepage.
+// povVideo: set to true once assets/pov-<id>.mp4 is placed in website/assets/.
+const ACTIVITIES = [
+  { id: "bungee",      name: "Bungee",          cities: "Rishikesh · Mussoorie · Jim Corbett",
+    tagline: "111 metres. 4 seconds. Lifetime bragging rights.",
+    priceFrom: 3600, priceNote: "111 m freestyle bungee, Rishikesh", intensity: 5,
+    noRefundAtJump: true, povVideo: false,
+    url: "https://www.bucketlistt.com/bungee-jumping-in-rishikesh" },
+  { id: "rafting",     name: "River Rafting",   cities: "Rishikesh",
+    tagline: "The whole squad, one raft, zero dry clothes.",
+    priceFrom: null, priceNote: "", intensity: 2,
+    noRefundAtJump: false, povVideo: false,
+    url: "https://www.bucketlistt.com/river-rafting" },
+  { id: "paragliding", name: "Paragliding",     cities: "Mussoorie · Tehri",
+    tagline: "Sit back. The mountains do the rest.",
+    priceFrom: null, priceNote: "", intensity: 3,
+    noRefundAtJump: false, povVideo: false,
+    url: "https://www.bucketlistt.com/paragliding" },
+  { id: "balloon",     name: "Hot-Air Balloon", cities: "Jaipur",
+    tagline: "Sunrise over Jaipur. Slowest adrenaline ever.",
+    priceFrom: null, priceNote: "", intensity: 1,
+    noRefundAtJump: false, povVideo: false,
+    url: "https://www.bucketlistt.com/hot-air-balloon" },
+  { id: "zipline",     name: "Zipline",         cities: "Rishikesh · Mussoorie",
+    tagline: "800 metres over the Ganga. Scream optional.",
+    priceFrom: null, priceNote: "", intensity: 3,
+    noRefundAtJump: false, povVideo: false,
+    url: "https://www.bucketlistt.com/zipline" },
+];
+const TEAM_TAG = "gods_fav";
+const SITE_URL = "https://YOUR-SITE.vercel.app"; // replace after deploying
+
+// Bucketlistt's own homepage (used by the footer link).
+const BUCKETLISTT_HOME = "https://www.bucketlistt.com/";

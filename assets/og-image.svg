@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#FFF4DE"/>
+  <path d="M0 470 L160 380 L300 450 L470 330 L620 430 L790 350 L950 440 L1080 370 L1200 420 L1200 630 L0 630 Z" fill="#F6B98A"/>
+  <path d="M0 540 L200 470 L380 530 L560 460 L760 540 L980 480 L1200 530 L1200 630 L0 630 Z" fill="#EE7A4F"/>
+  <path d="M0 600 L240 560 L470 600 L720 555 L960 600 L1200 565 L1200 630 L0 630 Z" fill="#C9452C"/>
+  <text x="70" y="140" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="30" letter-spacing="4" fill="#D2261A">PARENT PASS × BUCKETLISTT</text>
+  <text x="70" y="235" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="78" fill="#141414">Everyone says "yesss".</text>
+  <text x="70" y="325" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="78" fill="#EE3124">Then cold feet says no.</text>
+  <text x="70" y="390" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="30" fill="#5B5348">Pick your adventure. Watch it. Get the yes from home.</text>
+</svg>

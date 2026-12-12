@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Parent Pass × bucketlistt: pick your adventure</title>
+  <meta name="description" content="Pick your adventure, watch it, get the yes from home. A #TheNextBet project by GOD'S FAVOURITE.">
+  <meta name="theme-color" content="#FFF4DE">
+
+  <!-- Link preview for WhatsApp / Instagram -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Everyone says yesss. Then cold feet says no.">
+  <meta property="og:description" content="Pick your adventure, watch it, get the yes from home.">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Three.js (WebGL particle field) + model-viewer (3D hero token) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+  <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free) -->
+  <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <canvas id="bgParticles" aria-hidden="true"></canvas>
+  <div class="grain-layer" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- 7.1 Top bar -->
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Parent Pass, back to top">
+      <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28 L12 12 L17 19 L21 14 L30 28 Z" fill="#EE3124"/><path d="M12 12 V3" stroke="#141414" stroke-width="2"/><path d="M12 3 L20 5.5 L12 8 Z" fill="#F5B301" stroke="#141414" stroke-width="1"/></svg>
+      <span class="brand-name">Parent Pass</span>
+      <span class="brand-x">× bucketlistt</span>
+    </a>
+    <div class="topbar-actions">
+      <button class="btn btn-small btn-ghost sfx-toggle" id="sfxToggle" type="button" aria-pressed="false" title="Toggle UI sound">🔇</button>
+      <button class="btn btn-small btn-dark" id="shareBtn" type="button">Send to squad 📲</button>
+    </div>
+  </header>
+
+  <!-- Altitude meter (fixed, decorative) -->
+  <div class="altimeter" aria-hidden="true">
+    <div class="alt-track"><div class="alt-fill" id="altFill"></div></div>
+    <div class="alt-read"><span id="altValue">0</span> m</div>
+  </div>
+
+  <main id="main">
+    <!-- 7.2 Hero -->
+    <section class="hero" id="top" data-decor="hero">
+      <div class="hero-sky" aria-hidden="true">
+        <span class="sun"></span>
+        <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+      </div>
+      <div class="hero-mountains" aria-hidden="true">
+        <svg data-depth="0.15" viewBox="0 0 1440 320" preserveAspectRatio="none" class="mtn m1"><path d="M0 220 L120 140 L230 190 L380 90 L520 170 L660 110 L800 180 L960 80 L1100 160 L1250 100 L1440 170 L1440 320 L0 320 Z" fill="#F9D9A8"/></svg>
+        <svg data-depth="0.35" viewBox="0 0 1440 320" preserveAspectRatio="none" class="mtn m2"><path d="M0 240 L160 160 L300 230 L470 130 L610 210 L760 150 L900 220 L1060 120 L1220 210 L1350 160 L1440 200 L1440 320 L0 320 Z" fill="#F6B98A"/><path d="M470 130 L440 150 L470 145 L500 152 Z M1060 120 L1030 142 L1062 136 L1090 146 Z" fill="#FFF4DE"/></svg>
+        <svg data-depth="0.6" viewBox="0 0 1440 320" preserveAspectRatio="none" class="mtn m3"><path d="M0 270 L140 200 L280 260 L420 180 L600 260 L760 190 L940 270 L1100 200 L1260 260 L1440 210 L1440 320 L0 320 Z" fill="#EE7A4F"/></svg>
+        <svg data-depth="0.9" viewBox="0 0 1440 320" preserveAspectRatio="none" class="mtn m4"><path d="M0 300 L200 250 L380 295 L560 240 L760 300 L980 250 L1180 300 L1440 255 L1440 320 L0 320 Z" fill="#C9452C"/></svg>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">#TheNextBet · for friend groups</p>
+            <h1 class="hero-title">
+              <span class="line"><span class="w"><span class="wi">Everyone</span></span> <span class="w"><span class="wi">says</span></span> <span class="w"><span class="wi">"yesss".</span></span></span>
+              <span class="line accent"><span class="w"><span class="wi">Then</span></span> <span class="w"><span class="wi">cold</span></span> <span class="w"><span class="wi">feet</span></span> <span class="w"><span class="wi">says</span></span> <span class="w"><span class="wi">no.</span></span></span>
+            </h1>
+            <p class="hero-sub">Pick your adventure. Watch it. Get the yes from home.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#adventures" data-track="cta_pick_adventure">Pick your adventure ↓</a>
+              <a class="btn btn-ghost" href="parent-pass.html" data-track="cta_parent_pass_hero">Get a Parent Pass 🔓</a>
+            </div>
+            <p class="trust">Verified operators · Real POV videos · Powered by bucketlistt</p>
+          </div>
+
+          <div class="hero-token-wrap" aria-hidden="true">
+            <model-viewer
+              id="heroToken"
+              class="hero-token"
+              src="assets/hero-token.glb"
+              alt="3D Himalayan adventure compass token"
+              auto-rotate
+              rotation-per-second="18deg"
+              camera-controls
+              disable-zoom
+              interaction-prompt="none"
+              shadow-intensity="0.7">
+            </model-viewer>
+            <div class="token-fallback" id="tokenFallback">
+              <svg viewBox="0 0 220 220" class="token-svg">
+                <circle cx="110" cy="110" r="96" fill="#F5B301" stroke="#141414" stroke-width="5"/>
+                <circle cx="110" cy="110" r="76" fill="#FFF4DE" stroke="#141414" stroke-width="3"/>
+                <path d="M52 152 L96 72 L120 112 L138 86 L172 152 Z" fill="#8C8070" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M96 72 L81 99 L96 94 L109 102 Z" fill="#FFFFFF" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M96 72 V34" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+                <path d="M96 34 L132 45 L96 56 Z" fill="#EE3124" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7.3 The 5 adventures (Revolving 3D block built from js/data.js) -->
+    <section class="section orbit-section" id="adventures" aria-labelledby="adv-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Choose your adventure</p>
+          <h2 id="adv-title">Five ways to get the whole squad screaming.</h2>
+          <p class="lead">Swipe or revolve the 3D deck. The fear meter shows how wild it is, so there's something for every friend.</p>
+        </div>
+
+        <div class="orbit-controls reveal" aria-label="Adventure deck controls">
+          <div class="orbit-pills" id="orbitPills" role="tablist" aria-label="Select adventure"></div>
+          <div class="orbit-arrows">
+            <button class="btn btn-small btn-ghost" id="orbitPrev" type="button" aria-label="Previous adventure">←</button>
+            <button class="btn btn-small btn-ghost" id="orbitNext" type="button" aria-label="Next adventure">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="orbit-stage" id="orbitStage">
+        <div class="cards orbit-track" id="cards"></div>
+      </div>
+    </section>
+
+    <!-- 7.4 Parent Pass -->
+    <section class="section pass" id="parent-pass" aria-labelledby="pass-title">
+      <div class="wrap pass-grid">
+        <div class="pass-copy reveal">
+          <p class="eyebrow eyebrow-safe">Parent Pass</p>
+          <h2 id="pass-title">Mummy won't allow? Send her a Parent Pass.</h2>
+          <ol class="steps">
+            <li><span class="step-icon" aria-hidden="true">🫣</span><div><b>Tap what's worrying you</b><span>Safety, parents, "I'll be the only girl".</span></div></li>
+            <li><span class="step-icon" aria-hidden="true">🪪</span><div><b>Get a clean card</b><span>The plan + safety facts, in words parents trust.</span></div></li>
+            <li><span class="step-icon" aria-hidden="true">✅</span><div><b>Send it to Mummy/Papa on WhatsApp</b><span>They tap "Allowed ✅". You tell the squad you're in.</span></div></li>
+          </ol>
+          <a class="btn btn-safe" href="parent-pass.html" data-track="cta_parent_pass_block">Make my Parent Pass 🔓</a>
+        </div>
+
+        <div class="phone reveal" aria-hidden="true">
+          <div class="phone-notch"></div>
+          <div class="chat-head"><span class="avatar">M</span><div><b>Mummy 💛</b><small>online</small></div></div>
+          <div class="chat">
+            <div class="bubble out pass-card">
+              <div class="pc-top">🎟️ PARENT PASS</div>
+              <div class="pc-title">Rafting in Rishikesh</div>
+              <ul>
+                <li>✔ Verified adventure operator</li>
+                <li>✔ Going with the squad (6 friends)</li>
+                <li>✔ Full plan inside</li>
+              </ul>
+              <div class="pc-btn">Tap to read →</div>
+            </div>
+            <div class="bubble in reply">Allowed ✅ Dhyan rakhna 😘</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7.5 Why this works -->
+    <section class="section why" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Why this works</p>
+          <h2 id="why-title">We asked 9 friend groups what killed their plan.</h2>
+        </div>
+        <div class="stats">
+          <div class="stat reveal stat-dark"><b>9/9</b><span>groups: the plan died at cold feet</span></div>
+          <div class="stat reveal"><b>3/9</b><span>got stuck on parents</span></div>
+          <div class="stat reveal"><b>2/9</b><span>"Mai akeli thi, safety ko leke unsure thi."</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7.6 Footer -->
+  <footer class="footer">
+    <div class="wrap">
+      <p class="foot-tag">#TheNextBet · upGrad School of Technology × upStart Labs</p>
+      <p>An independent hackathon project by GOD'S FAVOURITE, built for bucketlistt. Not the official Bucketlistt website.</p>
+      <p><a id="footerLink" href="https://www.bucketlistt.com/" target="_blank" rel="noopener" data-out="site_footer">Visit bucketlistt.com ↗</a></p>
+    </div>
+  </footer>
+
+  <!-- GSAP (animation library) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Our code (order matters: data → track → decor → main) -->
+  <script src="js/data.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/decor.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
