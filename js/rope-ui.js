@@ -252,6 +252,33 @@
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("shown"); io.unobserve(en.target); } });
   }, { threshold: 0.2 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  /* ---------- Book now: diagonal banners of adventure words that scroll and glitch ---------- */
+  const SCR = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*/<>0123456789";
+  document.querySelectorAll(".tape-track").forEach((track) => {
+    const words = track.dataset.words.split("|");
+    const html = words.map((w) => '<span class="tape-w" data-w="' + w + '">' + w + "</span>").join("");
+    track.innerHTML = html + html + html + html;             // repeated so the loop never shows a gap (it moves by half)
+  });
+  const tapeWords = [...document.querySelectorAll(".tape-w")];
+  if (!reduceMotion && tapeWords.length) {
+    const bookSecEl = document.getElementById("book");
+    let tapesOn = false;
+    new IntersectionObserver((en) => { tapesOn = en[0].isIntersecting; }).observe(bookSecEl);
+    setInterval(() => {
+      if (!tapesOn || document.hidden) return;
+      for (let n = 0; n < 3; n++) {
+        const el = tapeWords[(Math.random() * tapeWords.length) | 0], word = el.dataset.w;
+        el.classList.remove("glitch"); void el.offsetWidth; el.classList.add("glitch");
+        let t = 0;
+        const iv = setInterval(() => {                          // letters scramble, then settle left to right
+          t++;
+          el.textContent = word.split("").map((ch, k) => (ch === " " || k < t * 2 ? ch : SCR[(Math.random() * SCR.length) | 0])).join("");
+          if (t * 2 >= word.length) { clearInterval(iv); el.textContent = word; }
+        }, 45);
+      }
+    }, 650);
+  }
+
   /* ---------- Parent Pass block: spotlight follows the pointer, card and phone tilt a little ---------- */
   if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
     const passSec = document.querySelector(".pass"), passCard = document.querySelector(".pass-copy"), passPhone = document.querySelector(".pass .phone");

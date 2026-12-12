@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/rope.css?v=11">
+  <link rel="stylesheet" href="css/rope.css?v=13">
 
   <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free).
        This is for US to count visitors. Visitors never log in or sign up. -->
@@ -156,6 +156,9 @@
 
     <!-- 4. Book now -->
     <section class="book" id="book" aria-labelledby="book-title">
+      <!-- Two diagonal banners of glitchy adventure words (filled and animated by js/rope-ui.js) -->
+      <div class="tape tape-a" aria-hidden="true"><div class="tape-track" data-words="BUNGEE|FREEFALL|RIVER RAFTING|RAPIDS|PARAGLIDING|ZIPLINE|HOT-AIR BALLOON|CLIFF JUMP|SKYDIVE|KAYAKING"></div></div>
+      <div class="tape tape-b" aria-hidden="true"><div class="tape-track" data-words="TREKKING|CAMPING|ZIPLINE|BUNGEE|SCUBA|CANYON SWING|RAFTING|SUNRISE FLIGHT|PARAGLIDING|ROCK CLIMBING"></div></div>
       <div class="book-inner reveal">
         <p class="mono label">LAST STEP</p>
         <h2 id="book-title">One squad. One adventure.<br><span class="accent">Zero cold feet.</span></h2>
@@ -173,7 +176,7 @@
   <!-- Our code: data → tracking → page UI (works without 3D) → 3D scene (module) -->
   <script src="js/data.js?v=6"></script>
   <script src="js/track.js"></script>
-  <script src="js/rope-ui.js?v=10"></script>
+  <script src="js/rope-ui.js?v=11"></script>
   <script type="module" src="js/rope.js?v=12"></script>
 </body>
 </html>
