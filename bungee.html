@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bungee in Rishikesh · Parent Pass × bucketlistt</title>
+  <meta name="description" content="Scroll to jump. Bungee facts, the real jump on video, and Guess the Damage. A #TheNextBet project by GOD'S FAVOURITE.">
+  <meta name="theme-color" content="#0B0A10">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Let go. Fall free. Bungee in Rishikesh.">
+  <meta property="og:description" content="Scroll to jump, then guess what it costs.">
+  <meta property="og:image" content="https://lallupallutallu.github.io/bucketlistt/assets/bungee/bungee-jump.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/bungee.css?v=1">
+
+  <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free). Visitors never log in. -->
+  <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <p class="mono">GEARING UP… <span id="loaderPct">0</span>%</p>
+    <div class="loader-bar"><i id="loaderBar"></i></div>
+  </div>
+
+  <header class="topbar">
+    <a class="back-pill mono" href="index.html#orbit" data-track="hype_back_bungee">← ALL ADVENTURES</a>
+    <span class="topbar-tag mono">01 · BUNGEE · RISHIKESH</span>
+  </header>
+
+  <main>
+    <!-- 1. Scroll story: frame zooms in → jump → fall with facts → bounce → zoom out into the real video -->
+    <section class="story" id="story" aria-label="Bungee jump, scroll to fall">
+      <div class="stage" id="stage">
+        <div class="scene-wrap" id="sceneWrap"><canvas id="scene" aria-hidden="true"></canvas></div>
+
+        <!-- Intro label beside the small frame -->
+        <div class="intro-copy" id="introCopy">
+          <p class="mono eyebrow">BUNGEE · RISHIKESH</p>
+          <p class="intro-line">One step. A few seconds of nothing. Then the cord catches you.</p>
+          <p class="mono scroll-cue">SCROLL TO JUMP ↓</p>
+        </div>
+
+        <!-- Big headline whose letters spread apart as he leaps -->
+        <h1 class="leap" id="leap" aria-label="Let go. Fall free.">
+          <span class="leap-line" data-line="0">LET GO.</span>
+          <span class="leap-line" data-line="1">FALL FREE.</span>
+        </h1>
+
+        <!-- Fact cards (filled from js/bungee.js), they glitch in right, left, right… -->
+        <div class="facts" id="facts" aria-live="polite"></div>
+
+        <!-- The real jump: the 3D view shrinks into this frame and the video takes over -->
+        <div class="vframe" id="vframe">
+          <video id="jumpVideo" src="assets/bungee/bungee-jump.mp4" poster="assets/bungee/bungee-jump.jpg" muted playsinline loop preload="none"></video>
+          <p class="vcap mono" id="vcap">THIS IS THE REAL ONE ↑ · SHIVPURI, RISHIKESH</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Guess the Damage -->
+    <section class="damage" id="damage" aria-labelledby="damageTitle">
+      <div class="damage-card">
+        <p class="mono eyebrow">GUESS THE DAMAGE</p>
+        <h2 id="damageTitle">What does one jump cost?</h2>
+        <p class="damage-sub">Slide your guess per person, then see the real bucketlistt price.</p>
+        <div class="guess-readout"><span class="mono">YOUR GUESS</span><strong id="guessVal">₹5,500</strong></div>
+        <label class="sr-only" for="guess">Your guess, per person, in rupees</label>
+        <input type="range" id="guess" min="3000" max="8000" step="100" value="5500">
+        <div class="scale mono" aria-hidden="true"><span>₹3,000</span><span>₹5,500</span><span>₹8,000</span></div>
+        <button class="btn btn-main" id="revealBtn" type="button">Reveal the real price 👀</button>
+        <div class="reveal" id="reveal" hidden aria-live="polite">
+          <p class="reveal-diff" id="revealDiff"></p>
+          <p class="reveal-price"><strong>₹3,600</strong> <span>per person</span></p>
+          <p class="reveal-dep">Book your slot by paying 10% now (₹360), the rest on arrival.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Book now -->
+    <section class="book" aria-labelledby="bookTitle">
+      <h2 id="bookTitle">Your squad. <span class="accent">Your jump.</span></h2>
+      <div class="book-btns">
+        <a class="btn btn-main" id="bookNow"
+           href="https://www.bucketlistt.com/bungee-jumping-in-rishikesh?utm_source=thenextbet&amp;utm_medium=webapp&amp;utm_campaign=gods_fav&amp;utm_content=bungee_hype"
+           target="_blank" rel="noopener" data-out="bungee_hype">Book now on bucketlistt ↗</a>
+        <a class="btn btn-ghost" href="parent-pass.html?a=bungee" data-track="cta_parent_pass_bungee">Make my Parent Pass 🔓</a>
+        <button class="btn btn-ghost" id="shareBtn" type="button">Send to squad 📲</button>
+      </div>
+      <p class="book-note">Opens bucketlistt.com · verified adventure operators</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="foot-tag">#TheNextBet · upGrad School of Technology × upStart Labs</p>
+    <p>An independent hackathon project by GOD'S FAVOURITE, built for bucketlistt. Not the official Bucketlistt website.</p>
+    <p class="credits">Jumper: Mixamo character &amp; animation. Facts sources: <span id="factSources"></span></p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/track.js"></script>
+  <script type="module" src="js/bungee.js?v=2"></script>
+</body>
+</html>

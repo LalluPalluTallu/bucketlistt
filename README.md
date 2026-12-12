@@ -52,3 +52,6 @@ Then open http://localhost:5173 (opening `index.html` directly also works, but s
 ## Credits
 
 - `assets/hero-token.glb` (used by `index-flat.html`): "Low Poly Mountain Free" by Poly Craftsman, https://sketchfab.com/3d-models/low-poly-mountain-free-dabda46f9be2416c93a4b584be17786b, licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+- `assets/bungee/jumper.fbx`: character and "Falling" animation from Mixamo (Adobe), used under the Mixamo terms. Helmet, harness and cord are added in code.
+- `assets/bungee/bungee-jump.mp4`: our own bungee video (audio removed).
