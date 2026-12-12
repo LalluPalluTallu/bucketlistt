@@ -184,25 +184,6 @@
     const r = el.getBoundingClientRect();
     return clamp(1 - r.top / window.innerHeight, 0, 1);
   }
-  // Twinkling red/white specks on the black slogan banner
-  const specks = document.getElementById("hlSpecks");
-  if (specks) {
-    const n = window.innerWidth < 700 ? 55 : 110;
-    let html = "";
-    for (let k = 0; k < n; k++) {
-      const sz = (1 + Math.random() * 1.8).toFixed(1);
-      const col = Math.random() < 0.45 ? "#ff3b2f" : "#fff";
-      html += '<i style="left:' + (Math.random() * 100).toFixed(2) + '%;top:' + (Math.random() * 100).toFixed(2) +
-        '%;width:' + sz + 'px;height:' + sz + 'px;background:' + col + ';box-shadow:0 0 4px ' + col +
-        ';--d:' + (1.4 + Math.random() * 2.8).toFixed(2) + 's;--dl:-' + (Math.random() * 4).toFixed(2) + 's"></i>';
-    }
-    specks.innerHTML = html;
-  }
-  // The slogan banner keeps moving until the visitor scrolls
-  const markScrolled = () => document.body.classList.toggle("scrolled", window.scrollY > 30);
-  markScrolled();
-  window.addEventListener("scroll", markScrolled, { passive: true });
-
   let ticking = false;
   window.addEventListener("scroll", () => {
     if (ticking) return;

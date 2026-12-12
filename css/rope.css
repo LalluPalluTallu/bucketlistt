@@ -80,49 +80,45 @@ body::before {
 
 /* ---------- Intro ---------- */
 .intro { height: 100vh; height: 100svh; position: relative; overflow: hidden; overflow: clip; }
-/* ---------- Slogan (opening view): a black glimmer banner behind both lines ----------
-   The banner opens from a thin line, red/white specks twinkle on it and 3 thin white light lines
-   flow across. Everything on it keeps moving until the page is scrolled (body.scrolled pauses it). */
+/* ---------- Slogan (opening view) ----------
+   Each line has two layers in the same spot:
+   .sl-1/.sl-2 = the glitchy mono "fly-in" version (slides in, glows, glitches),
+   .fin        = the settled version, in the same style as "One squad. One adventure. Zero cold feet."
+   Shortly after each line lands, the fly-in version glitches out and the settled one glitches in. */
 .slogan {
   position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.6vh, 26px);
-  padding: clamp(44px, 8vh, 90px) 16px; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 1vh, 10px);
+  padding: 0 16px; pointer-events: none;
 }
-.hl { position: absolute; inset: 0; overflow: hidden; background: #000; clip-path: inset(50% 0 50% 0); }
-.ready .hl { animation: hlOpen .7s cubic-bezier(.2,.9,.25,1) .2s both; }
-@keyframes hlOpen { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(0); } }
-
-/* Twinkling specks (added by rope-ui.js) */
-.hl-specks { position: absolute; inset: 0; opacity: 0; }
-.ready .hl-specks { animation: fadeIn .8s ease-out .5s both; }
-.hl-specks i { position: absolute; border-radius: 50%; animation: twinkle var(--d) ease-in-out var(--dl) infinite; }
-@keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-/* Three flowing white light lines */
-.hl-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 3px rgba(255,255,255,.7)); }
-.hl-lines path { fill: none; vector-effect: non-scaling-stroke; }
-.hl-lines .ln { stroke: rgba(255,255,255,.75); stroke-width: 1.3; }
-.hl-lines .gl { stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 70 4000; stroke-dashoffset: 4070; opacity: 0; }
-.hl-lines .gl.r { stroke: #ff3b2f; }
-.hl-lines .gl.w { stroke: #fff; }
-.hl-lines { clip-path: inset(-10px 100% -10px 0); }
-.ready .hl-lines { animation: lnDraw 1.3s ease-out .5s both; }
-.ready .hl-lines .gl { animation: glRun 3.6s linear 1.6s infinite; }
-.ready .hl-lines .l2 .gl { animation-duration: 4.4s; animation-delay: 2.2s; }
-.ready .hl-lines .l3 .gl { animation-duration: 3.1s; animation-delay: 1.9s; }
-@keyframes lnDraw { to { clip-path: inset(-10px 0 -10px 0); } }
-@keyframes glRun { 0% { stroke-dashoffset: 70; opacity: 0; } 5%, 80% { opacity: 1; } 100% { stroke-dashoffset: -2200; opacity: 0; } }
-/* slow drift of each line */
-.hl-lines g { transform-box: view-box; }
-.ready .hl-lines .l1 { animation: drift1 9s ease-in-out 1.7s infinite alternate; }
-.ready .hl-lines .l2 { animation: drift2 11s ease-in-out 1.7s infinite alternate; }
-.ready .hl-lines .l3 { animation: drift3 8s ease-in-out 1.7s infinite alternate; }
-@keyframes drift1 { from { transform: translate(0, 0); } to { transform: translate(-60px, 3px); } }
-@keyframes drift2 { from { transform: translate(0, 0); } to { transform: translate(70px, -3px); } }
-@keyframes drift3 { from { transform: translate(0, 0); } to { transform: translate(-50px, -4px); } }
-
-.scrolled .hl *, .scrolled .hl-lines, .scrolled .hl-lines g { animation-play-state: paused; }
+.sl { display: grid; place-items: center; margin: 0; }
+.sl > * { grid-area: 1 / 1; }
+.fin {
+  font-family: "Poppins", system-ui, sans-serif; font-weight: 800; line-height: 1.05; white-space: nowrap;
+  font-size: clamp(19px, 6.1vw, 80px); color: var(--cream); text-shadow: 0 4px 30px rgba(0,0,0,.6);
+  opacity: 0;
+}
+.sl-b .fin { color: var(--brand); }
+.ready .sl-a .fin { animation: finIn .55s steps(1, end) 2.4s both; }
+.ready .sl-b .fin { animation: finIn .55s steps(1, end) 3.4s both; }
+.ready .sl-a .sl-1 { animation-name: slIn1, glow1, sweep, twitch, fxOut; animation-duration: 1.1s, 2.6s, 5s, 4.2s, .5s; animation-delay: .9s, 2.05s, 2.4s, 2.05s, 2.4s; animation-timing-function: cubic-bezier(.16,.9,.25,1), ease-in-out, linear, steps(1, end), steps(1, end); animation-iteration-count: 1, infinite, infinite, infinite, 1; animation-direction: normal, alternate, normal, normal, normal; animation-fill-mode: both, none, none, none, forwards; }
+.ready .sl-b .sl-2 { animation-name: slIn2, glow2, sweep, twitch, fxOut; animation-duration: 1s, 2.2s, 5.5s, 5.3s, .5s; animation-delay: 2s, 3.05s, 3.4s, 3.25s, 3.4s; animation-timing-function: cubic-bezier(.16,.9,.25,1), ease-in-out, linear, steps(1, end), steps(1, end); animation-iteration-count: 1, infinite, infinite, infinite, 1; animation-direction: normal, alternate, normal, normal, normal; animation-fill-mode: both, none, none, none, forwards; }
+/* fly-in text breaks up and disappears ... */
+@keyframes fxOut {
+  0%   { opacity: 1; transform: translateX(-8px); clip-path: inset(0 0 55% 0); }
+  20%  { opacity: 1; transform: translateX(10px) skewX(-10deg); clip-path: inset(40% 0 0 0); }
+  40%  { opacity: 1; transform: translateX(-4px); clip-path: inset(20% 0 35% 0); }
+  60%  { opacity: 1; transform: translateX(6px); clip-path: inset(70% 0 0 0); }
+  80%, 100% { opacity: 0; transform: none; clip-path: inset(0); }
+}
+/* ... while the settled text glitches into place and stays */
+@keyframes finIn {
+  0%   { opacity: 0; }
+  15%  { opacity: 1; transform: translateX(12px); clip-path: inset(0 0 60% 0); text-shadow: -4px 0 #00e5ff, 4px 0 #ff1f4b; }
+  35%  { opacity: 1; transform: translateX(-9px) skewX(8deg); clip-path: inset(45% 0 0 0); text-shadow: 4px 0 #00e5ff, -4px 0 #ff1f4b; }
+  55%  { opacity: 1; transform: translateX(4px); clip-path: inset(15% 0 30% 0); text-shadow: -2px 0 #00e5ff, 2px 0 #ff1f4b; }
+  75%  { opacity: 1; transform: none; clip-path: inset(-30% -5%); text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+  100% { opacity: 1; transform: none; clip-path: none; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+}
 
 /* The text */
 .sl-1, .sl-2 {
@@ -143,8 +139,6 @@ body::before {
   filter: drop-shadow(0 0 5px rgba(238, 49, 36, .9)) drop-shadow(0 0 18px rgba(238, 49, 36, .6));
 }
 /* Line 1 slides in from the RIGHT (after banner 1), line 2 from the LEFT (after banner 2) */
-.ready .sl-1 { animation: slIn1 1.1s cubic-bezier(.16,.9,.25,1) .9s both, glow1 2.6s ease-in-out 2.05s infinite alternate, sweep 5s linear 2.4s infinite, twitch 4.2s steps(1, end) 2.05s infinite; }
-.ready .sl-2 { animation: slIn2 1s cubic-bezier(.16,.9,.25,1) 2s both, glow2 2.2s ease-in-out 3.05s infinite alternate, sweep 5.5s linear 3.4s infinite, twitch 5.3s steps(1, end) 3.25s infinite; }
 @keyframes slIn1 {
   0%   { opacity: 0; transform: translateX(110vw) skewX(24deg); filter: blur(6px); clip-path: none; }
   15%  { opacity: 1; }
@@ -412,12 +406,8 @@ body::before {
   html { scroll-behavior: auto; }
   .flick, .btn-book, .pass-card, .reply { animation: none; opacity: 1; transform: none; }
   .info.on, .info.out { animation: none; }
-  .sl-1, .sl-2 { opacity: 1; }
-  .hl { clip-path: none; }
-  .hl-specks { opacity: 1; }
-  .hl-lines { clip-path: none; }
-  .hl-lines .gl { display: none; }
-  .ready .hl, .ready .hl *, .ready .hl-lines, .hl-specks i { animation: none; }
+  .sl-1, .sl-2 { display: none; }
+  .fin, .ready .sl-a .fin, .ready .sl-b .fin { opacity: 1; animation: none; }
   .ready .sl-1, .ready .sl-2, .ready .sl-1::before, .ready .sl-1::after, .ready .sl-2::before, .ready .sl-2::after, .ready .streak, .ready .flash { animation: none; }
   .info.out { visibility: hidden; }
   .reveal { opacity: 1; transform: none; transition: none; }
