@@ -43,7 +43,7 @@
   const grid = $("#fallbackGrid");
   ACTIVITIES.forEach((a) => {
     const link = document.createElement("a");
-    link.href = "activity.html?a=" + a.id;
+    link.href = hypeUrl(a);
     link.setAttribute("data-track", "hype_open_" + a.id);
     link.innerHTML = '<img src="assets/card-' + a.id + '.jpg" alt="' + a.name + ' poster" loading="lazy"><span>' + a.name + " →</span>";
     grid.appendChild(link);
@@ -63,7 +63,7 @@
     for (let k = 1; k <= 5; k++) fear += '<i class="' + (k <= a.intensity ? "on" : "") + '">🔥</i>';
     $("#cpFear").innerHTML = fear;
     const btn = $("#cpBtn");
-    btn.href = "activity.html?a=" + a.id;
+    btn.href = hypeUrl(a);
     btn.setAttribute("data-track", "hype_open_" + a.id);
     const panel = $("#cardPanel");
     panel.classList.remove("in");
@@ -483,7 +483,7 @@
     if (i < 0) return;
     const a = ACTIVITIES[i];
     track("hype_open_" + a.id);
-    setTimeout(() => { window.location.href = "activity.html?a=" + a.id; }, 160);
+    setTimeout(() => { window.location.href = hypeUrl(a); }, 160);
   });
 
   /* ------------------------------------------------------------------

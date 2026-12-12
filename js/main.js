@@ -171,7 +171,7 @@
             '<p class="tagline">' + a.tagline + "</p>" +
             '<p class="teaser">Think you know what it costs? Find out at the end 👀</p>' +
             '<div class="card-actions">' +
-              '<a class="btn btn-primary" href="activity.html?a=' + a.id + '" data-track="hype_open_' + a.id + '">Open hype page →</a>' +
+              '<a class="btn btn-primary" href="' + hypeUrl(a) + '" data-track="hype_open_' + a.id + '">Open hype page →</a>' +
               '<a class="link-out" href="' + bucketLink(a.id, "home") + '" target="_blank" rel="noopener" data-out="' + a.id + '_home">Book on bucketlistt ↗</a>' +
             "</div>" +
           "</div>" +

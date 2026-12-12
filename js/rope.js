@@ -450,7 +450,7 @@ function start() {
     if (!h || h.object.material.uniforms.uOpacity.value < 0.5) return;
     const a = ACTIVITIES[h.object.userData.i];
     track("hype_open_" + a.id + "_card");
-    setTimeout(() => { window.location.href = "activity.html?a=" + a.id; }, 160);
+    setTimeout(() => { window.location.href = hypeUrl(a); }, 160);
   });
 
   /* ---------- Animation loop ---------- */

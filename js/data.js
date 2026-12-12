@@ -7,7 +7,8 @@ const ACTIVITIES = [
     tagline: "111 metres. 4 seconds. Lifetime bragging rights.",
     priceFrom: 3600, priceNote: "111 m freestyle bungee, Rishikesh", intensity: 5,
     noRefundAtJump: true, povVideo: false,
-    url: "https://www.bucketlistt.com/bungee-jumping-in-rishikesh" },
+    url: "https://www.bucketlistt.com/bungee-jumping-in-rishikesh",
+    hype: "bungee.html" },
   { id: "rafting",     name: "River Rafting",   cities: "Rishikesh",
     tagline: "The whole squad, one raft, zero dry clothes.",
     priceFrom: null, priceNote: "", intensity: 2,
@@ -29,6 +30,8 @@ const ACTIVITIES = [
     noRefundAtJump: false, povVideo: false,
     url: "https://www.bucketlistt.com/zipline" },
 ];
+// Hype page for an activity: its own page if it has one, otherwise the shared activity page.
+function hypeUrl(a) { return a.hype || ("activity.html?a=" + a.id); }
 const TEAM_TAG = "gods_fav";
 const SITE_URL = "https://lallupallutallu.github.io/bucketlistt/"; // live on GitHub Pages
 

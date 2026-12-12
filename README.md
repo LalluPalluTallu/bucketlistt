@@ -53,5 +53,6 @@ Then open http://localhost:5173 (opening `index.html` directly also works, but s
 
 - `assets/hero-token.glb` (used by `index-flat.html`): "Low Poly Mountain Free" by Poly Craftsman, https://sketchfab.com/3d-models/low-poly-mountain-free-dabda46f9be2416c93a4b584be17786b, licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
 
-- `assets/bungee/jumper.fbx`: character and "Falling" animation from Mixamo (Adobe), used under the Mixamo terms. Helmet, harness and cord are added in code.
+- `assets/bungee/hero/`: “Victoria Bungee jumping” by Poni Abraham (Wikimedia Commons, CC0), split into layers (background, jumper cut-out, water/leaf map) for the moving hero.
+- `assets/bungee/real/`: the 4 jump videos supplied by the team. `assets/bungee/wow.mp3`: sound supplied by the team.
 - `assets/bungee/bungee-jump.mp4`: our own bungee video (audio removed).

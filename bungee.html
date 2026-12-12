@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bungee in Rishikesh · Parent Pass × bucketlistt</title>
-  <meta name="description" content="Scroll to jump. Bungee facts, the real jump on video, and Guess the Damage. A #TheNextBet project by GOD'S FAVOURITE.">
+  <meta name="description" content="Scroll to jump. Bungee facts, Guess the Damage and real jumps on video. A #TheNextBet project by GOD'S FAVOURITE.">
   <meta name="theme-color" content="#0B0A10">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Let go. Fall free. Bungee in Rishikesh.">
   <meta property="og:description" content="Scroll to jump, then guess what it costs.">
-  <meta property="og:image" content="https://lallupallutallu.github.io/bucketlistt/assets/bungee/bungee-jump.jpg">
+  <meta property="og:image" content="https://lallupallutallu.github.io/bucketlistt/assets/bungee/hero/photo.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/bungee.css?v=1">
+  <link rel="stylesheet" href="css/bungee.css?v=7">
 
   <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free). Visitors never log in. -->
   <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -33,47 +33,40 @@
     <div class="loader-bar"><i id="loaderBar"></i></div>
   </div>
 
+  <!-- The rope (same as the homepage) lives on this fixed canvas behind the whole page -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+
   <header class="topbar">
     <a class="back-pill mono" href="index.html#orbit" data-track="hype_back_bungee">← ALL ADVENTURES</a>
     <span class="topbar-tag mono">01 · BUNGEE · RISHIKESH</span>
   </header>
 
   <main>
-    <!-- 1. Scroll story: frame zooms in → jump → fall with facts → bounce → zoom out into the real video -->
-    <section class="story" id="story" aria-label="Bungee jump, scroll to fall">
+    <!-- 1. Scroll story: living photo → sucked into the rope → facts along the rope -->
+    <section class="story" id="story" aria-label="Bungee jump, scroll to jump">
       <div class="stage" id="stage">
-        <div class="scene-wrap" id="sceneWrap"><canvas id="scene" aria-hidden="true"></canvas></div>
-
-        <!-- Intro label beside the small frame -->
-        <div class="intro-copy" id="introCopy">
-          <p class="mono eyebrow">BUNGEE · RISHIKESH</p>
-          <p class="intro-line">One step. A few seconds of nothing. Then the cord catches you.</p>
-          <p class="mono scroll-cue">SCROLL TO JUMP ↓</p>
+        <!-- Where the photo sits (the 3D photo is sized to this box; the <img> is only for no-3D) -->
+        <div class="hero-frame" id="heroFrame">
+          <img class="hero-still" src="assets/bungee/hero/photo.jpg" alt="A jumper dives head-first over a jungle river on a blue bungee cord">
         </div>
 
-        <!-- Big headline whose letters spread apart as he leaps -->
         <h1 class="leap" id="leap" aria-label="Let go. Fall free.">
           <span class="leap-line" data-line="0">LET GO.</span>
           <span class="leap-line" data-line="1">FALL FREE.</span>
         </h1>
+        <p class="mono scroll-cue" id="scrollCue">SCROLL TO JUMP ↓</p>
 
         <!-- Fact cards (filled from js/bungee.js), they glitch in right, left, right… -->
         <div class="facts" id="facts" aria-live="polite"></div>
-
-        <!-- The real jump: the 3D view shrinks into this frame and the video takes over -->
-        <div class="vframe" id="vframe">
-          <video id="jumpVideo" src="assets/bungee/bungee-jump.mp4" poster="assets/bungee/bungee-jump.jpg" muted playsinline loop preload="none"></video>
-          <p class="vcap mono" id="vcap">THIS IS THE REAL ONE ↑ · SHIVPURI, RISHIKESH</p>
-        </div>
       </div>
     </section>
 
     <!-- 2. Guess the Damage -->
     <section class="damage" id="damage" aria-labelledby="damageTitle">
       <div class="damage-card">
-        <p class="mono eyebrow">GUESS THE DAMAGE</p>
-        <h2 id="damageTitle">What does one jump cost?</h2>
-        <p class="damage-sub">Slide your guess per person, then see the real bucketlistt price.</p>
+        <h2 id="damageTitle">GUESS THE DAMAGE</h2>
+        <p class="mono damage-small">guess the price</p>
+        <p class="damage-sub">Slide your guess for one jump, per person, then see the real bucketlistt price.</p>
         <div class="guess-readout"><span class="mono">YOUR GUESS</span><strong id="guessVal">₹5,500</strong></div>
         <label class="sr-only" for="guess">Your guess, per person, in rupees</label>
         <input type="range" id="guess" min="3000" max="8000" step="100" value="5500">
@@ -87,7 +80,30 @@
       </div>
     </section>
 
-    <!-- 3. Book now -->
+    <!-- 3. Real jumps: 4 floating vertical videos -->
+    <section class="reels" id="reels" aria-labelledby="reelsTitle">
+      <p class="mono eyebrow">REAL JUMPS</p>
+      <h2 id="reelsTitle">Still on the fence? <span class="accent">Watch these.</span></h2>
+      <div class="reel-row" id="reelRow">
+        <figure class="reel" style="--d:0s; --dur:7.5s">
+          <div class="reel-blob"><video src="assets/bungee/real/jump-1.mp4" poster="assets/bungee/real/jump-1.jpg" muted playsinline loop preload="metadata"></video><button class="unmute mono" type="button" aria-pressed="false">🔇 UNMUTE</button></div>
+          <figcaption class="mono">01</figcaption>
+        </figure>
+        <figure class="reel" style="--d:-2.1s; --dur:8.6s">
+          <div class="reel-blob"><video src="assets/bungee/real/jump-2.mp4" poster="assets/bungee/real/jump-2.jpg" muted playsinline loop preload="metadata"></video><button class="unmute mono" type="button" aria-pressed="false">🔇 UNMUTE</button></div>
+          <figcaption class="mono">02</figcaption>
+        </figure>
+        <figure class="reel" style="--d:-4.4s; --dur:7.9s">
+          <div class="reel-blob"><video src="assets/bungee/real/jump-3.mp4" poster="assets/bungee/real/jump-3.jpg" muted playsinline loop preload="metadata"></video><button class="unmute mono" type="button" aria-pressed="false">🔇 UNMUTE</button></div>
+          <figcaption class="mono">03</figcaption>
+        </figure>
+        <figure class="reel" style="--d:-1.2s; --dur:9.2s">
+          <div class="reel-blob"><video src="assets/bungee/real/jump-4.mp4" poster="assets/bungee/real/jump-4.jpg" muted playsinline loop preload="metadata"></video><button class="unmute mono" type="button" aria-pressed="false">🔇 UNMUTE</button></div>
+          <figcaption class="mono">04</figcaption>
+        </figure>
+      </div>
+    </section>
+    <!-- 4. Book now (after the videos) -->
     <section class="book" aria-labelledby="bookTitle">
       <h2 id="bookTitle">Your squad. <span class="accent">Your jump.</span></h2>
       <div class="book-btns">
@@ -104,11 +120,11 @@
   <footer class="footer">
     <p class="foot-tag">#TheNextBet · upGrad School of Technology × upStart Labs</p>
     <p>An independent hackathon project by GOD'S FAVOURITE, built for bucketlistt. Not the official Bucketlistt website.</p>
-    <p class="credits">Jumper: Mixamo character &amp; animation. Facts sources: <span id="factSources"></span></p>
+    <p class="credits">Top photo: “Victoria Bungee jumping” by Poni Abraham, Wikimedia Commons, CC0. Facts sources: <span id="factSources"></span></p>
   </footer>
 
-  <script src="js/data.js"></script>
+  <script src="js/data.js?v=2"></script>
   <script src="js/track.js"></script>
-  <script type="module" src="js/bungee.js?v=2"></script>
+  <script type="module" src="js/bungee.js?v=24"></script>
 </body>
 </html>

@@ -105,7 +105,7 @@
     $("#capTag").textContent = a.tagline;
     $("#capCity").textContent = "📍 " + a.cities;
     const link = $("#capLink");
-    link.href = "activity.html?a=" + a.id;
+    link.href = hypeUrl(a);
     link.setAttribute("data-track", "hype_open_" + a.id);
     menuList.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
     if (window.RopeUI.onActive) window.RopeUI.onActive(i);
@@ -162,7 +162,7 @@
   const grid = $("#fallbackGrid");
   ACTIVITIES.forEach((a) => {
     const link = document.createElement("a");
-    link.href = "activity.html?a=" + a.id;
+    link.href = hypeUrl(a);
     link.setAttribute("data-track", "hype_open_" + a.id);
     link.innerHTML = '<video src="assets/vid-' + a.id + '.mp4" poster="assets/vid-' + a.id + '.jpg" muted loop playsinline preload="none" aria-label="' + a.name + ' video"></video><span>' + a.name.toUpperCase() + " →</span>";
     grid.appendChild(link);
