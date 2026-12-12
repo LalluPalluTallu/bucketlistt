@@ -252,6 +252,25 @@
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("shown"); io.unobserve(en.target); } });
   }, { threshold: 0.2 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  /* ---------- Parent Pass block: spotlight follows the pointer, card and phone tilt a little ---------- */
+  if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+    const passSec = document.querySelector(".pass"), passCard = document.querySelector(".pass-copy"), passPhone = document.querySelector(".pass .phone");
+    if (passSec && passCard && passPhone) {
+      passSec.addEventListener("pointermove", (e) => {
+        const r = passCard.getBoundingClientRect();
+        passCard.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        passCard.style.setProperty("--my", (e.clientY - r.top) + "px");
+        const nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5;
+        passCard.style.setProperty("--ry", (nx * 4).toFixed(2) + "deg");
+        passCard.style.setProperty("--rx", (-ny * 3).toFixed(2) + "deg");
+        passPhone.style.setProperty("--ry", (nx * 14).toFixed(2) + "deg");
+        passPhone.style.setProperty("--rx", (-ny * 10).toFixed(2) + "deg");
+      }, { passive: true });
+      passSec.addEventListener("pointerleave", () => {
+        ["--rx", "--ry"].forEach((k) => { passCard.style.setProperty(k, "0deg"); passPhone.style.setProperty(k, "0deg"); });
+      });
+    }
+  }
 
   /* ---------- Shared with the 3D scene ---------- */
   window.RopeUI = {

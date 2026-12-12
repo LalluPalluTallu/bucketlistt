@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/rope.css?v=10">
+  <link rel="stylesheet" href="css/rope.css?v=11">
 
   <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free).
        This is for US to count visitors. Visitors never log in or sign up. -->
@@ -61,7 +61,7 @@
       <button class="ghost-btn" id="shareBtn" type="button">Send to squad 📲</button>
     </div>
   </header>
-  <audio id="bgm" src="assets/music.mp3" loop preload="none"></audio>
+  <audio id="bgm" src="assets/music.mp3?v=2" loop preload="none"></audio>
 
   <main id="main">
     <!-- 1. Opening view -->
@@ -120,13 +120,13 @@
       <div class="pass-grid">
         <div class="glass pass-copy reveal">
           <p class="mono label-safe">PARENT PASS</p>
-          <h2 id="pass-title">Mummy won't allow? Send her a Parent Pass.</h2>
+          <h2 id="pass-title">Mummy won't allow? Send her a <span class="pp-shine">Parent Pass.</span></h2>
           <ol class="steps">
             <li><span class="step-icon" aria-hidden="true">🫣</span><div><b>Tap what's worrying you</b><span>Safety, parents, "I'll be the only girl".</span></div></li>
             <li><span class="step-icon" aria-hidden="true">🪪</span><div><b>Get a clean card</b><span>The plan + safety facts, in words parents trust.</span></div></li>
             <li><span class="step-icon" aria-hidden="true">✅</span><div><b>Send it to Mummy/Papa on WhatsApp</b><span>They tap "Allowed ✅". You tell the squad you're in.</span></div></li>
           </ol>
-          <a class="btn btn-safe" href="parent-pass.html" data-track="cta_parent_pass_block">Make my Parent Pass 🔓</a>
+          <a class="btn btn-safe btn-shine" href="parent-pass.html" data-track="cta_parent_pass_block">Make my Parent Pass 🔓</a>
         </div>
 
         <div class="phone reveal" aria-hidden="true">
@@ -142,8 +142,13 @@
                 <li>✔ Full plan inside</li>
               </ul>
               <div class="pc-btn">Tap to read →</div>
+              <span class="ticks">✓✓</span>
             </div>
-            <div class="bubble in reply">Allowed ✅ Dhyan rakhna 😘</div>
+            <div class="reply-slot">
+              <div class="bubble in typing"><i></i><i></i><i></i></div>
+              <div class="bubble in reply">Allowed ✅ Dhyan rakhna 😘</div>
+              <span class="heart h1">💛</span><span class="heart h2">💚</span><span class="heart h3">💛</span>
+            </div>
           </div>
         </div>
       </div>
@@ -168,7 +173,7 @@
   <!-- Our code: data → tracking → page UI (works without 3D) → 3D scene (module) -->
   <script src="js/data.js?v=6"></script>
   <script src="js/track.js"></script>
-  <script src="js/rope-ui.js?v=9"></script>
+  <script src="js/rope-ui.js?v=10"></script>
   <script type="module" src="js/rope.js?v=10"></script>
 </body>
 </html>

@@ -54,6 +54,7 @@ Then open http://localhost:5173 (opening `index.html` directly also works, but s
 - `assets/hero-token.glb` (used by `index-flat.html`): "Low Poly Mountain Free" by Poly Craftsman, https://sketchfab.com/3d-models/low-poly-mountain-free-dabda46f9be2416c93a4b584be17786b, licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 - `assets/bungee/hero/`: “Victoria Bungee jumping” by Poni Abraham (Wikimedia Commons, CC0), split into layers (background, jumper cut-out, water/leaf map) for the moving hero.
+- `assets/music.mp3` (homepage music): “Indian Trap” by Kulakovka, from Pixabay (https://pixabay.com/music/beats-indian-trap-295881/), free under the Pixabay Content License; trimmed and level-matched.
 - `assets/bungee/real/`: the 4 jump videos supplied by the team. `assets/bungee/wow.mp3`: sound supplied by the team.
 - `assets/paragliding/`: the 4 paragliding videos supplied by the team (hero video credited below) (`paragliding.html`). Price from bucketlistt.com/paragliding (Mussoorie short fly, ₹1,500).
 - `assets/zipline/`: the 4 zipline videos and the hero video, all supplied by the team (`zipline.html`). Price from bucketlistt.com/zipline (Zipline over Ganga 800 m, ₹1,900).

@@ -369,6 +369,77 @@ body::before {
 @keyframes chatIn { 0%, 5% { opacity: 0; transform: translateY(16px); } 15%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes chatReply { 0%, 40% { opacity: 0; transform: scale(.8); } 50%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
+/* ---------- Parent Pass effects ---------- */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.pass-copy {
+  position: relative; isolation: isolate;
+  background: radial-gradient(520px circle at var(--mx, 30%) var(--my, 20%), rgba(111,224,163,.13), transparent 45%), var(--glass);
+  box-shadow: 0 0 70px rgba(111,224,163,.07);
+}
+.pass-copy::before {                                   /* living border: a green-gold-red comet circling the card */
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 55%, rgba(111,224,163,.9) 68%, #F5B301 78%, #EE3124 86%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: ppSpin 6s linear infinite; filter: drop-shadow(0 0 6px rgba(111,224,163,.6));
+}
+@keyframes ppSpin { to { --ang: 360deg; } }
+.pass-copy.reveal.shown, .phone.reveal.shown {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: opacity .7s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.pp-shine {
+  background: linear-gradient(100deg, var(--cream) 35%, #6fe0a3 47%, #F5B301 53%, var(--cream) 65%) 0 0 / 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: ppShine 4.5s ease-in-out infinite;
+}
+@keyframes ppShine { 0%, 15% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+
+/* steps: slide in one by one, a light runs down the line joining them, icons light up in turn */
+.steps li { position: relative; }
+.pass-copy.shown .steps li { animation: ppStep .7s cubic-bezier(.2,.8,.2,1) both; }
+.pass-copy.shown .steps li:nth-child(2) { animation-delay: .15s; }
+.pass-copy.shown .steps li:nth-child(3) { animation-delay: .3s; }
+@keyframes ppStep { from { opacity: 0; transform: translateX(-26px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.steps li:not(:last-child)::before {
+  content: ""; position: absolute; left: 19px; top: 44px; bottom: -10px; width: 2px; border-radius: 2px;
+  background: linear-gradient(transparent, #6fe0a3, transparent) 0 0 / 100% 60% no-repeat, rgba(255,244,222,.1);
+  animation: ppFlow 1.5s linear infinite;
+}
+@keyframes ppFlow { from { background-position: 0 -150%; } to { background-position: 0 250%; } }
+.step-icon { position: relative; border: 1px solid rgba(255,244,222,.08); animation: ppIcon 4.5s ease-in-out infinite; }
+.steps li:nth-child(2) .step-icon { animation-delay: 1.5s; }
+.steps li:nth-child(3) .step-icon { animation-delay: 3s; }
+@keyframes ppIcon {
+  0%, 30%, 100% { transform: none; box-shadow: none; border-color: rgba(255,244,222,.08); }
+  10% { transform: scale(1.14) rotate(-6deg); box-shadow: 0 0 22px rgba(111,224,163,.55); border-color: rgba(111,224,163,.8); background: rgba(111,224,163,.16); }
+}
+
+/* button: breathing glow and a shine that sweeps across */
+.btn-shine { position: relative; overflow: hidden; animation: ppBreath 2.6s ease-in-out infinite; }
+.btn-shine::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); animation: ppSweep 3.2s ease-in-out infinite;
+}
+@keyframes ppSweep { 0%, 55% { transform: translateX(-120%) skewX(-20deg); } 85%, 100% { transform: translateX(160%) skewX(-20deg); } }
+@keyframes ppBreath { 50% { box-shadow: 0 0 44px rgba(30,158,90,.75), 0 0 0 6px rgba(30,158,90,.12); } }
+
+/* phone: floats, glows, and the chat plays out: pass sent, read (blue ticks), typing…, "Allowed", hearts */
+.phone { animation: ppBob 5s ease-in-out infinite, ppGlow 6s ease-in-out infinite; }
+@keyframes ppBob { 50% { translate: 0 -12px; } }
+@keyframes ppGlow { 0%, 40%, 100% { box-shadow: 0 0 60px rgba(238,49,36,.25); } 55% { box-shadow: 0 0 90px rgba(111,224,163,.45), 0 0 30px rgba(111,224,163,.3); } }
+.pass-card { position: relative; padding-bottom: 14px; }
+.ticks { position: absolute; right: 8px; bottom: 4px; font-size: 11px; letter-spacing: -3px; color: #8a9a8f; animation: ppTicks 6s infinite; }
+@keyframes ppTicks { 0%, 26% { color: #8a9a8f; } 30%, 100% { color: #34B7F1; } }
+.reply-slot { position: relative; min-height: 40px; display: flex; flex-direction: column; }
+.typing { position: absolute; left: 0; top: 0; display: flex; gap: 4px; padding: 11px 12px; opacity: 0; animation: ppTyping 6s infinite; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: #999; animation: ppDot .9s ease-in-out infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes ppTyping { 0%, 30% { opacity: 0; transform: scale(.7); } 33%, 45% { opacity: 1; transform: none; } 48%, 100% { opacity: 0; } }
+@keyframes ppDot { 50% { transform: translateY(-4px); background: #666; } }
+.heart { position: absolute; left: 70%; top: 6px; font-size: 16px; opacity: 0; animation: ppHeart 6s infinite; pointer-events: none; }
+.heart.h2 { left: 58%; animation-delay: .15s; font-size: 13px; } .heart.h3 { left: 80%; animation-delay: .3s; font-size: 12px; }
+@keyframes ppHeart { 0%, 50% { opacity: 0; transform: translateY(0) scale(.4); } 55% { opacity: 1; transform: translateY(-14px) scale(1.1); } 75% { opacity: 0; transform: translateY(-70px) scale(.8) rotate(15deg); } 100% { opacity: 0; } }
+
 /* ---------- Book now ---------- */
 .book { min-height: 100vh; display: grid; place-items: center; padding: 80px 16px; text-align: center; }
 .book-inner h2 { font-size: clamp(32px, 8vw, 64px); font-weight: 800; line-height: 1.05; margin-bottom: 28px; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
@@ -405,6 +476,9 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .flick, .btn-book, .pass-card, .reply { animation: none; opacity: 1; transform: none; }
+  .pass-copy::before, .pp-shine, .steps li, .steps li::before, .step-icon, .btn-shine, .btn-shine::after, .phone, .ticks, .typing, .typing i, .heart { animation: none !important; }
+  .typing, .heart { display: none; }
+  .pp-shine { color: var(--cream); background: none; }
   .info.on, .info.out { animation: none; }
   .sl-1, .sl-2 { display: none; }
   .fin, .ready .sl-a .fin, .ready .sl-b .fin { opacity: 1; animation: none; }
