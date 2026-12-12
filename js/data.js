@@ -30,7 +30,7 @@ const ACTIVITIES = [
     url: "https://www.bucketlistt.com/zipline" },
 ];
 const TEAM_TAG = "gods_fav";
-const SITE_URL = "https://YOUR-SITE.vercel.app"; // replace after deploying
+const SITE_URL = "https://lallupallutallu.github.io/bucketlistt/"; // live on GitHub Pages
 
 // Bucketlistt's own homepage (used by the footer link).
 const BUCKETLISTT_HOME = "https://www.bucketlistt.com/";
