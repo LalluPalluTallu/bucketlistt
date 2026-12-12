@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/rope.css?v=7">
+  <link rel="stylesheet" href="css/rope.css?v=9">
 
   <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free).
        This is for US to count visitors. Visitors never log in or sign up. -->
@@ -66,19 +66,19 @@
   <main id="main">
     <!-- 1. Opening view -->
     <section class="intro" id="top">
-      <!-- Slogan: two straight banners, each made of 2 bungee ropes that keep running until you scroll.
-           Line 1 slides in from the right, line 2 from the left. Text colours flip where they cross the 3D rope. -->
+      <!-- Slogan on a black glimmer banner: twinkling red/white specks + 3 flowing white light lines.
+           Line 1 slides in from the right, line 2 from the left. -->
       <div class="slogan" aria-label="Zindagi Na Milegi Dobara. One life, your choice.">
-        <div class="band band-1">
-          <span class="cord" aria-hidden="true"></span>
-          <p class="sl-1 mono" data-text="ZINDAGI NA MILEGI DOBARA" aria-hidden="true">ZINDAGI NA MILEGI DOBARA<i class="streak" style="--t:18%"></i><i class="streak" style="--t:52%;--d:.05s"></i><i class="streak" style="--t:80%;--d:.1s"></i><i class="flash"></i></p>
-          <span class="cord c2" aria-hidden="true"></span>
+        <div class="hl" aria-hidden="true">
+          <div class="hl-specks" id="hlSpecks"></div>
+          <svg class="hl-lines" viewBox="0 0 1000 100" preserveAspectRatio="none">
+            <g class="l1"><path class="ln" pathLength="1" d="M150 14 C300 13 600 13 800 14 S950 17 1150 17"/><path class="gl w" d="M150 14 C300 13 600 13 800 14 S950 17 1150 17"/></g>
+            <g class="l2"><path class="ln" pathLength="1" d="M-150 33 C50 33 150 28 300 28 S600 33 1150 37"/><path class="gl r" d="M-150 33 C50 33 150 28 300 28 S600 33 1150 37"/></g>
+            <g class="l3"><path class="ln" pathLength="1" d="M-150 72 C100 72 180 71 300 63 S550 54 700 53 S900 52 1150 55"/><path class="gl w" d="M-150 72 C100 72 180 71 300 63 S550 54 700 53 S900 52 1150 55"/></g>
+          </svg>
         </div>
-        <div class="band band-2">
-          <span class="cord" aria-hidden="true"></span>
-          <p class="sl-2 mono" data-text="ONE LIFE YOUR CHOICE" aria-hidden="true">ONE LIFE YOUR CHOICE<i class="streak" style="--t:25%"></i><i class="streak" style="--t:70%;--d:.06s"></i></p>
-          <span class="cord c2" aria-hidden="true"></span>
-        </div>
+        <p class="sl-1 mono" data-text="ZINDAGI NA MILEGI DOBARA" aria-hidden="true">ZINDAGI NA MILEGI DOBARA<i class="streak" style="--t:18%"></i><i class="streak" style="--t:52%;--d:.05s"></i><i class="streak" style="--t:80%;--d:.1s"></i><i class="flash"></i></p>
+        <p class="sl-2 mono" data-text="ONE LIFE YOUR CHOICE" aria-hidden="true">ONE LIFE YOUR CHOICE<i class="streak" style="--t:25%"></i><i class="streak" style="--t:70%;--d:.06s"></i></p>
       </div>
       <a class="mono scroll-hint" href="#orbit" data-track="cta_pick_adventure">Scroll to pick your adventure ↓</a>
     </section>
@@ -170,7 +170,7 @@
   <!-- Our code: data → tracking → page UI (works without 3D) → 3D scene (module) -->
   <script src="js/data.js"></script>
   <script src="js/track.js"></script>
-  <script src="js/rope-ui.js?v=6"></script>
+  <script src="js/rope-ui.js?v=7"></script>
   <script type="module" src="js/rope.js?v=9"></script>
 </body>
 </html>
