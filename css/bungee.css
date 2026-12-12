@@ -38,6 +38,9 @@ main, .footer { position: relative; z-index: 1; }
 /* Box the 3D photo is fitted to: wide on desktop, taller crop on phones */
 .hero-frame { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
   width: min(84vw, 128svh); aspect-ratio: 16 / 9; border-radius: 22px; }
+/* Feeds the 3D video plane; kept on screen but invisible so browsers keep decoding frames */
+.hero-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; opacity: 0; pointer-events: none; }
+.no-3d .hero-vid { position: static; opacity: 1; display: block; }
 .hero-still { display: none; width: 100%; height: 100%; object-fit: cover; object-position: 33% 45%; border-radius: 22px; }
 
 .leap { position: absolute; right: 10vw; top: 60%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; pointer-events: none;

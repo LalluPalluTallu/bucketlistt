@@ -13,13 +13,8 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 /* ---------- Facts (each checked against its source page) ---------- */
 const FACTS = [
   { h: "109 METRES, THEN SPLASH", t: "Splash Bungy in Shivpuri, Rishikesh drops 109 m. On its 85 m jump, your feet skim the water.", src: "https://www.bucketlistt.com/bungee-jumping-in-rishikesh", by: "bucketlistt" },
-  { h: "PICK YOUR DROP: 54–117 M", t: "Rishikesh jump heights run from 54 m to 117 m depending on the operator. Choose your fear level.", src: "https://www.bucketlistt.com/bungee-jumping-in-rishikesh", by: "bucketlistt" },
-  { h: "WEIGH IN, THEN FLY", t: "Jumpers need to weigh 40–110 kg, and your cord is matched to your weight before every jump.", src: "https://www.bucketlistt.com/bungee-jumping-in-rishikesh", by: "bucketlistt" },
-  { h: "THE CORD IS COLOUR-CODED", t: "Cords come in black, green and red for different weight classes, then get set for each jumper.", src: "https://www.bucketlistt.com/bungee-jumping-in-rishikesh", by: "bucketlistt" },
   { h: "ISLANDERS DID IT FIRST", t: "On Pentecost Island in Vanuatu, men dive off 20–30 m wooden towers with vines tied to their ankles.", src: "https://en.wikipedia.org/wiki/Nanggol", by: "Wikipedia" },
   { h: "APRIL FOOLS' DAY, 1979", t: "The first modern bungee jump: 1 April 1979, 76 m off Bristol's Clifton Suspension Bridge.", src: "https://www.guinnessworldrecords.com/world-records/767684-first-bungee-jump", by: "Guinness World Records" },
-  { h: "QUEENSTOWN MADE IT A JOB", t: "AJ Hackett and Henry van Asch opened the world's first commercial bungy at Kawarau Bridge, NZ, in 1988.", src: "https://www.bungy.co.nz/queenstown/kawarau-bungy-centre/", by: "AJ Hackett Bungy" },
-  { h: "128 KM/H OF PURE SEND", t: "At New Zealand's 134 m Nevis jump, people fall at over 128 km/h, with about 8 seconds before the first rebound.", src: "https://en.wikipedia.org/wiki/Nevis_Highwire_Platform", by: "Wikipedia" },
 ];
 
 const $ = (s) => document.querySelector(s);
@@ -616,7 +611,7 @@ function init3D() {
     const spreadTxt = smooth(0.04, 0.2, p);
     leap.style.opacity = (1 - smooth(0.12, 0.22, p)).toFixed(3);
     for (const ch of chars) { const kk = +ch.dataset.k; ch.style.transform = "translate(" + (kk * spreadTxt * 60).toFixed(2) + "vw," + (Math.abs(kk) * spreadTxt * -8).toFixed(2) + "vh) rotate(" + (kk * spreadTxt * 25).toFixed(1) + "deg)"; }
-    const fi = Math.floor((p - 0.34) / 0.075);
+    const fi = Math.floor((p - 0.34) / (0.6 / FACTS.length));   // the facts share p = .34 … .94
     showFact(p >= 0.34 && fi < FACTS.length ? fi : -1);
 
     // embers drift up
