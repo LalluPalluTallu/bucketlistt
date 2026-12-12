@@ -406,7 +406,8 @@ function init3D() {
   const photoU = {
     tVid: { value: vtex }, uVA: { value: 16 / 9 }, uTime: { value: 0 }, uSuck: { value: 0 },
     uSize: { value: new THREE.Vector2(1, 1) }, uCenter: { value: new THREE.Vector2() }, uPx: { value: new THREE.Vector2(1, 1) },
-    uPar: { value: new THREE.Vector2() }, uZ: { value: ZP }, uGain: { value: 1.3 },
+    uPar: { value: new THREE.Vector2() }, uZ: { value: ZP }, uRad: { value: frameEl.classList.contains("wide") ? 0 : 22 },
+    uCon: { value: 1.22 }, uSat: { value: 1.18 }, uSharp: { value: 0.7 }, uGain: { value: 1.1 },
   };
   const photo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, mobile ? 90 : 160, mobile ? 110 : 100), new THREE.ShaderMaterial({
     uniforms: photoU, transparent: true, depthWrite: false, side: THREE.DoubleSide,
@@ -431,7 +432,7 @@ function init3D() {
         gl_Position = projectionMatrix * modelViewMatrix * vec4(q, 1.0);
       }`,
     fragmentShader: /* glsl */`
-      uniform sampler2D tVid; uniform vec2 uPx, uPar; uniform float uTime, uSuck, uGain, uVA;
+      uniform sampler2D tVid; uniform vec2 uPx, uPar; uniform float uTime, uSuck, uGain, uVA, uRad, uCon, uSat, uSharp;
       varying vec2 vUv; varying float vK;
       float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float sdBox(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
@@ -440,11 +441,20 @@ function init3D() {
         vec2 sc = a > uVA ? vec2(1.0, uVA / a) : vec2(a / uVA, 1.0);          // "cover" fit
         float zoom = 1.03 + 0.012 * sin(uTime * 0.2);
         vec2 uv = 0.5 + (vUv - 0.5) * sc / zoom + uPar * 0.008;
-        vec3 col = texture2D(tVid, uv).rgb * uGain;
-        col *= mix(1.0, 0.75, smoothstep(0.45, 0.95, length((vUv - 0.5) * vec2(1.0, 1.15))));
-        col += (h21(vUv * uPx + fract(uTime) * 100.0) - 0.5) * 0.03;
+        // Grade: sharpen, then saturation and an S-curve for contrast, so the footage reads crisp and punchy
+        vec2 tx = 1.0 / vec2(1920.0, 1080.0);
+        vec3 c0 = texture2D(tVid, uv).rgb;
+        vec3 bl = (texture2D(tVid, uv + vec2(tx.x, 0.0)).rgb + texture2D(tVid, uv - vec2(tx.x, 0.0)).rgb
+                 + texture2D(tVid, uv + vec2(0.0, tx.y)).rgb + texture2D(tVid, uv - vec2(0.0, tx.y)).rgb) * 0.25;
+        vec3 col = clamp(c0 + (c0 - bl) * uSharp, 0.0, 1.0);
+        col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, uSat);
+        col = clamp((col - 0.5) * uCon + 0.5, 0.0, 1.0);
+        col = mix(col, col * col * (3.0 - 2.0 * col), 0.45);
+        col *= uGain;
+        col *= mix(1.0, 0.85, smoothstep(0.55, 1.0, length((vUv - 0.5) * vec2(1.0, 1.15))));
+        col += (h21(vUv * uPx + fract(uTime) * 100.0) - 0.5) * 0.015;
         col = mix(col, vec3(1.6, 0.32, 0.16), smoothstep(0.25, 0.85, vK));  // turns to hot light as it goes in
-        float alpha = 1.0 - smoothstep(-1.0, 1.0, sdBox((vUv - 0.5) * uPx, uPx * 0.5, 22.0 * (1.0 - uSuck)));
+        float alpha = 1.0 - smoothstep(-1.0, 1.0, sdBox((vUv - 0.5) * uPx, uPx * 0.5, uRad * (1.0 - uSuck)));
         alpha *= 1.0 - smoothstep(0.7, 1.0, vK);
         if (alpha < 0.005) discard;
         gl_FragColor = vec4(col, alpha);

@@ -24,9 +24,9 @@ const ACTIVITIES = [
     priceFrom: 17000, priceNote: "About 1-hour sunrise flight, Jaipur (Indian adult)", intensity: 1,
     noRefundAtJump: false, povVideo: false,
     url: "https://www.bucketlistt.com/hot-air-balloon" },
-  { id: "zipline",     name: "Zipline",         cities: "Rishikesh · Mussoorie",
+  { id: "zipline",     name: "Zipline",         cities: "Rishikesh · Mussoorie", hype: "zipline.html",
     tagline: "800 metres over the Ganga. Scream optional.",
-    priceFrom: null, priceNote: "", intensity: 3,
+    priceFrom: 1900, priceNote: "800 m zipline over the Ganga, Rishikesh", intensity: 3,
     noRefundAtJump: false, povVideo: false,
     url: "https://www.bucketlistt.com/zipline" },
 ];

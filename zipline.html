@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zipline over the Ganga · Parent Pass × bucketlistt</title>
+  <meta name="description" content="An 800 m zipline over the Ganga in Rishikesh: facts, Guess the Damage and real rides on video. A #TheNextBet project by GOD'S FAVOURITE.">
+  <meta name="theme-color" content="#0B0A10">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="800 m zipline over the Ganga, Rishikesh.">
+  <meta property="og:description" content="Scroll and send it, then guess what it costs.">
+  <meta property="og:image" content="https://lallupallutallu.github.io/bucketlistt/assets/zipline/hero.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/bungee.css?v=9">
+
+  <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free). Visitors never log in. -->
+  <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <p class="mono">GEARING UP… <span id="loaderPct">0</span>%</p>
+    <div class="loader-bar"><i id="loaderBar"></i></div>
+  </div>
+
+  <!-- The rope (same as the homepage) lives on this fixed canvas behind the whole page -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="back-pill mono" href="index.html#orbit" data-track="hype_back_zipline">← ALL ADVENTURES</a>
+    <span class="topbar-tag mono">05 · ZIPLINE · RISHIKESH</span>
+  </header>
+
+  <main>
+    <!-- 1. Scroll story: landscape video → sucked into the rope → facts along the rope -->
+    <section class="story" id="story" aria-label="Zipline, scroll to ride">
+      <div class="stage" id="stage">
+        <h1 class="sr-only">800 m zipline over the Ganga in Rishikesh</h1>
+        <!-- Where the video sits (the 3D video plane is sized to this box; the <video> feeds it) -->
+        <div class="hero-frame wide" id="heroFrame">
+          <video class="hero-vid" id="heroVideo" src="assets/zipline/hero.mp4" poster="assets/zipline/hero.jpg" muted playsinline loop autoplay preload="auto" aria-label="A rider zips over a forest valley on a zipline"></video>
+        </div>
+        <p class="mono scroll-cue" id="scrollCue">SCROLL ↓</p>
+
+        <!-- Fact cards (filled from js/zipline.js), they glitch in right, left, right… -->
+        <div class="facts" id="facts" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 2. Guess the Damage -->
+    <section class="damage" id="damage" aria-labelledby="damageTitle">
+      <div class="damage-card">
+        <h2 id="damageTitle">GUESS THE DAMAGE</h2>
+        <p class="mono damage-small">guess the price</p>
+        <p class="damage-sub">Slide your guess for one 800 m ride, per person, then see the real bucketlistt price.</p>
+        <div class="guess-readout"><span class="mono">YOUR GUESS</span><strong id="guessVal">₹6,400</strong></div>
+        <label class="sr-only" for="guess">Your guess, per person, in rupees</label>
+        <input type="range" id="guess" min="900" max="11900" step="250" value="6400">
+        <div class="scale mono" aria-hidden="true"><span>₹900</span><span>₹6,400</span><span>₹11,900</span></div>
+        <button class="btn btn-main" id="revealBtn" type="button">Reveal the real price 👀</button>
+        <div class="reveal" id="reveal" hidden aria-live="polite">
+          <p class="reveal-diff" id="revealDiff"></p>
+          <p class="reveal-price"><strong>₹1,900</strong> <span>per person</span></p>
+          <p class="reveal-dep">Book your slot by paying 10% now (₹190), the rest on arrival.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Real rides: 4 floating vertical videos -->
+    <section class="reels" id="reels" aria-labelledby="reelsTitle">
+      <p class="mono eyebrow">REAL RIDES</p>
+      <h2 id="reelsTitle">Still on the platform? <span class="accent">Watch these.</span></h2>
+      <div class="reel-row" id="reelRow">
+        <figure class="reel" style="--d:0s; --dur:7.5s">
+          <div class="reel-blob"><video src="assets/zipline/real/zipline-1.mp4" poster="assets/zipline/real/zipline-1.jpg" muted playsinline loop preload="metadata"></video><button class="unmute mono" type="button" aria-pressed="false">🔇 UNMUTE</button></div>
+          <figcaption class="mono">01</figcaption>
+        </figure>
+        <figure class="reel" style="--d:-2.1s; --dur:8.6s">
+          <div class="reel-blob"><video src="assets/zipline/real/zipline-2.mp4" poster="assets/zipline/real/zipline-2.jpg" muted playsinline loop preload="metadata"></video><button class="unmute mono" type="button" aria-pressed="false">🔇 UNMUTE</button></div>
+          <figcaption class="mono">02</figcaption>
+        </figure>
+        <figure class="reel" style="--d:-4.4s; --dur:7.9s">
+          <div class="reel-blob"><video src="assets/zipline/real/zipline-3.mp4" poster="assets/zipline/real/zipline-3.jpg" muted playsinline loop preload="metadata"></video><button class="unmute mono" type="button" aria-pressed="false">🔇 UNMUTE</button></div>
+          <figcaption class="mono">03</figcaption>
+        </figure>
+        <figure class="reel" style="--d:-1.2s; --dur:9.2s">
+          <div class="reel-blob"><video src="assets/zipline/real/zipline-4.mp4" poster="assets/zipline/real/zipline-4.jpg" muted playsinline loop preload="metadata"></video><button class="unmute mono" type="button" aria-pressed="false">🔇 UNMUTE</button></div>
+          <figcaption class="mono">04</figcaption>
+        </figure>
+      </div>
+    </section>
+    <!-- 4. Book now (after the videos) -->
+    <section class="book" aria-labelledby="bookTitle">
+      <h2 id="bookTitle">Your squad. <span class="accent">One line.</span></h2>
+      <div class="book-btns">
+        <a class="btn btn-main" id="bookNow"
+           href="https://www.bucketlistt.com/zipline?utm_source=thenextbet&amp;utm_medium=webapp&amp;utm_campaign=gods_fav&amp;utm_content=zipline_hype"
+           target="_blank" rel="noopener" data-out="zipline_hype">Book now on bucketlistt ↗</a>
+        <a class="btn btn-ghost" href="parent-pass.html?a=zipline" data-track="cta_parent_pass_zipline">Make my Parent Pass 🔓</a>
+        <button class="btn btn-ghost" id="shareBtn" type="button">Send to squad 📲</button>
+      </div>
+      <p class="book-note">Opens bucketlistt.com · verified adventure operators</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="foot-tag">#TheNextBet · upGrad School of Technology × upStart Labs</p>
+    <p>An independent hackathon project by GOD'S FAVOURITE, built for bucketlistt. Not the official Bucketlistt website.</p>
+    <p class="credits">Videos supplied by the team. Facts sources: <span id="factSources"></span></p>
+  </footer>
+
+  <script src="js/data.js?v=5"></script>
+  <script src="js/track.js"></script>
+  <script type="module" src="js/zipline.js?v=1"></script>
+</body>
+</html>

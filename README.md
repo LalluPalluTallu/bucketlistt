@@ -55,6 +55,7 @@ Then open http://localhost:5173 (opening `index.html` directly also works, but s
 
 - `assets/bungee/hero/`: “Victoria Bungee jumping” by Poni Abraham (Wikimedia Commons, CC0), split into layers (background, jumper cut-out, water/leaf map) for the moving hero.
 - `assets/bungee/real/`: the 4 jump videos supplied by the team. `assets/bungee/wow.mp3`: sound supplied by the team.
+- `assets/zipline/`: hero video and the 4 zipline videos supplied by the team (`zipline.html`). Price from bucketlistt.com/zipline (Zipline over Ganga 800 m, ₹1,900).
 - `assets/rafting/`: hero video and the 4 rafting videos supplied by the team (`rafting.html`). Price from bucketlistt.com/river-rafting (16 km with video, ₹1,250).
 - `assets/balloon/`: hero video and the 4 flight videos supplied by the team (`balloon.html`). Price from bucketlistt.com/hot-air-balloon (₹17,000, Indian adult).
 - `assets/bungee/bungee-jump.mp4`: our own bungee video (audio removed).
