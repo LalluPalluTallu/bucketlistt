@@ -80,46 +80,97 @@ body::before {
 
 /* ---------- Intro ---------- */
 .intro { height: 100vh; height: 100svh; position: relative; overflow: hidden; overflow: clip; }
-/* ---------- Slogan (opening view) ---------- */
+/* ---------- Slogan (opening view): two straight banners, each made of 2 bungee ropes ----------
+   Banner 1 ropes run left → right, "ZINDAGI NA MILEGI DOBARA" slides in right → left.
+   Banner 2 ropes run right → left, "ONE LIFE YOUR CHOICE" slides in left → right.
+   The ropes keep running until the page is scrolled (body.scrolled pauses them).
+   No transform on these wrappers, so the text can still flip colour over the 3D rope (difference blend). */
 .slogan {
-  position: absolute; left: 50%; top: 50%; width: 120vw; transform: translate(-50%, -50%) rotate(-17deg);
-  text-align: center; pointer-events: none; mix-blend-mode: difference;
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+  gap: clamp(18px, 4vh, 40px); pointer-events: none;
 }
+.band { position: relative; display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 1.6vh, 16px); }
+.band-2 { margin-left: 4vw; } /* slightly offset, like the sketch */
+.band-1 { margin-right: 4vw; }
+
+/* One bungee rope: braided red / yellow / cream / black, shaded like a round cord */
+.cord {
+  position: relative; display: block; width: 100%; height: clamp(9px, 1.5vh, 14px); border-radius: 99px; overflow: hidden;
+  box-shadow: 0 0 10px rgba(238, 49, 36, .55), 0 0 26px rgba(245, 179, 1, .25);
+  clip-path: inset(-30px 100% -30px -30px);
+}
+.cord::before { /* the braid pattern; one 20px tile repeats seamlessly, so shifting it 20px loops */
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, #EE3124 0 5px, #F5B301 5px 7px, #FFF4DE 7px 8.5px, #1a1214 8.5px 10.5px, #EE3124 10.5px 14.142px);
+  background-size: 20px 100%;
+  animation: braidR .45s linear infinite;
+}
+.cord::after { /* round-tube shading + a moving shine */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0, rgba(255,255,255,.08) 38%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%),
+    linear-gradient(90deg, transparent 0 40%, rgba(255,255,255,.55) 50%, transparent 60% 100%);
+  background-size: 100% 100%, 50% 100%; background-repeat: no-repeat, repeat-x;
+  animation: shineR 2.4s linear infinite;
+}
+.band-2 .cord { clip-path: inset(-30px -30px -30px 100%); }
+.band-2 .cord::before { animation-name: braidL; }
+.band-2 .cord::after  { animation-name: shineL; }
+.cord.c2::before { animation-duration: .55s; } /* the two ropes of a banner run at slightly different speeds */
+@keyframes braidR { from { background-position: 0 0; } to { background-position: 20px 0; } }
+@keyframes braidL { from { background-position: 20px 0; } to { background-position: 0 0; } }
+@keyframes shineR { from { background-position: 0 0, -100% 0; } to { background-position: 0 0, 100% 0; } }
+@keyframes shineL { from { background-position: 0 0, 100% 0; } to { background-position: 0 0, -100% 0; } }
+
+/* Ropes stretch in: banner 1 from the left edge, banner 2 from the right edge, with a little bungee bounce */
+.ready .band-1 .cord { animation: cordInL .8s cubic-bezier(.2,.9,.25,1) .15s both, bounce 1.6s ease-in-out .95s infinite; }
+.ready .band-1 .cord.c2 { animation-delay: .25s, 1.1s; }
+.ready .band-2 .cord { animation: cordInR .8s cubic-bezier(.2,.9,.25,1) 1.75s both, bounce 1.8s ease-in-out 2.55s infinite; }
+.ready .band-2 .cord.c2 { animation-delay: 1.85s, 2.7s; }
+@keyframes cordInL { from { clip-path: inset(-30px 100% -30px -30px); } to { clip-path: inset(-30px); } }
+@keyframes cordInR { from { clip-path: inset(-30px -30px -30px 100%); } to { clip-path: inset(-30px); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(2px) scaleY(.88); } 60% { transform: translateY(-1.5px); } }
+
+/* Stop the ropes once the visitor scrolls (they start again back at the top) */
+.scrolled .cord, .scrolled .cord::before, .scrolled .cord::after { animation-play-state: paused; }
+
+/* The text */
 .sl-1, .sl-2 {
-  position: relative; display: block; width: fit-content; margin-left: auto; margin-right: auto; font-weight: 700; white-space: nowrap; line-height: 1.05; opacity: 0;
+  position: relative; display: block; width: fit-content; font-weight: 700; white-space: nowrap; line-height: 1.05; opacity: 0;
+  mix-blend-mode: difference;
   background-size: 300% 100%; background-position: 100% 0;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 /* Line 1: cream with a gold shine, orange neon glow */
 .sl-1 {
-  font-size: clamp(22px, 5.4vw, 86px); letter-spacing: .02em; color: var(--cream);
+  font-size: clamp(17px, 5.2vw, 84px); letter-spacing: .02em; color: var(--cream);
   background-image: linear-gradient(100deg, #FFF4DE 0 40%, #fff 47%, #FFD27A 50%, #fff 53%, #FFF4DE 60% 100%);
   filter: drop-shadow(0 0 6px rgba(255, 170, 80, .85)) drop-shadow(0 0 22px rgba(238, 49, 36, .5));
 }
 /* Line 2: red with a yellow shine, red neon glow */
 .sl-2 {
-  font-size: clamp(15px, 2.8vw, 42px); letter-spacing: .22em; color: var(--brand); margin-top: .55em;
+  font-size: clamp(15px, 3.2vw, 50px); letter-spacing: .22em; color: var(--brand);
   background-image: linear-gradient(100deg, #EE3124 0 40%, #FF8A3D 47%, #FFD27A 50%, #FF8A3D 53%, #EE3124 60% 100%);
   filter: drop-shadow(0 0 5px rgba(238, 49, 36, .9)) drop-shadow(0 0 18px rgba(238, 49, 36, .6));
 }
-/* Line 1 flies in from off-screen LEFT, line 2 from off-screen RIGHT (along the slant) */
-.ready .sl-1 { animation: slIn1 1.1s cubic-bezier(.16,.9,.25,1) .2s both, glow1 2.6s ease-in-out 1.4s infinite alternate, sweep 5s linear 1.8s infinite, twitch 4.2s steps(1, end) 1.4s infinite; }
-.ready .sl-2 { animation: slIn2 1s cubic-bezier(.16,.9,.25,1) 1.2s both, glow2 2.2s ease-in-out 2.3s infinite alternate, sweep 5.5s linear 3s infinite, twitch 5.3s steps(1, end) 2.6s infinite; }
+/* Line 1 slides in from the RIGHT (after banner 1), line 2 from the LEFT (after banner 2) */
+.ready .sl-1 { animation: slIn1 1.1s cubic-bezier(.16,.9,.25,1) .75s both, glow1 2.6s ease-in-out 1.9s infinite alternate, sweep 5s linear 2.3s infinite, twitch 4.2s steps(1, end) 1.9s infinite; }
+.ready .sl-2 { animation: slIn2 1s cubic-bezier(.16,.9,.25,1) 2.35s both, glow2 2.2s ease-in-out 3.4s infinite alternate, sweep 5.5s linear 3.8s infinite, twitch 5.3s steps(1, end) 3.6s infinite; }
 @keyframes slIn1 {
-  0%   { opacity: 0; transform: translateX(-130vw) skewX(-24deg); filter: blur(6px); clip-path: none; }
+  0%   { opacity: 0; transform: translateX(110vw) skewX(24deg); filter: blur(6px); clip-path: none; }
   15%  { opacity: 1; }
-  62%  { clip-path: none; transform: translateX(2vw) skewX(-6deg); filter: blur(0) drop-shadow(0 0 14px rgba(255, 200, 120, 1)); }
-  70%  { transform: translateX(14px) skewX(-12deg); clip-path: inset(0 0 55% 0); }
-  78%  { transform: translateX(-10px); clip-path: inset(45% 0 0 0); }
-  86%  { transform: translateX(5px) skewX(6deg); clip-path: inset(20% 0 30% 0); }
+  62%  { clip-path: none; transform: translateX(-2vw) skewX(6deg); filter: blur(0) drop-shadow(0 0 14px rgba(255, 200, 120, 1)); }
+  70%  { transform: translateX(-14px) skewX(12deg); clip-path: inset(0 0 55% 0); }
+  78%  { transform: translateX(10px); clip-path: inset(45% 0 0 0); }
+  86%  { transform: translateX(-5px) skewX(-6deg); clip-path: inset(20% 0 30% 0); }
   100% { opacity: 1; transform: none; clip-path: inset(-50% -10% -50% -10%); filter: drop-shadow(0 0 6px rgba(255, 170, 80, .85)) drop-shadow(0 0 22px rgba(238, 49, 36, .5)); }
 }
 @keyframes slIn2 {
-  0%   { opacity: 0; transform: translateX(130vw) skewX(24deg); filter: blur(6px); clip-path: none; }
+  0%   { opacity: 0; transform: translateX(-110vw) skewX(-24deg); filter: blur(6px); clip-path: none; }
   15%  { opacity: 1; }
-  64%  { clip-path: none; transform: translateX(-2vw) skewX(6deg); filter: blur(0) drop-shadow(0 0 12px rgba(255, 90, 60, 1)); }
-  76%  { transform: translateX(-12px) skewX(10deg); clip-path: inset(50% 0 0 0); }
-  88%  { transform: translateX(6px); clip-path: inset(0 0 40% 0); }
+  64%  { clip-path: none; transform: translateX(2vw) skewX(-6deg); filter: blur(0) drop-shadow(0 0 12px rgba(255, 90, 60, 1)); }
+  76%  { transform: translateX(12px) skewX(-10deg); clip-path: inset(50% 0 0 0); }
+  88%  { transform: translateX(-6px); clip-path: inset(0 0 40% 0); }
   100% { opacity: 1; transform: none; clip-path: inset(-50% -10% -50% -10%); filter: drop-shadow(0 0 5px rgba(238, 49, 36, .9)) drop-shadow(0 0 18px rgba(238, 49, 36, .6)); }
 }
 /* Neon glow that breathes after landing */
@@ -147,18 +198,18 @@ body::before {
 .streak {
   position: absolute; top: var(--t); height: 2px; width: 55vw; opacity: 0; border-radius: 2px; pointer-events: none;
 }
-.sl-1 .streak { right: 100%; transform-origin: right center; background: linear-gradient(90deg, transparent, rgba(255, 214, 150, .95)); }
-.sl-2 .streak { left: 100%; transform-origin: left center; background: linear-gradient(270deg, transparent, rgba(255, 90, 60, .95)); }
-.ready .sl-1 .streak { animation: streak .8s ease-out calc(.2s + var(--d, 0s)) both; }
-.ready .sl-2 .streak { animation: streak .75s ease-out calc(1.2s + var(--d, 0s)) both; }
+.sl-1 .streak { left: 100%; transform-origin: left center; background: linear-gradient(270deg, transparent, rgba(255, 214, 150, .95)); }
+.sl-2 .streak { right: 100%; transform-origin: right center; background: linear-gradient(90deg, transparent, rgba(255, 90, 60, .95)); }
+.ready .sl-1 .streak { animation: streak .8s ease-out calc(.75s + var(--d, 0s)) both; }
+.ready .sl-2 .streak { animation: streak .75s ease-out calc(2.35s + var(--d, 0s)) both; }
 @keyframes streak { 0% { opacity: 0; transform: scaleX(1); } 10%, 55% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
-/* Bright flash line along the slant when line 1 lands */
+/* Bright flash along banner 1 when line 1 lands */
 .flash {
-  position: absolute; left: 50%; top: 104%; width: 150vw; height: 2px; margin-left: -75vw; opacity: 0;
+  position: absolute; left: 50%; top: 50%; width: 150vw; height: 2px; margin-left: -75vw; opacity: 0;
   background: linear-gradient(90deg, transparent, #fff 35%, #FFD27A 50%, #fff 65%, transparent);
   box-shadow: 0 0 18px 3px rgba(255, 170, 80, .8); transform: scaleX(0); pointer-events: none;
 }
-.ready .flash { animation: flash .8s ease-out .88s both; }
+.ready .flash { animation: flash .8s ease-out 1.43s both; }
 @keyframes flash { 0% { opacity: 1; transform: scaleX(0); } 35% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1) scaleY(.3); } }
 /* Red / cyan ghost copies that flash during glitches */
 .sl-1::before, .sl-1::after, .sl-2::before, .sl-2::after {
@@ -166,10 +217,10 @@ body::before {
 }
 .sl-1::before, .sl-2::before { -webkit-text-fill-color: #00e5ff; color: #00e5ff; }
 .sl-1::after, .sl-2::after { -webkit-text-fill-color: #ff1f4b; color: #ff1f4b; }
-.ready .sl-1::before { animation: ghostA 4.2s steps(1, end) 1.4s infinite, ghostIn .9s steps(1, end) .75s; }
-.ready .sl-1::after  { animation: ghostB 4.2s steps(1, end) 1.4s infinite, ghostIn .9s steps(1, end) .8s; }
-.ready .sl-2::before { animation: ghostA 5.3s steps(1, end) 2.6s infinite, ghostIn .8s steps(1, end) 1.75s; }
-.ready .sl-2::after  { animation: ghostB 5.3s steps(1, end) 2.6s infinite; }
+.ready .sl-1::before { animation: ghostA 4.2s steps(1, end) 1.9s infinite, ghostIn .9s steps(1, end) 1.3s; }
+.ready .sl-1::after  { animation: ghostB 4.2s steps(1, end) 1.9s infinite, ghostIn .9s steps(1, end) 1.35s; }
+.ready .sl-2::before { animation: ghostA 5.3s steps(1, end) 3.6s infinite, ghostIn .8s steps(1, end) 2.9s; }
+.ready .sl-2::after  { animation: ghostB 5.3s steps(1, end) 3.6s infinite; }
 @keyframes ghostA {
   0%, 86%, 91%, 100% { opacity: 0; transform: none; }
   87% { opacity: .85; transform: translate(-5px, 1px); clip-path: inset(10% 0 55% 0); }
@@ -373,6 +424,8 @@ body::before {
   .flick, .btn-book, .pass-card, .reply { animation: none; opacity: 1; transform: none; }
   .info.on, .info.out { animation: none; }
   .sl-1, .sl-2 { opacity: 1; }
+  .cord { clip-path: none; }
+  .ready .cord, .cord::before, .cord::after { animation: none; }
   .ready .sl-1, .ready .sl-2, .ready .sl-1::before, .ready .sl-1::after, .ready .sl-2::before, .ready .sl-2::after, .ready .streak, .ready .flash { animation: none; }
   .info.out { visibility: hidden; }
   .reveal { opacity: 1; transform: none; transition: none; }

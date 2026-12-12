@@ -184,6 +184,11 @@
     const r = el.getBoundingClientRect();
     return clamp(1 - r.top / window.innerHeight, 0, 1);
   }
+  // The bungee-rope banners on the opening view run until the visitor scrolls
+  const markScrolled = () => document.body.classList.toggle("scrolled", window.scrollY > 30);
+  markScrolled();
+  window.addEventListener("scroll", markScrolled, { passive: true });
+
   let ticking = false;
   window.addEventListener("scroll", () => {
     if (ticking) return;
