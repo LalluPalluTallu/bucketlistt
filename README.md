@@ -70,9 +70,9 @@ From Wikimedia Commons:
 - `assets/balloon/hero.mp4`: “Cappadocia 4K - TURKEY” by Yasin İlcebay, CC BY 3.0, trimmed and cropped.
 - `assets/paragliding/hero.mp4`: “Paragliding above Madeira Portugal as viewed from FPV drone” by SE FPV, CC BY 3.0, trimmed.
 
-
-- Prashant Yadav
-
 ## Team
 
+- Ankit Tiwari
+- Aryan Sinha
+- Prashant Yadav
 - Himanshu Yadav
