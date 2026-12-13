@@ -862,3 +862,11 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .pq-send:active, .pi-sound:active, .pp-safety:active, .pq-more:active, .pq-quote a:active, .pillnav a:active, .menu button:active, .pq-reel:active {
   transform: scale(.94); filter: brightness(1.25); transition: transform .06s ease, filter .06s ease;
 }
+
+/* ---------- Click a card: the camera flies into it, the screen goes dark, its hype page loads ---------- */
+body.zooming .orbit-sticky > *, body.zooming .topbar, body.zooming .scroll-hint { opacity: 0 !important; pointer-events: none !important; transition: opacity .35s ease; }
+body.zooming::after {
+  content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none; background: #050407;
+  animation: zoomVeil 1.15s ease-in forwards;
+}
+@keyframes zoomVeil { 0%, 72% { opacity: 0; } 100% { opacity: 1; } }

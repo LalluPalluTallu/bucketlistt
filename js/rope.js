@@ -550,7 +550,33 @@ function start() {
     if (!h || h.object.material.uniforms.uOpacity.value < 0.5) return;
     const a = ACTIVITIES[h.object.userData.i];
     track("hype_open_" + a.id + "_card");
-    setTimeout(() => { window.location.href = hypeUrl(a); }, 160);
+    zoomInto(h.object.userData.i);
+  });
+
+  /* ---------- Zoom into a card, then its hype page loads in ---------- */
+  let zoom = null;
+  const zFromP = new THREE.Vector3(), zFromL = new THREE.Vector3(), zCard = new THREE.Vector3(), zDir = new THREE.Vector3(), zTo = new THREE.Vector3();
+  function zoomInto(i) {
+    if (zoom) return;
+    const a = ACTIVITIES[i], url = hypeUrl(a);
+    if (reduce) { window.location.href = url; return; }
+    zoom = { i: i, t0: performance.now(), url: url, gone: false };
+    zFromP.copy(camera.position); zFromL.copy(camLook);
+    setPlaying(i, true);
+    document.body.classList.add("zooming");
+    try { sessionStorage.setItem("zoomIn", a.id); } catch (e) {}
+  }
+  // The "TAP TO SEE IT" link in the info box does the same zoom.
+  document.addEventListener("click", (e) => {
+    const l = e.target.closest && e.target.closest("#capLink");
+    if (!l || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    zoomInto(UI.getActive());
+  });
+  // Back button (page restored from cache): undo the zoom.
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted || !zoom) return;
+    zoom = null; document.body.classList.remove("zooming");
   });
 
   /* ---------- Animation loop ---------- */
@@ -639,6 +665,17 @@ function start() {
     camPos.lerp(tP, k); camLook.lerp(tL, k);
     camera.position.copy(camPos);
     camera.lookAt(camLook);
+    if (zoom) {
+      // Fly the camera into the clicked card until its video fills the screen, then open the page.
+      const c = cards[zoom.i];
+      const zt = clamp((now - zoom.t0) / 1100, 0, 1), ze = zt < 0.5 ? 4 * zt * zt * zt : 1 - Math.pow(-2 * zt + 2, 3) / 2;
+      c.updateMatrixWorld(); c.getWorldPosition(zCard); c.getWorldDirection(zDir);
+      zTo.copy(zCard).addScaledVector(zDir, 0.9 * c.scale.x);
+      camera.position.lerpVectors(zFromP, zTo, ze);
+      camLook.lerpVectors(zFromL, zCard, Math.min(1, ze * 1.6));
+      camera.lookAt(camLook);
+      if (zt >= 1 && !zoom.gone) { zoom.gone = true; window.location.href = zoom.url; }
+    }
 
     // Cards orbit the column; each comes to the front in turn and "parks" there for a while of scrolling
     // (so the info box has time to show), then slides on to the next.
@@ -682,11 +719,12 @@ function start() {
       c.visible = stag > 0.001 && exit < 0.999;
       // Only the card at the front plays its video; the rest wait on a still frame.
       const live = c.visible && i === active && front > 0.85 && exit < 0.5;
-      setPlaying(i, live);
+      setPlaying(i, live || !!(zoom && zoom.i === i));
       // Playing card: solid. Waiting cards: see-through glass.
-      ud.alpha = lerp(ud.alpha, live ? 1 : 0.32, reduce ? 1 : 1 - Math.pow(0.004, dt));
+      const zoomed = zoom && zoom.i === i;
+      ud.alpha = lerp(ud.alpha, live || zoomed ? 1 : 0.32, reduce ? 1 : 1 - Math.pow(0.004, dt));
       u.uAlpha.value = ud.alpha;
-      c.renderOrder = live ? 2 : 1;
+      c.renderOrder = live || zoomed ? 2 : 1;
     }
 
     // Info box: pops (with a glitch) only once the active card has slid into the middle and stopped.

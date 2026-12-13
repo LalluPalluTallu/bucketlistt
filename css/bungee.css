@@ -40,7 +40,8 @@ main, .footer { position: relative; z-index: 1; }
   width: min(84vw, 128svh); aspect-ratio: 16 / 9; border-radius: 22px; }
 /* Feeds the 3D video plane; kept on screen but invisible so browsers keep decoding frames */
 /* Video pages: a big framed player (glowing animated border drawn in the shader); scrolling sucks it into the rope */
-.hero-frame.wide { width: 88vw; height: 80vh; height: 80svh; aspect-ratio: auto; top: 51%; transform: translate(-50%, -50%); border-radius: 20px; }
+/* Same gap on all four sides (and a bit smaller than before) */
+.hero-frame.wide { --gap: clamp(64px, 7vw, 112px); width: calc(100vw - 2 * var(--gap)); height: calc(100vh - 2 * var(--gap)); height: calc(100svh - 2 * var(--gap)); aspect-ratio: auto; top: 50%; transform: translate(-50%, -50%); border-radius: 20px; }
 .hero-frame.wide .hero-vid { border-radius: 20px; }
 .hero-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; opacity: 0; pointer-events: none; }
 .no-3d .hero-vid { position: static; opacity: 1; display: block; }
@@ -307,3 +308,13 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 }
 .music-btn:hover { border-color: var(--sun, #FFB23E); }
 .music-btn:active { transform: scale(.94); }
+
+/* ---------- Arriving from a homepage card: the page zooms in out of the dark ---------- */
+html.zoom-in body::before {
+  content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none; background: #050407;
+  animation: arriveVeil .9s ease-out forwards;
+}
+html.zoom-in main, html.zoom-in #scene { animation: arriveZoom 1.1s cubic-bezier(.16,.9,.25,1) backwards; }
+@keyframes arriveVeil { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+@keyframes arriveZoom { from { transform: scale(1.28); filter: blur(10px); } to { transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { html.zoom-in body::before, html.zoom-in main, html.zoom-in #scene { animation: none; } }
