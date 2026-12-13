@@ -297,3 +297,13 @@ input[type=range]:focus-visible { outline: 2px solid var(--sun); outline-offset:
 /* Tap feedback: everything you can press gives a quick squeeze */
 a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .btn:active, button:active, .fact a:active, .reel:active { transform: scale(.95); filter: brightness(1.2); transition: transform .06s ease, filter .06s ease; }
+
+/* Music on/off (same track as the homepage) */
+.topbar-tag { margin-left: auto; margin-right: 10px; }
+.music-btn {
+  width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 999px; background: rgba(11,10,16,.5); color: inherit;
+  font-size: 15px; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: border-color .2s, transform .15s;
+  touch-action: manipulation;
+}
+.music-btn:hover { border-color: var(--sun, #FFB23E); }
+.music-btn:active { transform: scale(.94); }
