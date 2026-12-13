@@ -315,7 +315,7 @@ function start() {
     }`;
   const FS = /* glsl */`
     uniform sampler2D uMap;
-    uniform float uTime, uGlitch, uOpacity, uHover, uSheen, uDim, uAlpha;
+    uniform float uTime, uGlitch, uOpacity, uHover, uSheen, uDim, uAlpha, uPlain;
     uniform vec2 uMouse;
     varying vec2 vUv;
     varying vec3 vN;
@@ -329,6 +329,12 @@ function start() {
       float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.11;
       float cornerA = 1.0 - smoothstep(-0.006, 0.0, sd);
       if (cornerA <= 0.0) discard;
+      // Parent Pass reels (uPlain = 1): the plain video, just faded in and out.
+      if (uPlain > 0.5) {
+        vec3 pc = texture2D(uMap, vUv).rgb * uDim;
+        gl_FragColor = vec4(min(pc, vec3(0.88)), uAlpha * uOpacity * cornerA);
+        return;
+      }
       // Pixel dissolve when the card leaves.
       if (hash2(floor(vUv * vec2(45.0, 80.0))) > uOpacity) discard;
       vec2 uv = vUv;
@@ -384,7 +390,7 @@ function start() {
     const mat = new THREE.ShaderMaterial({
       uniforms: {
         uMap: { value: tex }, uTime: { value: 0 }, uGlitch: { value: 0 }, uOpacity: { value: 0 },
-        uHover: { value: 0 }, uSheen: { value: i }, uDim: { value: 1 }, uAlpha: { value: 0.4 }, uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+        uHover: { value: 0 }, uSheen: { value: i }, uDim: { value: 1 }, uAlpha: { value: 0.4 }, uMouse: { value: new THREE.Vector2(0.5, 0.5) }, uPlain: { value: 0 },
       },
       vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide, transparent: true,
     });
@@ -431,7 +437,7 @@ function start() {
     tex.anisotropy = maxAniso;
     const mat = new THREE.ShaderMaterial({
       uniforms: {
-        uMap: { value: tex }, uTime: { value: 0 }, uGlitch: { value: 0 }, uOpacity: { value: 0 },
+        uMap: { value: tex }, uTime: { value: 0 }, uGlitch: { value: 0 }, uOpacity: { value: 0 }, uPlain: { value: 1 },
         uHover: { value: 0 }, uSheen: { value: i }, uDim: { value: 1 }, uAlpha: { value: 0.4 }, uMouse: { value: new THREE.Vector2(0.5, 0.5) },
       },
       vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide, transparent: true,
