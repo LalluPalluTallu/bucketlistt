@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/rope.css?v=18">
+  <link rel="stylesheet" href="css/rope.css?v=22">
 
   <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free).
        This is for US to count visitors. Visitors never log in or sign up. -->
@@ -124,7 +124,7 @@
         <header class="pp-head reveal">
           <p class="mono label-safe">PARENT PASS</p>
           <h2 id="pass-title">Mummy won't allow? Send her a <span class="pp-shine">Parent Pass.</span></h2>
-          <p class="pp-sub">5 questions every parent asks. 5 straight answers. Tap a question to play the answer.</p>
+          <p class="pp-sub">5 questions every parent asks. 5 straight answers. <span class="pp-sub-3d">Scroll through the reels and tap 🔊 for sound.</span><span class="pp-sub-flat">Tap a question to play the answer.</span></p>
         </header>
         <ol class="pq-list reveal">
           <li class="pq" data-q="1" style="--i:0">
@@ -179,10 +179,23 @@
           </li>
         </ol>
         <div class="pp-foot reveal">
-          <button class="btn btn-safe btn-shine" id="ppSend" type="button" data-track="cta_parent_pass_send">Send all 5 answers to Mummy/Papa 📲</button>
+          <div class="pp-btns">
+            <button class="btn btn-safe btn-shine" id="ppSend" type="button" data-track="cta_parent_pass_send">Send all 5 answers<span class="pp-long"> to Mummy/Papa</span> 📲</button>
+            <a class="btn pp-safety" href="https://www.bucketlistt.com/safety-guidelines?utm_source=thenextbet&amp;utm_medium=webapp&amp;utm_campaign=gods_fav&amp;utm_content=pp_safety_page" target="_blank" rel="noopener" data-out="pp_safety_page">🛡️ <span class="pp-long">Bucketlistt </span>Safety guidelines ↗</a>
+          </div>
           <p class="pp-note">Opens WhatsApp with a link back to these answers. No login.</p>
         </div>
       </div>
+      <!-- 3D mode: the reels orbit the rope (js/rope.js); this box shows the front reel's question, quote and buttons -->
+      <div class="pp-info" id="ppInfo" aria-live="polite">
+        <p class="mono pi-num" id="ppNum">01 / 05</p>
+        <div class="pi-body" id="ppBody"></div>
+        <div class="pi-btns">
+          <button class="pi-sound mono" id="ppMute" type="button" aria-pressed="false">🔇 Tap for sound</button>
+          <button class="pq-send mono" id="ppSendOne" type="button">Send this answer 📲</button>
+        </div>
+      </div>
+     </div>
      <canvas class="fluid-edge" id="fluidEdge" aria-hidden="true"></canvas>
     </section>
 
@@ -214,7 +227,7 @@
   <!-- Our code: data → tracking → page UI (works without 3D) → 3D scene (module) -->
   <script src="js/data.js?v=6"></script>
   <script src="js/track.js"></script>
-  <script src="js/rope-ui.js?v=15"></script>
-  <script type="module" src="js/rope.js?v=13"></script>
+  <script src="js/rope-ui.js?v=17"></script>
+  <script type="module" src="js/rope.js?v=14"></script>
 </body>
 </html>

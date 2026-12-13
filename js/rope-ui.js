@@ -284,6 +284,12 @@
   /* ---------- The fluid split into Parent Pass ----------
      A liquid surface (wavy, sloshing, throwing droplets) rises up the screen as #parent-pass scrolls in.
      Below it: the Parent Pass layer. Above it: the adventure cards and rope. */
+  const PP_LEN = 4.5;                                      // section height in screens (3D mode): rise in + 4 reel steps + a pause on the last
+  const fluidState = { t: 0, A: 0, base: 0, time: 0 };
+  function passProgress() {                                // 0 when Parent Pass has just landed, 1 when the last reel is at the front
+    const sec = document.getElementById("parent-pass"); if (!sec) return 0;
+    return clamp(-sec.getBoundingClientRect().top / (window.innerHeight * (PP_LEN - 1.5)), 0, 1);
+  }
   const fpSec = document.getElementById("parent-pass"), fpLayer = document.getElementById("passLayer"), fpCan = document.getElementById("fluidEdge");
   if (fpSec && fpLayer && fpCan) {
     const fctx = fpCan.getContext("2d"), fpReveals = [...fpLayer.querySelectorAll(".reveal")], fpGrid = fpLayer.querySelector(".pass-grid");
@@ -305,14 +311,19 @@
       fpLayer.style.visibility = t > 0 ? "visible" : "hidden";
       fpLayer.classList.toggle("full", t > 0.9);
       // Tall content (phones): the section gets longer and the content scrolls up inside the layer once it has landed
-      const over = Math.max(0, fpGrid.offsetHeight + fpPadY - H);
-      const wantH = Math.round(H * 1.7 + over);
+      // 3D mode: the section is long, so the 5 reels can orbit the rope while you scroll (js/rope.js).
+      // Without 3D, tall content (phones) scrolls up inside the layer once it has landed.
+      const has3d = document.body.classList.contains("has-3d");
+      const over = has3d ? 0 : Math.max(0, fpGrid.offsetHeight + fpPadY - H);
+      const wantH = Math.round(has3d ? H * PP_LEN : H * 1.7 + over);
       if (fpSec.offsetHeight !== wantH) fpSec.style.height = wantH + "px";
       fpLayer.classList.toggle("tall", over > 0);
       const rTop = fpSec.getBoundingClientRect().top;
       fpGrid.style.transform = over > 0 ? "translateY(" + (-Math.min(over, Math.max(0, -rTop))) + "px)" : "";
       const push = Math.min(0, fpSec.getBoundingClientRect().bottom - H);      // Book now's split pushes it up later
       fpLayer.style.transform = push ? "translateY(" + push + "px)" : "";
+      // Tell the 3D rope where the liquid surface is: its pulses turn green below it.
+      { const A = H * (W < 720 ? 0.045 : 0.06) * (0.3 + 0.7 * Math.sin(Math.PI * t)); fluidState.t = t; fluidState.A = A; fluidState.base = (1 - t) * (H + 2.2 * A) - 1.1 * A; fluidState.time = fTime; }
       if (t > 0.72 !== landed) { landed = t > 0.72; fpReveals.forEach((el) => el.classList.toggle("shown", landed)); }
       if (!on) {
         if (fpT !== t) { fpLayer.style.clipPath = t >= 1 ? "none" : "inset(100% 0 0 0)"; fpCan.style.visibility = "hidden"; drops = []; }
@@ -422,6 +433,7 @@
   /* ---------- Parent Pass: 5 parent questions, each answered by a vertical reel ----------
      Tap a question (or its reel) to play that answer with sound; the others pause and dim.
      The background music fades out while an answer plays and comes back after. */
+  const PP = { sound: false, infoShow: () => {}, infoPlace: () => {}, audio: () => {}, toggleSound: () => {}, pick: 0 };
   const pqItems = [...document.querySelectorAll(".pq")], pqList = document.querySelector(".pq-list");
   if (pqItems.length) {
     let musicWasOn = false;
@@ -478,6 +490,48 @@
     const ppSend = document.getElementById("ppSend");
     if (ppSend) ppSend.addEventListener("click", () => ppShare(null));
 
+    /* 3D mode: the reels orbit the rope (js/rope.js). The front reel plays muted; this box shows its
+       question, the Bucketlistt line and the buttons. Sound stays on for the next reels once turned on. */
+    const ppInfo = document.getElementById("ppInfo"), ppBody = document.getElementById("ppBody"),
+          ppNum = document.getElementById("ppNum"), ppMute = document.getElementById("ppMute"), ppSendOne = document.getElementById("ppSendOne");
+    let ppIdx = -1, ppOn = false;
+    function paintMute() {
+      ppMute.textContent = PP.sound ? "🔊 Sound on" : "🔇 Tap for sound";
+      ppMute.setAttribute("aria-pressed", PP.sound ? "true" : "false");
+      ppMute.classList.toggle("on", PP.sound);
+    }
+    PP.toggleSound = () => { PP.sound = !PP.sound; paintMute(); track(PP.sound ? "pp_sound_on" : "pp_sound_off"); };
+    ppMute.addEventListener("click", PP.toggleSound);
+    ppSendOne.addEventListener("click", () => { if (ppIdx >= 0) ppShare(String(ppIdx + 1), pqItems[ppIdx].querySelector(".pq-ask").lastChild.textContent.trim()); });
+    paintMute();
+    PP.infoShow = (on, i) => {
+      if (on && i !== ppIdx) {
+        ppIdx = i;
+        const li = pqItems[i];
+        ppNum.textContent = "0" + (i + 1) + " / 0" + pqItems.length;
+        ppBody.innerHTML = "";
+        [".pq-ask", ".pq-quote", ".pq-more"].forEach((sel) => { const el = li.querySelector(sel); if (el) ppBody.appendChild(el.cloneNode(true)); });
+        if (ppOn) { ppInfo.classList.remove("on"); void ppInfo.offsetWidth; ppInfo.classList.add("on"); }
+      }
+      if (on === ppOn) return;
+      ppOn = on;
+      ppInfo.classList.toggle("on", on);
+      ppInfo.parentElement.classList.toggle("info-on", on);
+    };
+    PP.infoPlace = (ax, ay, narrow) => {
+      const W = window.innerWidth, H = window.innerHeight, bw = ppInfo.offsetWidth, bh = ppInfo.offsetHeight;
+      let bx, by;
+      if (narrow) { bx = (W - bw) / 2; by = Math.max(ay - 18 - bh, 96); }
+      else { bx = Math.min(ax + 48, W - bw - 28); by = clamp(ay - bh / 2, 96, H - bh - 110); }
+      ppInfo.style.left = Math.round(bx) + "px"; ppInfo.style.top = Math.round(by) + "px";
+    };
+    // A reel is playing out loud: the background music steps aside, and comes back after.
+    PP.audio = (on) => {
+      if (on) { reelHold = true; if (playing || !audio.paused) { musicWasOn = true; stopMusic(); } }
+      else { reelHold = false; if (musicWasOn) { musicWasOn = false; if (wantSound) startMusic(); } }
+    };
+    PP.pick = Math.max(0, (parseInt(new URLSearchParams(location.search).get("pp"), 10) || 1) - 1);
+
     // Opened from a shared link with ?pp=N: highlight that answer (and bring it into view on phones)
     const want = parseInt(new URLSearchParams(location.search).get("pp"), 10);
     const pick = pqItems[want - 1];
@@ -501,6 +555,9 @@
     fallback: fallback,
     infoShow: infoShow,
     infoPlace: infoPlace,
+    passProgress: passProgress,
+    fluid: fluidState,
+    pp: PP,
     onActive: null,
   };
   setActive(0);

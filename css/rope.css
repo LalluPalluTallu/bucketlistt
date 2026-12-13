@@ -651,3 +651,71 @@ body::before {
   .fluid-bg i { animation: none; }
   .split-layer .book-inner { transition: none; }
 }
+
+/* ---------- Parent Pass in 3D: the rope carries on (green), the reels orbit it ---------- */
+.pp-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.pp-safety {
+  color: var(--cream); background: rgba(111,224,163,.08); border: 1px solid rgba(111,224,163,.55);
+  box-shadow: 0 0 24px rgba(111,224,163,.12); transition: background .2s ease, box-shadow .2s ease;
+}
+.pp-safety:hover { background: rgba(111,224,163,.18); box-shadow: 0 0 34px rgba(111,224,163,.3); }
+.pp-sub-3d, .pp-info { display: none; }
+.has-3d .pp-sub-3d { display: inline; }
+.has-3d .pp-sub-flat, .has-3d .pq-list { display: none; }
+.has-3d .split-layer.pass-layer {
+  display: block; padding: 0;
+  background: radial-gradient(ellipse 90% 60% at 50% 115%, rgba(30,158,90,.28), transparent 65%), rgba(3,18,10,.3);
+}
+.has-3d .fluid-bg i { opacity: .12; }
+.has-3d .pass-grid.pp {
+  position: absolute; inset: 0; max-width: none; margin: 0; padding: 96px 40px 30px; transform: none !important;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; pointer-events: none;
+}
+.has-3d .pass-grid.pp > * { pointer-events: auto; }
+.has-3d .pp-head { text-align: left; margin: 0; max-width: 400px; }
+.has-3d .pp-head h2 { font-size: clamp(26px, 2.7vw, 40px); }
+.has-3d .pp-sub { font-size: 15px; }
+.has-3d .pp-foot { text-align: left; margin: 0; }
+.has-3d .pp-btns { justify-content: flex-start; }
+
+.has-3d .pp-info {
+  display: block; position: absolute; left: 0; top: 0; z-index: 2; width: 330px; max-width: calc(100vw - 32px);
+  padding: 14px 16px 16px; border: 1px solid rgba(111,224,163,.6); border-radius: 14px;
+  background: rgba(6,18,12,.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 34px rgba(111,224,163,.2); visibility: hidden; opacity: 0; pointer-events: none;
+}
+.has-3d .pp-info.on { visibility: visible; opacity: 1; pointer-events: auto; animation: glitchIn .6s steps(1, end) .1s both; }
+.pi-num { font-size: 12px; letter-spacing: .14em; color: #6fe0a3; margin-bottom: 10px; }
+.pi-body { display: grid; gap: 10px; margin-bottom: 12px; }
+.pi-body .pq-ask { min-height: 0; cursor: default; }
+.pi-body .pq-ask:hover { transform: none; box-shadow: none; }
+.pi-body .pq-more { margin-top: 0; }
+.pi-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.pi-btns .pq-send { margin: 0; }
+.pi-sound {
+  padding: 7px 12px; border-radius: 999px; font-size: 11px; letter-spacing: .06em; cursor: pointer; color: #1b1205;
+  background: #F5B301; border: 1px solid #F5B301; box-shadow: 0 0 0 0 rgba(245,179,1,.5); animation: piPulse 2s ease-out infinite;
+}
+.pi-sound.on { color: var(--cream); background: rgba(111,224,163,.15); border-color: #6fe0a3; animation: none; }
+@keyframes piPulse { 70% { box-shadow: 0 0 0 10px rgba(245,179,1,0); } 100% { box-shadow: 0 0 0 0 rgba(245,179,1,0); } }
+
+@media (max-width: 899px) {
+  .has-3d .pass-grid.pp { padding: 82px 16px 18px; align-items: stretch; }
+  .has-3d .pp-head { max-width: none; text-align: center; }
+  .has-3d .pp-head .label-safe { margin-bottom: 4px; }
+  .has-3d .pp-head h2 { font-size: 21px; }
+  .has-3d .pp-sub, .has-3d .pp-note { display: none; }
+  .has-3d .pp-btns { justify-content: center; gap: 8px; }
+  .has-3d .pp-btns .btn { padding: 10px 12px; font-size: 12.5px; white-space: nowrap; min-height: 44px; }
+  .has-3d .pp-info { padding: 10px 12px 12px; }
+  .has-3d .pi-body { gap: 6px; margin-bottom: 8px; }
+  .has-3d .pi-body .pq-ask { font-size: 13px; padding: 6px 9px; }
+  .has-3d .pi-body .pq-quote p { font-size: 12.5px; }
+  .has-3d .pp-head { transition: opacity .3s ease; }
+  .has-3d .pass-layer.info-on .pp-head { opacity: 0; pointer-events: none; }
+  .has-3d .pp-long { display: none; }
+  .has-3d .pp-btns { flex-wrap: nowrap; }
+  .has-3d .pi-btns { flex-wrap: nowrap; gap: 6px; }
+  .has-3d .pi-btns button { font-size: 10.5px; padding: 6px 9px; letter-spacing: .02em; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .pi-sound { animation: none; } }

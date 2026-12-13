@@ -78,20 +78,35 @@ function start() {
     }
   }
   // Shared by the glass strands and the fibres: time, and how "frayed open" the rope is (0 = tight braid).
-  const ropeU = { uTime: { value: 0 }, uSpread: { value: 1 } };
+  // uFl / uRes: where Parent Pass's liquid surface is on screen (from js/rope-ui.js); below it the rope turns green.
+  const ropeU = { uTime: { value: 0 }, uSpread: { value: 1 }, uFl: { value: new THREE.Vector4() }, uRes: { value: new THREE.Vector3(1, 1, 1) } };
   const ROPE_GLSL = /* glsl */`
     uniform float uTime, uSpread;
+    uniform vec4 uFl; uniform vec3 uRes;
     float rh(float n) { return fract(sin(n) * 43758.5453); }
     vec2 ctr(float y) { return vec2(0.55 * sin(y * 0.9) + 0.18 * sin(y * 2.1 + 1.3), 0.3 * sin(y * 0.37 + 2.1)); }
-    // Light pulses travelling UP the rope: a bright head with a fading tail. Red, white or yellow.
-    vec3 pulse(float y, float seed, float speed) {
+    // Light pulses travelling UP the rope: a bright head with a fading tail. Red, white or yellow;
+    // all greens in Parent Pass (g = 1).
+    vec3 pulse(float y, float seed, float speed, float g) {
       float ph = y * 0.22 - uTime * speed + seed * 7.31;
       float idx = floor(ph), f = fract(ph);
       float on = step(0.3, rh(idx * 1.7 + seed * 3.1));
       float k = rh(idx * 5.3 + seed);
-      vec3 col = k < 0.34 ? vec3(1.0, 0.16, 0.08) : (k < 0.67 ? vec3(1.0, 0.96, 0.9) : vec3(1.0, 0.72, 0.08));
-      return col * on * (pow(f, 14.0) * 2.6 + pow(f, 3.0) * 0.22);
+      vec3 cr = k < 0.34 ? vec3(1.0, 0.16, 0.08) : (k < 0.67 ? vec3(1.0, 0.96, 0.9) : vec3(1.0, 0.72, 0.08));
+      vec3 cg = k < 0.34 ? vec3(0.1, 1.0, 0.4) : (k < 0.67 ? vec3(0.75, 1.0, 0.85) : vec3(0.3, 1.0, 0.7));
+      return mix(cr, cg, g) * on * (pow(f, 14.0) * 2.6 + pow(f, 3.0) * 0.22);
     }`;
+  // Fragment shaders only: is this pixel below Parent Pass's liquid surface? (same wave as js/rope-ui.js)
+  const GREEN_GLSL = /* glsl */`
+    float greenAt() {
+      if (uFl.w < 0.5) return 0.0;
+      if (uFl.w > 1.5) return 1.0;
+      vec2 p = gl_FragCoord.xy / uRes.z; p.y = uRes.y - p.y;
+      float u = p.x / uRes.x * 6.2831853;
+      float s = uFl.y + uFl.x * (0.55 * sin(u * 1.2 + uFl.z * 1.7) + 0.3 * sin(u * 2.9 - uFl.z * 2.4) + 0.25 * sin(u * 0.6 + uFl.z * 0.8 + 1.3));
+      return smoothstep(-4.0, 4.0, p.y - s);
+    }`;
+  const strandGreen = [0x1e9e5a, 0x6fe0a3, 0xd9ffe9];
 
   // 1) Glass strands: see-through, bright only at the edges, with the pulses glowing inside.
   //    They fade away when the rope frays open (start & end of the page), leaving just fibres.
@@ -100,7 +115,7 @@ function start() {
   for (let k = 0; k < 3; k++) {
     const tube = new THREE.TubeGeometry(new Helix(0.19, 1.1, (k * TAU) / 3), SEGS, 0.16, mobile ? 8 : 14, false);
     const mat = new THREE.ShaderMaterial({
-      uniforms: Object.assign({ uCol: { value: new THREE.Color(strandColors[k]) }, uSeed: { value: k * 1.37 } }, ropeU),
+      uniforms: Object.assign({ uCol: { value: new THREE.Color(strandColors[k]) }, uColG: { value: new THREE.Color(strandGreen[k]) }, uSeed: { value: k * 1.37 } }, ropeU),
       vertexShader: /* glsl */`
         varying vec3 vN, vV; varying float vY;
         void main() {
@@ -108,14 +123,15 @@ function start() {
           vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vY = position.y;
           gl_Position = projectionMatrix * mv;
         }`,
-      fragmentShader: ROPE_GLSL + /* glsl */`
-        uniform vec3 uCol; uniform float uSeed;
+      fragmentShader: ROPE_GLSL + GREEN_GLSL + /* glsl */`
+        uniform vec3 uCol, uColG; uniform float uSeed;
         varying vec3 vN, vV; varying float vY;
         void main() {
           float fres = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.2);
           float hide = 1.0 - uSpread;
-          vec3 glow = pulse(vY, uSeed, 0.5) + pulse(vY + 2.1, uSeed + 4.0, 0.38) * 0.6;
-          vec3 col = uCol * (0.18 + fres * 0.9) + glow * 0.55;
+          float g = greenAt();
+          vec3 glow = pulse(vY, uSeed, 0.5, g) + pulse(vY + 2.1, uSeed + 4.0, 0.38, g) * 0.6;
+          vec3 col = mix(uCol, uColG, g) * (0.18 + fres * 0.9) + glow * 0.55;
           float a = (0.08 + fres * 0.5 + dot(glow, vec3(0.2))) * hide;
           if (a < 0.003) discard;
           gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));
@@ -167,10 +183,11 @@ function start() {
         vY = position.y; vSeed = seed; vCol = color;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
       }`,
-    fragmentShader: ROPE_GLSL + /* glsl */`
+    fragmentShader: ROPE_GLSL + GREEN_GLSL + /* glsl */`
       varying float vY, vSeed; varying vec3 vCol;
       void main() {
-        vec3 col = vCol * (0.14 - 0.05 * uSpread) + pulse(vY, vSeed, 0.42 + rh(vSeed) * 0.4) * (1.0 - 0.35 * uSpread);
+        float g = greenAt();
+        vec3 col = mix(vCol, vec3(0.3, 0.9, 0.55), g) * (0.14 - 0.05 * uSpread) + pulse(vY, vSeed, 0.42 + rh(vSeed) * 0.4, g) * (1.0 - 0.35 * uSpread);
         gl_FragColor = vec4(col, 1.0);
       }`,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -242,7 +259,7 @@ function start() {
   gGeo.setAttribute("position", new THREE.BufferAttribute(gPos, 3));
   gGeo.setAttribute("seed", new THREE.BufferAttribute(gSeed, 1));
   const glitchMat = new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uScale: { value: 1 }, uBurst: { value: 0 } },
+    uniforms: { uTime: { value: 0 }, uScale: { value: 1 }, uBurst: { value: 0 }, uG: { value: 0 } },
     vertexShader: /* glsl */`
       attribute float seed;
       uniform float uTime, uScale, uBurst;
@@ -260,6 +277,7 @@ function start() {
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: /* glsl */`
+      uniform float uG;
       varying float vSeed, vOn, vBar;
       float h(float n) { return fract(sin(n) * 43758.5453); }
       void main() {
@@ -270,6 +288,8 @@ function start() {
         if (abs(c.y) > hh) discard;
         float pick = h(vSeed * 3.7);
         vec3 col = pick < 0.45 ? vec3(0.93, 0.19, 0.14) : (pick < 0.78 ? vec3(0.2, 0.9, 1.0) : vec3(1.0, 0.95, 0.85));
+        vec3 colG = pick < 0.45 ? vec3(0.15, 1.0, 0.45) : (pick < 0.78 ? vec3(0.2, 0.95, 0.8) : vec3(0.8, 1.0, 0.88));
+        col = mix(col, colG, uG);
         gl_FragColor = vec4(col * 1.15, 0.85);
       }`,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -390,6 +410,61 @@ function start() {
   });
   UI.onActive = (i) => { if (!reduce && cards[i]) cards[i].userData.glitch = 1; };
 
+  /* ---------- Parent Pass reels ----------
+     The 5 answer reels orbit the rope the other way round. The front one plays (muted until the
+     visitor turns sound on in the info box, or taps the reel). */
+  const NR = 5, PP = UI.pp;
+  const rVids = [1, 2, 3, 4, 5].map((n) => {
+    const v = document.createElement("video");
+    v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
+    v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+    v.loop = true; v.preload = "none";
+    v.src = "assets/parent/q" + n + ".mp4?v=2";
+    return v;
+  });
+  const reels = rVids.map((v, i) => {
+    const tex = texLoader.load("assets/parent/q" + (i + 1) + ".jpg?v=2");
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = maxAniso;
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uMap: { value: tex }, uTime: { value: 0 }, uGlitch: { value: 0 }, uOpacity: { value: 0 },
+        uHover: { value: 0 }, uSheen: { value: i }, uDim: { value: 1 }, uAlpha: { value: 0.4 }, uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+      },
+      vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide, transparent: true,
+    });
+    const m = new THREE.Mesh(cardGeo, mat);
+    m.userData = { i: i, glitch: 0, hover: 0, live: false, alpha: 0.4 };
+    m.visible = false;
+    scene.add(m);
+    v.addEventListener("playing", () => {
+      if (mat.uniforms.uMap.value.isVideoTexture) return;
+      const vt = new THREE.VideoTexture(v);
+      vt.colorSpace = THREE.SRGBColorSpace;
+      mat.uniforms.uMap.value = vt;
+    });
+    return m;
+  });
+  function setReelLive(i, on) {
+    const ud = reels[i].userData, v = rVids[i];
+    if (ud.live === on) return;
+    ud.live = on;
+    if (on) {
+      ud.glitch = reduce ? 0 : 1;
+      try { v.currentTime = 0; } catch (e) {}
+      v.muted = !PP.sound;
+      const p = v.play();
+      if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => { ud.live = false; }); });
+    } else v.pause();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) reels.forEach((r, i) => setReelLive(i, false));
+  });
+  // Opened from a shared link (?pp=N#parent-pass): jump to that reel once the section has its full length.
+  if (PP.pick > 0 && location.hash === "#parent-pass") {
+    setTimeout(() => window.scrollTo(0, passSec.offsetTop + PP.pick * 0.75 * window.innerHeight), 700);
+  }
+
   /* ---------- Floating embers ---------- */
   const P = mobile ? 260 : 650;
   const pPos = new Float32Array(P * 3), pSpd = new Float32Array(P);
@@ -439,14 +514,18 @@ function start() {
     pointerActive = true;
   }, { passive: true });
   const raycaster = new THREE.Raycaster();
-  function hit(x, y) {
+  function hit(x, y, list) {
     raycaster.setFromCamera(new THREE.Vector2(x, y), camera);
-    const hits = raycaster.intersectObjects(cards.filter((c) => c.visible), false);
+    const hits = raycaster.intersectObjects((list || cards).filter((c) => c.visible), false);
     return hits.length ? hits[0] : null;
   }
   document.addEventListener("click", (e) => {
-    if (e.target.closest("a, button, .glass, .info, .phone, .menu, .chip")) return;
-    const h = hit((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+    if (e.target.closest("a, button, .glass, .info, .phone, .menu, .chip, .pp-info, .pp-head, .pp-foot")) return;
+    const nx = (e.clientX / window.innerWidth) * 2 - 1, ny = -(e.clientY / window.innerHeight) * 2 + 1;
+    // Parent Pass: tapping the playing reel turns its sound on / off
+    const rh = hit(nx, ny, reels);
+    if (rh && rh.object.userData.live) { PP.toggleSound(); return; }
+    const h = hit(nx, ny);
     if (!h || h.object.material.uniforms.uOpacity.value < 0.5) return;
     const a = ACTIVITIES[h.object.userData.i];
     track("hype_open_" + a.id + "_card");
@@ -458,6 +537,10 @@ function start() {
   const tP = new THREE.Vector3(), tL = new THREE.Vector3();
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   let ring = 0, spin = 0, time = 0, settled = 0, spread = 1, last = performance.now();
+  let ring2 = 0, settled2 = 0, audible = false;
+  const cRed = { key: new THREE.Color(0xff5a2a), gold: new THREE.Color(0xffb83a), rim: new THREE.Color(0x9a5bff), bg: new THREE.Color(0x0b0a10) };
+  const cGrn = { key: new THREE.Color(0x2aff8a), gold: new THREE.Color(0xa8ff5a), rim: new THREE.Color(0x1fc9b0), bg: new THREE.Color(0x07110c) };
+  const white = new THREE.Color(1, 1, 1), mint = new THREE.Color(0.45, 1, 0.65);
   const anchor = new THREE.Vector3();
 
   function frame(now) {
@@ -472,9 +555,20 @@ function start() {
     const bookT = smooth(UI.enterProgress(bookSec));
     const active = UI.getActive();
 
+    // Parent Pass's liquid: how far it has risen (0..1), and where its surface is, for the green rope.
+    const fl = UI.fluid || { t: 0, A: 0, base: 0, time: 0 }, flT = fl.t, gG = smooth(flT);
+    ropeU.uFl.value.set(fl.A, fl.base, fl.time, flT <= 0 ? 0 : (flT >= 1 ? 2 : 1));
+    ropeU.uRes.value.set(window.innerWidth, window.innerHeight, renderer.getPixelRatio());
+    key.color.lerpColors(cRed.key, cGrn.key, gG); gold.color.lerpColors(cRed.gold, cGrn.gold, gG); rim.color.lerpColors(cRed.rim, cGrn.rim, gG);
+    scene.background.lerpColors(cRed.bg, cGrn.bg, gG); scene.fog.color.copy(scene.background);
+    hazeMat.color.lerpColors(white, mint, gG); embers.material.color.lerpColors(white, mint, gG);
+    glitchMat.uniforms.uG.value = gG;
+
     // Column: constant slow spin + scroll-driven turn, and it slides up as you scroll (feels endless).
-    spin += (reduce ? 0 : 0.22) * dt;
-    column.rotation.y = spin + window.scrollY * 0.0016;
+    // From Parent Pass on, it turns the other way.
+    spin += (reduce ? 0 : 0.22) * (1 - 2 * gG) * dt;
+    const sPass = passSec.offsetTop - window.innerHeight, sy = window.scrollY;
+    column.rotation.y = spin + (sy < sPass ? sy : 2 * sPass - sy) * 0.0016;
     column.position.y = window.scrollY * 0.0019;
     // The split into Book now: the rope glitches out (flickers, jumps sideways, splits colour) and is gone by the end.
     const sT = UI.splitT || 0, cv = renderer.domElement;
@@ -499,8 +593,6 @@ function start() {
     tL.set(narrow ? 0 : 0.6, 0.3, 0);
     tP.lerp(V(0, 0.3, 9.5 + mz), inOrbit);
     tL.lerp(V(0, narrow ? 1.1 : 0.1, 0), inOrbit);   // phones: cards sit lower, leaving room for the info box above
-    tP.lerp(V(narrow ? 0 : -3.2, 0.5, 10 + mz), passT);
-    tL.lerp(V(narrow ? 0 : -2.4, 0.2, 0), passT);
     tP.lerp(V(0, 0, 13 + mz), bookT);
     tL.lerp(V(0, 0.6, 0), bookT);
     if (pointerActive && !narrow && !reduce) { tP.x += pointer.x * 0.45; tP.y += pointer.y * 0.3; }
@@ -572,6 +664,61 @@ function start() {
       UI.infoPlace((anchor.x + 1) / 2 * window.innerWidth, (1 - anchor.y) / 2 * window.innerHeight, narrow);
     }
     if (!narrow) document.body.style.cursor = frontHit && frontHit.object.material.uniforms.uOpacity.value > 0.5 ? "pointer" : "";
+
+    // Parent Pass reels: same spiral staircase as the adventure cards, but turning the other way
+    // (the next reel comes down from above into the front spot).
+    const pp = UI.passProgress();
+    const x2 = pp * (NR - 1), b2 = Math.floor(x2), f2 = x2 - b2;
+    const step2 = b2 + smooth(clamp((f2 - 0.3) / 0.4, 0, 1));
+    ring2 = lerp(ring2, step2 * (TAU / NR), reduce ? 1 : 1 - Math.pow(0.0015, dt));
+    const ppActive = clamp(Math.round(x2), 0, NR - 1);
+    const pop2 = clamp((flT - 0.5) / 0.5, 0, 1), exit2 = clamp(bookT * 1.5, 0, 1);
+    const turned2 = ring2 / (TAU / NR);
+    let reelHit = null;
+    if (pointerActive && !narrow && pop2 > 0) reelHit = hit(pointer.x, pointer.y, reels);
+    let anyAudible = false;
+    for (let i = 0; i < NR; i++) {
+      const c = reels[i], u = c.material.uniforms, ud = c.userData;
+      const stag = clamp(pop2 * 1.7 - i * 0.14, 0, 1);
+      const a = -i * (TAU / NR) + ring2;
+      const front = (Math.cos(a) + 1) / 2;
+      const bob = reduce ? 0 : Math.sin(time * 0.8 + i * 1.7 + 1) * 0.07;
+      const lvl = (i - turned2) * DY;
+      c.position.set(Math.sin(a) * (R + exit2 * 3), lvl + bob - (1 - stag) * 1.5 + exit2 * 1.5, Math.cos(a) * (R + exit2 * 3));
+      c.lookAt(camera.position);
+      c.rotateY(Math.atan2(Math.sin(a), Math.cos(a)) * 0.55);
+      const sc = stag <= 0 ? 0 : easeOutBack(stag) * (0.78 + 0.32 * Math.pow(front, 3));
+      c.scale.setScalar(Math.max(sc, 0.0001));
+      ud.glitch = Math.max(0, ud.glitch - dt * 2.2);
+      if (!reduce && i === ppActive && Math.random() < 0.004) ud.glitch = Math.max(ud.glitch, 0.35);
+      const hovering = reelHit && reelHit.object === c && ud.live;
+      ud.hover = lerp(ud.hover, hovering && !reduce ? 1 : 0, 1 - Math.pow(0.01, dt));
+      if (hovering) u.uMouse.value.copy(reelHit.uv);
+      u.uTime.value = time; u.uGlitch.value = reduce ? 0 : ud.glitch; u.uHover.value = ud.hover;
+      u.uSheen.value = a; u.uDim.value = 0.55 + 0.45 * front;
+      u.uOpacity.value = stag * (1 - exit2);
+      c.visible = stag > 0.001 && exit2 < 0.999;
+      const live = c.visible && i === ppActive && front > 0.85 && exit2 < 0.5 && flT > 0.9;
+      setReelLive(i, live);
+      if (live) { rVids[i].muted = !PP.sound; if (PP.sound && !rVids[i].paused) anyAudible = true; }
+      ud.alpha = lerp(ud.alpha, live ? 1 : 0.32, reduce ? 1 : 1 - Math.pow(0.004, dt));
+      u.uAlpha.value = ud.alpha;
+      c.renderOrder = live ? 2 : 1;
+    }
+    if (anyAudible !== audible) { audible = anyAudible; PP.audio(audible); }
+    // Info box for the front reel: question, Bucketlistt line, sound + send buttons.
+    const rc = reels[ppActive];
+    const rcFront = (Math.cos(-ppActive * (TAU / NR) + ring2) + 1) / 2;
+    const parked2 = flT >= 0.99 && exit2 < 0.02 && rc.material.uniforms.uOpacity.value > 0.98 && rcFront > 0.993;
+    settled2 = parked2 ? settled2 + dt : 0;
+    PP.infoShow(settled2 > 0.12, ppActive);
+    if (settled2 > 0.12) {
+      rc.updateMatrixWorld();
+      anchor.set(narrow ? 0 : CW / 2 - 0.12, narrow ? CH / 2 : CH * 0.1, 0);
+      rc.localToWorld(anchor).project(camera);
+      PP.infoPlace((anchor.x + 1) / 2 * window.innerWidth, (1 - anchor.y) / 2 * window.innerHeight, narrow);
+    }
+    if (!narrow && reelHit && reelHit.object.userData.live) document.body.style.cursor = "pointer";
 
     // Embers drift upward.
     if (!reduce) {
