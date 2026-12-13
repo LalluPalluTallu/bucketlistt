@@ -699,21 +699,21 @@ body::before {
 /* ---------- Parent Pass heading: "PARENTS WON'T ALLOW?" flies in with glitches, then the line under it ---------- */
 .pp-title { display: grid; gap: 12px; margin: 0; }
 .pt-1 {
-  position: relative; display: block; max-width: 13.5ch; font-family: var(--mono); font-weight: 700;
+  position: relative; display: block; width: min-content; max-width: none; font-family: var(--mono); font-weight: 700;
   font-size: clamp(30px, 3.4vw, 54px); line-height: 1.02; letter-spacing: .02em; opacity: 0;
-  background-image: linear-gradient(100deg, #EFFFF5 0 40%, #fff 47%, #6fe0a3 50%, #fff 53%, #EFFFF5 60% 100%);
+  background-image: linear-gradient(100deg, #FFECEC 0 40%, #fff 47%, #ff3b4e 50%, #fff 53%, #FFECEC 60% 100%);
   background-size: 300% 100%; background-position: 100% 0;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 6px rgba(111,224,163,.8)) drop-shadow(0 0 24px rgba(30,158,90,.55));
+  filter: drop-shadow(0 0 6px rgba(255,70,85,.85)) drop-shadow(0 0 24px rgba(200,20,40,.6));
 }
 .pt-2 { position: relative; display: block; width: fit-content; font-size: clamp(19px, 1.8vw, 27px); font-weight: 800; line-height: 1.15; opacity: 0; }
-.pt-1 .streak { right: 100%; transform-origin: right center; background: linear-gradient(90deg, transparent, rgba(111,224,163,.95)); }
+.pt-1 .streak { right: 100%; transform-origin: right center; background: linear-gradient(90deg, transparent, rgba(255,70,85,.95)); }
 .pt-1::before, .pt-1::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .pt-1::before { -webkit-text-fill-color: #00e5ff; color: #00e5ff; }
 .pt-1::after { -webkit-text-fill-color: #ff1f4b; color: #ff1f4b; }
 .pt-flash {
   position: absolute; left: -10%; right: -10%; bottom: -8px; height: 2px; opacity: 0; transform: scaleX(0); pointer-events: none;
-  background: linear-gradient(90deg, transparent, #fff 30%, #6fe0a3 50%, #fff 70%, transparent); box-shadow: 0 0 16px 3px rgba(111,224,163,.7);
+  background: linear-gradient(90deg, transparent, #fff 30%, #ff3b4e 50%, #fff 70%, transparent); box-shadow: 0 0 16px 3px rgba(111,224,163,.7);
 }
 .pp-head.shown .pt-1 {
   animation-name: ptIn, ptGlow, sweep, twitch; animation-duration: 1.05s, 2.4s, 5s, 4.6s; animation-delay: .1s, 1.15s, 1.3s, 1.6s;
@@ -728,12 +728,12 @@ body::before {
 @keyframes ptIn {
   0%   { opacity: 0; transform: translateX(-70vw) skewX(-22deg); filter: blur(8px); clip-path: none; }
   15%  { opacity: 1; }
-  60%  { transform: translateX(2vw) skewX(-5deg); filter: blur(0) drop-shadow(0 0 16px rgba(160,255,200,1)); clip-path: none; }
+  60%  { transform: translateX(2vw) skewX(-5deg); filter: blur(0) drop-shadow(0 0 16px rgba(255,150,160,1)); clip-path: none; }
   68%  { transform: translateX(14px) skewX(-12deg); clip-path: inset(0 0 55% 0); }
   76%  { transform: translateX(-10px); clip-path: inset(45% 0 0 0); }
   84%  { transform: translateX(5px) skewX(6deg); clip-path: inset(20% 0 30% 0); }
   92%  { transform: translateX(-3px); clip-path: inset(60% 0 5% 0); }
-  100% { opacity: 1; transform: none; clip-path: inset(-50% -10% -50% -10%); filter: drop-shadow(0 0 6px rgba(111,224,163,.8)) drop-shadow(0 0 24px rgba(30,158,90,.55)); }
+  100% { opacity: 1; transform: none; clip-path: inset(-50% -10% -50% -10%); filter: drop-shadow(0 0 6px rgba(255,70,85,.85)) drop-shadow(0 0 24px rgba(200,20,40,.6)); }
 }
 @keyframes ptIn2 {
   0%   { opacity: 0; transform: translateX(40vw) skewX(20deg); filter: blur(6px); }
@@ -743,8 +743,8 @@ body::before {
   100% { opacity: 1; transform: none; clip-path: inset(-50% -10%); text-shadow: 0 4px 30px rgba(0,0,0,.6); }
 }
 @keyframes ptGlow {
-  from { filter: drop-shadow(0 0 6px rgba(111,224,163,.8)) drop-shadow(0 0 24px rgba(30,158,90,.55)); }
-  to   { filter: drop-shadow(0 0 10px rgba(170,255,210,1)) drop-shadow(0 0 44px rgba(30,158,90,.9)); }
+  from { filter: drop-shadow(0 0 6px rgba(255,70,85,.85)) drop-shadow(0 0 24px rgba(200,20,40,.6)); }
+  to   { filter: drop-shadow(0 0 10px rgba(255,160,170,1)) drop-shadow(0 0 44px rgba(220,20,45,.95)); }
 }
 body:not(.has-3d) .pt-1, body:not(.has-3d) .pt-2 { margin-left: auto; margin-right: auto; }
 .has-3d .pt-1, .has-3d .pt-2 { margin-left: 0; }
@@ -842,7 +842,7 @@ body:not(.has-3d) .pt-1, body:not(.has-3d) .pt-2 { margin-left: auto; margin-rig
   .has-3d .pp-head { text-align: left; }
   .has-3d .pp-title { justify-items: start; gap: 4px; }
   .has-3d .pt-1, .has-3d .pt-2 { margin: 0; }
-  .has-3d .pt-1 { font-size: 18px; max-width: none; }
+  .has-3d .pt-1 { font-size: 18px; }
   .has-3d .pt-2 { font-size: 13px; }
   .has-3d .pass-layer.info-on .pp-head { opacity: 1; pointer-events: auto; }
   .has-3d .pp-btns { align-items: flex-start; gap: 2px; }
