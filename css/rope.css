@@ -664,9 +664,9 @@ body::before {
 .has-3d .pp-sub-flat, .has-3d .pq-list { display: none; }
 .has-3d .split-layer.pass-layer {
   display: block; padding: 0;
-  background: radial-gradient(ellipse 90% 60% at 50% 115%, rgba(30,158,90,.28), transparent 65%), rgba(3,18,10,.3);
+  background: none;   /* nothing over the 3D: the reels show untinted (the scene itself turns green) */
 }
-.has-3d .fluid-bg i { opacity: .12; }
+.has-3d .fluid-bg { display: none; }
 .has-3d .pass-grid.pp {
   position: absolute; inset: 0; max-width: none; margin: 0; padding: 96px 40px 30px; transform: none !important;
   display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; pointer-events: none;
@@ -699,16 +699,14 @@ body::before {
 /* ---------- Parent Pass heading: "PARENTS WON'T ALLOW?" flies in with glitches, then the line under it ---------- */
 .pp-title { display: grid; gap: 12px; margin: 0; }
 .pt-1 {
-  position: relative; display: block; width: min-content; max-width: none; font-family: var(--mono); font-weight: 700;
-  font-size: clamp(30px, 3.4vw, 54px); line-height: 1.02; letter-spacing: .02em; opacity: 0;
-  background-image: linear-gradient(100deg, #FFECEC 0 40%, #fff 47%, #ff3b4e 50%, #fff 53%, #FFECEC 60% 100%);
-  background-size: 300% 100%; background-position: 100% 0;
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  position: relative; display: block; width: min-content; max-width: none; font-family: "Poppins", system-ui, sans-serif; font-weight: 800;
+  font-size: clamp(30px, 3.4vw, 54px); line-height: 1.05; letter-spacing: 0; opacity: 0; color: #fff;
   filter: drop-shadow(0 0 6px rgba(255,70,85,.85)) drop-shadow(0 0 24px rgba(200,20,40,.6));
 }
 .pt-2 { position: relative; display: block; width: fit-content; font-size: clamp(19px, 1.8vw, 27px); font-weight: 800; line-height: 1.15; opacity: 0; }
+.pt-1 .pt-red { color: #EE3124; }
 .pt-1 .streak { right: 100%; transform-origin: right center; background: linear-gradient(90deg, transparent, rgba(255,70,85,.95)); }
-.pt-1::before, .pt-1::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.pt-1::before, .pt-1::after { content: attr(data-text); position: absolute; inset: 0; width: min-content; opacity: 0; pointer-events: none; }
 .pt-1::before { -webkit-text-fill-color: #00e5ff; color: #00e5ff; }
 .pt-1::after { -webkit-text-fill-color: #ff1f4b; color: #ff1f4b; }
 .pt-flash {
@@ -716,9 +714,9 @@ body::before {
   background: linear-gradient(90deg, transparent, #fff 30%, #ff3b4e 50%, #fff 70%, transparent); box-shadow: 0 0 16px 3px rgba(111,224,163,.7);
 }
 .pp-head.shown .pt-1 {
-  animation-name: ptIn, ptGlow, sweep, twitch; animation-duration: 1.05s, 2.4s, 5s, 4.6s; animation-delay: .1s, 1.15s, 1.3s, 1.6s;
-  animation-timing-function: cubic-bezier(.16,.9,.25,1), ease-in-out, linear, steps(1, end);
-  animation-iteration-count: 1, infinite, infinite, infinite; animation-direction: normal, alternate, normal, normal; animation-fill-mode: both, none, none, none;
+  animation-name: ptIn, ptGlow, twitch; animation-duration: 1.05s, 2.4s, 4.6s; animation-delay: .1s, 1.15s, 1.6s;
+  animation-timing-function: cubic-bezier(.16,.9,.25,1), ease-in-out, steps(1, end);
+  animation-iteration-count: 1, infinite, infinite; animation-direction: normal, alternate, normal; animation-fill-mode: both, none, none;
 }
 .pp-head.shown .pt-1 .streak { animation: streak .8s ease-out calc(.1s + var(--d, 0s)) both; }
 .pp-head.shown .pt-1::before { animation: ghostIn .9s steps(1, end) .7s, ghostA 4.6s steps(1, end) 1.6s infinite; }

@@ -141,7 +141,8 @@ function start() {
         }`,
       transparent: true, depthWrite: false,
     });
-    column.add(new THREE.Mesh(tube, mat));
+    const strand = new THREE.Mesh(tube, mat); strand.layers.enable(1);
+    column.add(strand);
   }
 
   // 2) Fibres: lots of hair-thin threads inside each strand that carry the light pulses.
@@ -235,6 +236,7 @@ function start() {
     ring.position.x = 0.45;
     const sleeve = new THREE.Mesh(sleeveGeo, chrome);
     sleeve.position.set(0.55, 0, 0.5);
+    ring.layers.enable(1); sleeve.layers.enable(1);
     g.add(ring, sleeve);
     g.position.set(cx(y), y, cz(y));
     // Spin around the rope first, then lean with the bend of the zig-zag.
@@ -331,8 +333,7 @@ function start() {
       if (cornerA <= 0.0) discard;
       // Parent Pass reels (uPlain = 1): the plain video, just faded in and out.
       if (uPlain > 0.5) {
-        vec3 pc = texture2D(uMap, vUv).rgb * uDim;
-        gl_FragColor = vec4(min(pc, vec3(0.88)), uAlpha * uOpacity * cornerA);
+        gl_FragColor = vec4(texture2D(uMap, vUv).rgb, uOpacity * cornerA);
         return;
       }
       // Pixel dissolve when the card leaves.
@@ -431,9 +432,13 @@ function start() {
     v.src = "assets/parent/q" + n + ".mp4?v=2";
     return v;
   });
+  // The reels live in their own scene, drawn after the glow and colour grading so they show the
+  // video exactly as filmed (no tone mapping, bloom, fog or tint).
+  const reelScene = new THREE.Scene();
+  const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false });
   const reels = rVids.map((v, i) => {
     const tex = texLoader.load("assets/parent/q" + (i + 1) + ".jpg?v=2");
-    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.colorSpace = THREE.NoColorSpace;
     tex.anisotropy = maxAniso;
     const mat = new THREE.ShaderMaterial({
       uniforms: {
@@ -445,11 +450,11 @@ function start() {
     const m = new THREE.Mesh(cardGeo, mat);
     m.userData = { i: i, glitch: 0, hover: 0, live: false, alpha: 0.4 };
     m.visible = false;
-    scene.add(m);
+    reelScene.add(m);
     v.addEventListener("playing", () => {
       if (mat.uniforms.uMap.value.isVideoTexture) return;
       const vt = new THREE.VideoTexture(v);
-      vt.colorSpace = THREE.SRGBColorSpace;
+      vt.colorSpace = THREE.NoColorSpace;
       mat.uniforms.uMap.value = vt;
     });
     return m;
@@ -775,7 +780,19 @@ function start() {
     for (const g of clips) g.scale.setScalar(Math.max(0.0001, smooth(clamp((1 - spread) * 1.4 - g.userData.lag, 0, 1))));
     hazeMat.opacity = 0.22 + 0.25 * spread + 0.06 * Math.sin(time * 1.3);
     // Book now's scene covers the whole screen once it has landed: no need to draw the 3D behind it.
-    if ((UI.splitT || 0) < 0.999) composer.render();
+    if ((UI.splitT || 0) < 0.999) {
+      composer.render();
+      if (reels.some((c) => c.visible)) {
+        // Rope depth first (so reels behind the rope are hidden by it), then the reels on top.
+        renderer.autoClear = false;
+        renderer.clearDepth();
+        const bg = scene.background; scene.background = null; scene.overrideMaterial = depthOnly; camera.layers.set(1);
+        renderer.render(scene, camera);
+        scene.background = bg; scene.overrideMaterial = null; camera.layers.set(0);
+        renderer.render(reelScene, camera);
+        renderer.autoClear = true;
+      }
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
