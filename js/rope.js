@@ -38,7 +38,10 @@ function start() {
   /* ---------- Renderer, scene, camera ---------- */
   const canvas = document.getElementById("scene");
   const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !mobile, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
+  // Sharpness: capped at 1.5x (looks the same, far less work than full retina with the glow on top).
+  // If frames get slow, it steps down further on its own (see the frame loop).
+  let pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+  renderer.setPixelRatio(pixelRatio);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.8;
   document.body.classList.add("has-3d");
@@ -445,6 +448,13 @@ function start() {
     });
     return m;
   });
+  // Start downloading a reel before it reaches the front, so it plays straight away.
+  function warmReel(i) {
+    const v = rVids[i];
+    if (!v || v.dataset.warm) return;
+    v.dataset.warm = "1"; v.preload = "auto";
+    if (v.readyState === 0) v.load();
+  }
   function setReelLive(i, on) {
     const ud = reels[i].userData, v = rVids[i];
     if (ud.live === on) return;
@@ -543,11 +553,29 @@ function start() {
   const white = new THREE.Color(1, 1, 1), mint = new THREE.Color(0.45, 1, 0.65);
   const anchor = new THREE.Vector3();
 
+  // Auto quality: average the frame time over ~2 s; if it is slow, drop the sharpness a step (down to 0.75x).
+  let qSum = 0, qN = 0, qWarm = 0;
+  function autoQuality(ms) {
+    if (ms > 200) return;                                  // tab was hidden / paused: ignore
+    qWarm += ms; if (qWarm < 3000) return;                 // let the page settle first
+    qSum += ms; qN++;
+    if (qSum < 2000) return;
+    const avg = qSum / qN; qSum = 0; qN = 0;
+    if (avg > 21 && pixelRatio > 0.75) {
+      pixelRatio = Math.max(0.75, pixelRatio - 0.25);
+      renderer.setPixelRatio(pixelRatio);
+      resize();
+    }
+  }
+
   function frame(now) {
+    autoQuality(now - last);
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     time += dt;
-    const narrow = window.innerWidth < 900;
+    // Phone layout (box above the card) only when the screen is narrow AND tall enough;
+    // a phone held sideways is short, so it gets the side-by-side layout.
+    const narrow = window.innerWidth < 900 && window.innerHeight >= 500;
 
     const heroT = UI.enterProgress(orbitSec);
     const orbitP = UI.orbitProgress();
@@ -672,6 +700,7 @@ function start() {
     const step2 = b2 + smooth(clamp((f2 - 0.3) / 0.4, 0, 1));
     ring2 = lerp(ring2, step2 * (TAU / NR), reduce ? 1 : 1 - Math.pow(0.0015, dt));
     const ppActive = clamp(Math.round(x2), 0, NR - 1);
+    if (flT > 0) { warmReel(ppActive); if (flT > 0.6) warmReel(ppActive + 1); }
     const pop2 = clamp((flT - 0.5) / 0.5, 0, 1), exit2 = clamp(bookT * 1.5, 0, 1);
     const turned2 = ring2 / (TAU / NR);
     let reelHit = null;
@@ -739,7 +768,8 @@ function start() {
     ropeU.uSpread.value = spread;
     for (const g of clips) g.scale.setScalar(Math.max(0.0001, smooth(clamp((1 - spread) * 1.4 - g.userData.lag, 0, 1))));
     hazeMat.opacity = 0.22 + 0.25 * spread + 0.06 * Math.sin(time * 1.3);
-    composer.render();
+    // Book now's scene covers the whole screen once it has landed: no need to draw the 3D behind it.
+    if ((UI.splitT || 0) < 0.999) composer.render();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

@@ -146,8 +146,8 @@
       by = Math.max(ay - 34 - bh, 112);
       pts = ax + "," + ay + " " + ax + "," + Math.min(by + bh, ay);
     } else {
-      bx = Math.min(ax + 130, W - bw - 28);
-      by = clamp(ay - 130, 90, H - bh - 24);
+      bx = Math.min(ax + (H < 500 ? 40 : 130), W - bw - (H < 500 ? 16 : 28));
+      by = H < 500 ? clamp(ay - bh / 2, 58, H - bh - 10) : clamp(ay - 130, 90, H - bh - 24);
       const ey = by + 30;
       pts = ax + "," + ay + " " + (ax + 46) + "," + ey + " " + bx + "," + ey;
     }
@@ -537,6 +537,7 @@
       const W = window.innerWidth, H = window.innerHeight, bw = ppInfo.offsetWidth, bh = ppInfo.offsetHeight;
       let bx, by;
       if (narrow) { bx = (W - bw) / 2; by = Math.max(ay - 18 - bh, 96); }
+      else if (H < 500) { bx = Math.min(ax + 28, W - bw - 16); by = clamp(ay - bh / 2, 58, H - bh - 10); }   // phone held sideways
       else { bx = Math.min(ax + 48, W - bw - 28); by = clamp(ay - bh / 2, 96, H - bh - 110); }
       ppInfo.style.left = Math.round(bx) + "px"; ppInfo.style.top = Math.round(by) + "px";
     };

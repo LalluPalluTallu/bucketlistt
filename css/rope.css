@@ -835,3 +835,32 @@ body:not(.has-3d) .pt-1, body:not(.has-3d) .pt-2 { margin-left: auto; margin-rig
   .has-3d .pt-1 { font-size: 24px; }
   .has-3d .pt-2 { font-size: 16px; }
 }
+
+/* ---------- Phone held sideways (short screen): side-by-side, compact ---------- */
+@media (max-height: 499px) and (min-aspect-ratio: 1/1) {
+  .has-3d .pass-grid.pp { padding: 56px 20px 10px; align-items: flex-start; }
+  .has-3d .pp-head { text-align: left; }
+  .has-3d .pp-title { justify-items: start; gap: 4px; }
+  .has-3d .pt-1, .has-3d .pt-2 { margin: 0; }
+  .has-3d .pt-1 { font-size: 18px; max-width: none; }
+  .has-3d .pt-2 { font-size: 13px; }
+  .has-3d .pass-layer.info-on .pp-head { opacity: 1; pointer-events: auto; }
+  .has-3d .pp-btns { align-items: flex-start; gap: 2px; }
+  .has-3d .pp-btns .btn { padding: 7px 12px; font-size: 12px; }
+  .has-3d .pp-info { width: 260px; padding: 9px 12px 10px; }
+  .has-3d .pi-top { margin-bottom: 4px; }
+  .has-3d .pi-body { gap: 4px; margin-bottom: 7px; }
+  .has-3d .pi-q { font-size: 14.5px; min-height: 0; }
+  .has-3d .pi-k { font-size: 9px; }
+  .has-3d .pi-body .pq-quote p { font-size: 11px; }
+  .has-3d .pi-body .pq-more, .has-3d .pi-body .pq-quote a { font-size: 10.5px; }
+  .has-3d .pi-btns button { padding: 5px 10px; font-size: 10px; }
+  .info { width: 280px; padding: 10px 14px; }
+}
+
+/* ---------- Tap feedback: everything you can press gives a quick squeeze ---------- */
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.btn:active, .ghost-btn:active, .icon-btn:active, .pill-share:active, .chip button:active, .cap-link:active,
+.pq-send:active, .pi-sound:active, .pp-safety:active, .pq-more:active, .pq-quote a:active, .pillnav a:active, .menu button:active, .pq-reel:active {
+  transform: scale(.94); filter: brightness(1.25); transition: transform .06s ease, filter .06s ease;
+}

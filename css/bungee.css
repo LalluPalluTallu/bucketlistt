@@ -293,3 +293,7 @@ input[type=range]:focus-visible { outline: 2px solid var(--sun); outline-offset:
   .fact.out { visibility: hidden; }
   .scroll-cue { animation: none; }
 }
+
+/* Tap feedback: everything you can press gives a quick squeeze */
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.btn:active, button:active, .fact a:active, .reel:active { transform: scale(.95); filter: brightness(1.2); transition: transform .06s ease, filter .06s ease; }

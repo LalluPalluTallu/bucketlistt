@@ -17,14 +17,15 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/rope.css?v=24">
+  <link rel="stylesheet" href="css/rope.css?v=25">
 
-  <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free).
-       This is for US to count visitors. Visitors never log in or sign up. -->
-  <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <!-- Analytics (off): to count visitors, add back
+       <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+       with your GoatCounter code in place of YOUR-CODE. -->
 
   <!-- three.js (pinned version) loaded as ES modules -->
   <script type="importmap">
@@ -35,6 +36,12 @@
     }
   }
   </script>
+  <!-- Start fetching the 3D library right away -->
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js" crossorigin>
+  <link rel="modulepreload" href="js/rope.js?v=15">
 </head>
 <body>
   <!-- Loading screen -->
@@ -224,7 +231,7 @@
   <!-- Our code: data → tracking → page UI (works without 3D) → 3D scene (module) -->
   <script src="js/data.js?v=6"></script>
   <script src="js/track.js"></script>
-  <script src="js/rope-ui.js?v=18"></script>
-  <script type="module" src="js/rope.js?v=14"></script>
+  <script src="js/rope-ui.js?v=19"></script>
+  <script type="module" src="js/rope.js?v=15"></script>
 </body>
 </html>
