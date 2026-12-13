@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/rope.css?v=22">
+  <link rel="stylesheet" href="css/rope.css?v=23">
 
   <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free).
        This is for US to count visitors. Visitors never log in or sign up. -->
@@ -46,11 +46,6 @@
   <canvas id="scene" aria-hidden="true"></canvas>
 
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Parent Pass, back to top">
-      <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28 L12 12 L17 19 L21 14 L30 28 Z" fill="#EE3124"/><path d="M12 12 V3" stroke="#FFF4DE" stroke-width="2"/><path d="M12 3 L20 5.5 L12 8 Z" fill="#F5B301"/></svg>
-      <span class="brand-name">Parent Pass</span>
-      <span class="brand-x">× bucketlistt</span>
-    </a>
     <nav class="pillnav" aria-label="Sections">
       <a href="#orbit" data-track="nav_adventures">ADVENTURES</a>
       <span class="pill-line" aria-hidden="true"></span>
@@ -122,13 +117,15 @@
       <div class="fluid-bg" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="pass-grid pp">
         <header class="pp-head reveal">
-          <p class="mono label-safe">PARENT PASS</p>
-          <h2 id="pass-title">Mummy won't allow? Send her a <span class="pp-shine">Parent Pass.</span></h2>
-          <p class="pp-sub">5 questions every parent asks. 5 straight answers. <span class="pp-sub-3d">Scroll through the reels and tap 🔊 for sound.</span><span class="pp-sub-flat">Tap a question to play the answer.</span></p>
+          <h2 id="pass-title" class="pp-title" aria-label="Parents won't allow? Send them a Parent Pass.">
+            <span class="pt-1 mono" aria-hidden="true" data-text="PARENTS WON'T ALLOW?">PARENTS WON'T ALLOW?<i class="streak" style="--t:22%"></i><i class="streak" style="--t:58%;--d:.06s"></i><i class="streak" style="--t:84%;--d:.12s"></i></span>
+            <span class="pt-2" aria-hidden="true">Send them a <span class="pp-shine">Parent Pass.</span><i class="pt-flash"></i></span>
+          </h2>
+          <p class="pp-sub pp-sub-flat">5 questions every parent asks. 5 straight answers. Tap a question to play the answer.</p>
         </header>
         <ol class="pq-list reveal">
           <li class="pq" data-q="1" style="--i:0">
-            <p class="bubble in pq-ask"><span class="pq-who">Mummy</span>Trip to achi h par paise kitne lage ge?</p>
+            <p class="bubble in pq-ask"><span class="pq-who">Parents</span>Trip to achi h par paise kitne lage ge?</p>
             <button class="pq-reel" type="button" aria-label="Play answer 1: Trip to achi h par paise kitne lage ge?">
               <video src="assets/parent/q1.mp4?v=2" poster="assets/parent/q1.jpg?v=2" playsinline preload="none"></video>
               <span class="pq-num mono">01</span><span class="pq-play" aria-hidden="true"></span><span class="pq-bar"><i></i></span>
@@ -138,7 +135,7 @@
             <button class="pq-send mono" type="button" data-q="1">Send this answer 📲</button>
           </li>
           <li class="pq" data-q="2" style="--i:1">
-            <p class="bubble in pq-ask"><span class="pq-who">Mummy</span>Itne thrilling activities, safety ka dhyan kon rakhe ga?</p>
+            <p class="bubble in pq-ask"><span class="pq-who">Parents</span>Itne thrilling activities, safety ka dhyan kon rakhe ga?</p>
             <button class="pq-reel" type="button" aria-label="Play answer 2: Itne thrilling activities, safety ka dhyan kon rakhe ga?">
               <video src="assets/parent/q2.mp4?v=2" poster="assets/parent/q2.jpg?v=2" playsinline preload="none"></video>
               <span class="pq-num mono">02</span><span class="pq-play" aria-hidden="true"></span><span class="pq-bar"><i></i></span>
@@ -148,7 +145,7 @@
             <button class="pq-send mono" type="button" data-q="2">Send this answer 📲</button>
           </li>
           <li class="pq" data-q="3" style="--i:2">
-            <p class="bubble in pq-ask"><span class="pq-who">Mummy</span>Jha tum jaa rhe ho vo location to thik h na?</p>
+            <p class="bubble in pq-ask"><span class="pq-who">Parents</span>Jha tum jaa rhe ho vo location to thik h na?</p>
             <button class="pq-reel" type="button" aria-label="Play answer 3: Jha tum jaa rhe ho vo location to thik h na?">
               <video src="assets/parent/q3.mp4?v=2" poster="assets/parent/q3.jpg?v=2" playsinline preload="none"></video>
               <span class="pq-num mono">03</span><span class="pq-play" aria-hidden="true"></span><span class="pq-bar"><i></i></span>
@@ -158,7 +155,7 @@
             <button class="pq-send mono" type="button" data-q="3">Send this answer 📲</button>
           </li>
           <li class="pq" data-q="4" style="--i:3">
-            <p class="bubble in pq-ask"><span class="pq-who">Mummy</span>Kiss k sath ja rhe ho?</p>
+            <p class="bubble in pq-ask"><span class="pq-who">Parents</span>Kiss k sath ja rhe ho?</p>
             <button class="pq-reel" type="button" aria-label="Play answer 4: Kiss k sath ja rhe ho?">
               <video src="assets/parent/q4.mp4?v=2" poster="assets/parent/q4.jpg?v=2" playsinline preload="none"></video>
               <span class="pq-num mono">04</span><span class="pq-play" aria-hidden="true"></span><span class="pq-bar"><i></i></span>
@@ -168,7 +165,7 @@
             <button class="pq-send mono" type="button" data-q="4">Send this answer 📲</button>
           </li>
           <li class="pq" data-q="5" style="--i:4">
-            <p class="bubble in pq-ask"><span class="pq-who">Mummy</span>Abhi he kyu? Kabhi baad me chle jana</p>
+            <p class="bubble in pq-ask"><span class="pq-who">Parents</span>Abhi he kyu? Kabhi baad me chle jana</p>
             <button class="pq-reel" type="button" aria-label="Play answer 5: Abhi he kyu? Kabhi baad me chle jana">
               <video src="assets/parent/q5.mp4?v=2" poster="assets/parent/q5.jpg?v=2" playsinline preload="none"></video>
               <span class="pq-num mono">05</span><span class="pq-play" aria-hidden="true"></span><span class="pq-bar"><i></i></span>
@@ -180,19 +177,19 @@
         </ol>
         <div class="pp-foot reveal">
           <div class="pp-btns">
-            <button class="btn btn-safe btn-shine" id="ppSend" type="button" data-track="cta_parent_pass_send">Send all 5 answers<span class="pp-long"> to Mummy/Papa</span> 📲</button>
             <a class="btn pp-safety" href="https://www.bucketlistt.com/safety-guidelines?utm_source=thenextbet&amp;utm_medium=webapp&amp;utm_campaign=gods_fav&amp;utm_content=pp_safety_page" target="_blank" rel="noopener" data-out="pp_safety_page">🛡️ <span class="pp-long">Bucketlistt </span>Safety guidelines ↗</a>
+            <button class="btn btn-safe btn-shine" id="ppSend" type="button" data-track="cta_parent_pass_send">Send all 5 answers<span class="pp-long"> to Parents</span> 📲</button>
           </div>
           <p class="pp-note">Opens WhatsApp with a link back to these answers. No login.</p>
         </div>
       </div>
       <!-- 3D mode: the reels orbit the rope (js/rope.js); this box shows the front reel's question, quote and buttons -->
       <div class="pp-info" id="ppInfo" aria-live="polite">
-        <p class="mono pi-num" id="ppNum">01 / 05</p>
+        <div class="pi-top"><p class="mono pi-num" id="ppNum">01 / 05</p><span class="pi-dots" id="ppDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><i class="pi-scan" aria-hidden="true"></i>
         <div class="pi-body" id="ppBody"></div>
         <div class="pi-btns">
-          <button class="pi-sound mono" id="ppMute" type="button" aria-pressed="false">🔇 Tap for sound</button>
-          <button class="pq-send mono" id="ppSendOne" type="button">Send this answer 📲</button>
+          <button class="pi-sound mono" id="ppMute" type="button" aria-pressed="false">🔇 Sound</button>
+          <button class="pq-send mono" id="ppSendOne" type="button">Send 📲</button>
         </div>
       </div>
      </div>
@@ -227,7 +224,7 @@
   <!-- Our code: data → tracking → page UI (works without 3D) → 3D scene (module) -->
   <script src="js/data.js?v=6"></script>
   <script src="js/track.js"></script>
-  <script src="js/rope-ui.js?v=17"></script>
+  <script src="js/rope-ui.js?v=18"></script>
   <script type="module" src="js/rope.js?v=14"></script>
 </body>
 </html>

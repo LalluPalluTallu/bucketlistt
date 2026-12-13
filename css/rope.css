@@ -68,7 +68,7 @@ body::before {
 .pillnav a { text-decoration: none; transition: color .2s; }
 .pillnav a:hover { color: var(--sun); }
 .pill-line { width: 44px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--cream), transparent); }
-.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .icon-btn, .ghost-btn {
   height: 38px; border: 1px solid var(--line); border-radius: 999px; background: rgba(11, 10, 16, .55);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: border-color .2s, transform .15s;
@@ -673,37 +673,15 @@ body::before {
 }
 .has-3d .pass-grid.pp > * { pointer-events: auto; }
 .has-3d .pp-head { text-align: left; margin: 0; max-width: 400px; }
-.has-3d .pp-head h2 { font-size: clamp(26px, 2.7vw, 40px); }
 .has-3d .pp-sub { font-size: 15px; }
 .has-3d .pp-foot { text-align: left; margin: 0; }
 .has-3d .pp-btns { justify-content: flex-start; }
 
-.has-3d .pp-info {
-  display: block; position: absolute; left: 0; top: 0; z-index: 2; width: 330px; max-width: calc(100vw - 32px);
-  padding: 14px 16px 16px; border: 1px solid rgba(111,224,163,.6); border-radius: 14px;
-  background: rgba(6,18,12,.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 0 34px rgba(111,224,163,.2); visibility: hidden; opacity: 0; pointer-events: none;
-}
-.has-3d .pp-info.on { visibility: visible; opacity: 1; pointer-events: auto; animation: glitchIn .6s steps(1, end) .1s both; }
-.pi-num { font-size: 12px; letter-spacing: .14em; color: #6fe0a3; margin-bottom: 10px; }
-.pi-body { display: grid; gap: 10px; margin-bottom: 12px; }
-.pi-body .pq-ask { min-height: 0; cursor: default; }
-.pi-body .pq-ask:hover { transform: none; box-shadow: none; }
-.pi-body .pq-more { margin-top: 0; }
-.pi-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.pi-btns .pq-send { margin: 0; }
-.pi-sound {
-  padding: 7px 12px; border-radius: 999px; font-size: 11px; letter-spacing: .06em; cursor: pointer; color: #1b1205;
-  background: #F5B301; border: 1px solid #F5B301; box-shadow: 0 0 0 0 rgba(245,179,1,.5); animation: piPulse 2s ease-out infinite;
-}
-.pi-sound.on { color: var(--cream); background: rgba(111,224,163,.15); border-color: #6fe0a3; animation: none; }
 @keyframes piPulse { 70% { box-shadow: 0 0 0 10px rgba(245,179,1,0); } 100% { box-shadow: 0 0 0 0 rgba(245,179,1,0); } }
 
 @media (max-width: 899px) {
   .has-3d .pass-grid.pp { padding: 82px 16px 18px; align-items: stretch; }
   .has-3d .pp-head { max-width: none; text-align: center; }
-  .has-3d .pp-head .label-safe { margin-bottom: 4px; }
-  .has-3d .pp-head h2 { font-size: 21px; }
   .has-3d .pp-sub, .has-3d .pp-note { display: none; }
   .has-3d .pp-btns { justify-content: center; gap: 8px; }
   .has-3d .pp-btns .btn { padding: 10px 12px; font-size: 12.5px; white-space: nowrap; min-height: 44px; }
@@ -713,9 +691,125 @@ body::before {
   .has-3d .pi-body .pq-quote p { font-size: 12.5px; }
   .has-3d .pp-head { transition: opacity .3s ease; }
   .has-3d .pass-layer.info-on .pp-head { opacity: 0; pointer-events: none; }
-  .has-3d .pp-long { display: none; }
-  .has-3d .pp-btns { flex-wrap: nowrap; }
   .has-3d .pi-btns { flex-wrap: nowrap; gap: 6px; }
   .has-3d .pi-btns button { font-size: 10.5px; padding: 6px 9px; letter-spacing: .02em; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .pi-sound { animation: none; } }
+
+/* ---------- Parent Pass heading: "PARENTS WON'T ALLOW?" flies in with glitches, then the line under it ---------- */
+.pp-title { display: grid; gap: 12px; margin: 0; }
+.pt-1 {
+  position: relative; display: block; max-width: 13.5ch; font-family: var(--mono); font-weight: 700;
+  font-size: clamp(30px, 3.4vw, 54px); line-height: 1.02; letter-spacing: .02em; opacity: 0;
+  background-image: linear-gradient(100deg, #EFFFF5 0 40%, #fff 47%, #6fe0a3 50%, #fff 53%, #EFFFF5 60% 100%);
+  background-size: 300% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(111,224,163,.8)) drop-shadow(0 0 24px rgba(30,158,90,.55));
+}
+.pt-2 { position: relative; display: block; width: fit-content; font-size: clamp(19px, 1.8vw, 27px); font-weight: 800; line-height: 1.15; opacity: 0; }
+.pt-1 .streak { right: 100%; transform-origin: right center; background: linear-gradient(90deg, transparent, rgba(111,224,163,.95)); }
+.pt-1::before, .pt-1::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.pt-1::before { -webkit-text-fill-color: #00e5ff; color: #00e5ff; }
+.pt-1::after { -webkit-text-fill-color: #ff1f4b; color: #ff1f4b; }
+.pt-flash {
+  position: absolute; left: -10%; right: -10%; bottom: -8px; height: 2px; opacity: 0; transform: scaleX(0); pointer-events: none;
+  background: linear-gradient(90deg, transparent, #fff 30%, #6fe0a3 50%, #fff 70%, transparent); box-shadow: 0 0 16px 3px rgba(111,224,163,.7);
+}
+.pp-head.shown .pt-1 {
+  animation-name: ptIn, ptGlow, sweep, twitch; animation-duration: 1.05s, 2.4s, 5s, 4.6s; animation-delay: .1s, 1.15s, 1.3s, 1.6s;
+  animation-timing-function: cubic-bezier(.16,.9,.25,1), ease-in-out, linear, steps(1, end);
+  animation-iteration-count: 1, infinite, infinite, infinite; animation-direction: normal, alternate, normal, normal; animation-fill-mode: both, none, none, none;
+}
+.pp-head.shown .pt-1 .streak { animation: streak .8s ease-out calc(.1s + var(--d, 0s)) both; }
+.pp-head.shown .pt-1::before { animation: ghostIn .9s steps(1, end) .7s, ghostA 4.6s steps(1, end) 1.6s infinite; }
+.pp-head.shown .pt-1::after { animation: ghostIn .9s steps(1, end) .75s, ghostB 4.6s steps(1, end) 1.6s infinite; }
+.pp-head.shown .pt-2 { animation: ptIn2 .85s cubic-bezier(.16,.9,.25,1) .95s both; }
+.pp-head.shown .pt-flash { animation: flash .8s ease-out 1.55s both; }
+@keyframes ptIn {
+  0%   { opacity: 0; transform: translateX(-70vw) skewX(-22deg); filter: blur(8px); clip-path: none; }
+  15%  { opacity: 1; }
+  60%  { transform: translateX(2vw) skewX(-5deg); filter: blur(0) drop-shadow(0 0 16px rgba(160,255,200,1)); clip-path: none; }
+  68%  { transform: translateX(14px) skewX(-12deg); clip-path: inset(0 0 55% 0); }
+  76%  { transform: translateX(-10px); clip-path: inset(45% 0 0 0); }
+  84%  { transform: translateX(5px) skewX(6deg); clip-path: inset(20% 0 30% 0); }
+  92%  { transform: translateX(-3px); clip-path: inset(60% 0 5% 0); }
+  100% { opacity: 1; transform: none; clip-path: inset(-50% -10% -50% -10%); filter: drop-shadow(0 0 6px rgba(111,224,163,.8)) drop-shadow(0 0 24px rgba(30,158,90,.55)); }
+}
+@keyframes ptIn2 {
+  0%   { opacity: 0; transform: translateX(40vw) skewX(20deg); filter: blur(6px); }
+  60%  { opacity: 1; transform: translateX(-12px) skewX(-4deg); filter: blur(0); text-shadow: -5px 0 #00e5ff, 5px 0 #ff1f4b; clip-path: none; }
+  72%  { transform: translateX(8px); clip-path: inset(0 0 50% 0); text-shadow: 4px 0 #00e5ff, -4px 0 #ff1f4b; }
+  84%  { transform: translateX(-4px); clip-path: inset(50% 0 0 0); text-shadow: -2px 0 #00e5ff, 2px 0 #ff1f4b; }
+  100% { opacity: 1; transform: none; clip-path: inset(-50% -10%); text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+}
+@keyframes ptGlow {
+  from { filter: drop-shadow(0 0 6px rgba(111,224,163,.8)) drop-shadow(0 0 24px rgba(30,158,90,.55)); }
+  to   { filter: drop-shadow(0 0 10px rgba(170,255,210,1)) drop-shadow(0 0 44px rgba(30,158,90,.9)); }
+}
+body:not(.has-3d) .pt-1, body:not(.has-3d) .pt-2 { margin-left: auto; margin-right: auto; }
+.has-3d .pt-1, .has-3d .pt-2 { margin-left: 0; }
+
+/* ---------- Reel info box: minimal glass, a light circling the edge, a scan line, the question typed in ---------- */
+@property --pia { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.has-3d .pp-info {
+  display: block; position: absolute; left: 0; top: 0; z-index: 2; width: 300px; max-width: calc(100vw - 32px);
+  padding: 16px 18px 16px; border-radius: 18px; overflow: hidden; isolation: isolate;
+  background: linear-gradient(160deg, rgba(12,34,22,.6), rgba(4,12,8,.45)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 40px rgba(111,224,163,.08);
+  visibility: hidden; opacity: 0; pointer-events: none;
+}
+.has-3d .pp-info::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 1;
+  background: conic-gradient(from var(--pia), rgba(111,224,163,.12) 0 55%, #6fe0a3 70%, #F5B301 80%, rgba(111,224,163,.12) 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: piSpin 4s linear infinite;
+}
+@keyframes piSpin { to { --pia: 360deg; } }
+.has-3d .pp-info.on { visibility: visible; opacity: 1; pointer-events: auto; animation: glitchIn .6s steps(1, end) .05s both; }
+.pi-scan {
+  position: absolute; left: 0; right: 0; top: -30%; height: 30%; pointer-events: none; z-index: 0;
+  background: linear-gradient(transparent, rgba(111,224,163,.14) 70%, rgba(170,255,210,.35) 98%, transparent);
+  animation: piScan 3.4s cubic-bezier(.5,0,.5,1) infinite;
+}
+@keyframes piScan { 0% { transform: translateY(0); } 60%, 100% { transform: translateY(440%); } }
+.pi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; position: relative; z-index: 1; }
+.pi-num { margin: 0; font-size: 11px; letter-spacing: .14em; color: #6fe0a3; }
+.pi-dots { display: flex; gap: 5px; }
+.pi-dots i { width: 6px; height: 6px; border-radius: 6px; background: rgba(255,244,222,.2); transition: width .35s cubic-bezier(.2,.8,.2,1), background .35s ease, box-shadow .35s ease; }
+.pi-dots i.on { width: 20px; background: #6fe0a3; box-shadow: 0 0 10px rgba(111,224,163,.9); }
+.pi-body { position: relative; z-index: 1; display: grid; gap: 8px; margin-bottom: 14px; }
+.pi-k { margin: 0; font-size: 10.5px; letter-spacing: .2em; color: rgba(111,224,163,.85); }
+.pi-q { margin: 0; min-height: 2.4em; font-size: 20px; font-weight: 800; line-height: 1.2; color: var(--cream); text-shadow: 0 0 18px rgba(111,224,163,.25); }
+.pi-caret { display: inline-block; width: 2px; height: .95em; margin-left: 3px; vertical-align: -2px; background: #6fe0a3; box-shadow: 0 0 8px #6fe0a3; animation: piBlink .8s steps(1, end) infinite; }
+@keyframes piBlink { 50% { opacity: 0; } }
+.pi-body .pq-quote { border-left-color: rgba(111,224,163,.5); }
+.pi-body .pq-quote p { font-size: 13px; color: var(--muted); }
+.pi-body .pq-quote a { font-size: 11.5px; }
+.pi-body .pq-more { margin-top: -2px; font-size: 12px; }
+.pi-btns { position: relative; z-index: 1; display: flex; gap: 8px; }
+.pi-btns button { margin: 0; font-size: 11px; padding: 7px 12px; }
+.pp-info.on .pi-body > *, .pp-info.on .pi-btns { animation: piUp .55s cubic-bezier(.2,.8,.2,1) both; }
+.pp-info.on .pi-body > :nth-child(2) { animation-delay: .08s; }
+.pp-info.on .pi-body > :nth-child(3) { animation-delay: .45s; }
+.pp-info.on .pi-body > :nth-child(4) { animation-delay: .55s; }
+.pp-info.on .pi-btns { animation-delay: .65s; }
+@keyframes piUp { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* buttons: safety guidelines above "Send all 5 answers to Parents" */
+.has-3d .pp-btns { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+@media (max-width: 899px) {
+  .has-3d .pt-1 { font-size: 28px; margin: 0 auto; }
+  .has-3d .pt-2 { font-size: 18px; margin: 0 auto; }
+  .has-3d .pp-title { justify-items: center; }
+  .has-3d .pp-btns { align-items: center; gap: 8px; }
+  .has-3d .pp-info { padding: 12px 14px; }
+  .has-3d .pi-q { font-size: 17px; min-height: 0; }
+  .has-3d .pi-body { gap: 6px; margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-1, .pt-2 { opacity: 1; }
+  .pp-head.shown .pt-1, .pp-head.shown .pt-2, .pp-head.shown .pt-1::before, .pp-head.shown .pt-1::after, .pp-head.shown .pt-flash, .pp-head.shown .pt-1 .streak,
+  .has-3d .pp-info::before, .pi-scan, .pi-caret, .pp-info.on .pi-body > *, .pp-info.on .pi-btns { animation: none !important; }
+}

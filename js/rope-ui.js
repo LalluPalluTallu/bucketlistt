@@ -479,7 +479,7 @@
     async function ppShare(q, question) {
       const base = (typeof SITE_URL === "string" && SITE_URL.indexOf("YOUR-SITE") === -1) ? SITE_URL : location.origin + location.pathname;
       const url = base + (base.indexOf("?") === -1 ? "?" : "&") + "ref=parent_pass" + (q ? "&pp=" + q : "") + "#parent-pass";
-      const text = q ? "Mummy, aapka sawaal: \"" + question + "\" Iska jawab ye raha 👇" : "Mummy/Papa, aapke saare sawaalon ke jawab yahan hain 🙏 Ek baar dekh lo 👇";
+      const text = q ? "Aapka sawaal: \"" + question + "\" Iska jawab ye raha 👇" : "Aapke saare sawaalon ke jawab yahan hain 🙏 Ek baar dekh lo 👇";
       if (navigator.share) {
         try { await navigator.share({ title: "Parent Pass", text: text, url: url }); track("pp_share_native_" + (q || "all")); return; }
         catch (e) { if (e && e.name === "AbortError") return; }
@@ -494,9 +494,21 @@
        question, the Bucketlistt line and the buttons. Sound stays on for the next reels once turned on. */
     const ppInfo = document.getElementById("ppInfo"), ppBody = document.getElementById("ppBody"),
           ppNum = document.getElementById("ppNum"), ppMute = document.getElementById("ppMute"), ppSendOne = document.getElementById("ppSendOne");
-    let ppIdx = -1, ppOn = false;
+    const ppDots = document.getElementById("ppDots");
+    let ppIdx = -1, ppOn = false, typeTimer = null;
+    function typeOut(el, text) {                         // types the question in, with a scramble on the next letter
+      clearInterval(typeTimer);
+      if (reduceMotion) { el.textContent = text; return; }
+      const glyphs = "!<>-_\\/[]{}=+*^?#";
+      let n = 0;
+      typeTimer = setInterval(() => {
+        n += 1;
+        el.textContent = text.slice(0, n) + (n < text.length ? glyphs[Math.floor(Math.random() * glyphs.length)] : "");
+        if (n >= text.length) clearInterval(typeTimer);
+      }, 28);
+    }
     function paintMute() {
-      ppMute.textContent = PP.sound ? "🔊 Sound on" : "🔇 Tap for sound";
+      ppMute.textContent = PP.sound ? "🔊 Sound on" : "🔇 Sound";
       ppMute.setAttribute("aria-pressed", PP.sound ? "true" : "false");
       ppMute.classList.toggle("on", PP.sound);
     }
@@ -509,8 +521,11 @@
         ppIdx = i;
         const li = pqItems[i];
         ppNum.textContent = "0" + (i + 1) + " / 0" + pqItems.length;
-        ppBody.innerHTML = "";
-        [".pq-ask", ".pq-quote", ".pq-more"].forEach((sel) => { const el = li.querySelector(sel); if (el) ppBody.appendChild(el.cloneNode(true)); });
+        [...ppDots.children].forEach((d, k) => d.classList.toggle("on", k === i));
+        // Minimal: a small label, the question in big type (typed out), then the Bucketlistt line
+        ppBody.innerHTML = '<p class="mono pi-k">PARENTS ASK</p><p class="pi-q"><span></span><b class="pi-caret"></b></p>';
+        [".pq-quote", ".pq-more"].forEach((sel) => { const el = li.querySelector(sel); if (el) ppBody.appendChild(el.cloneNode(true)); });
+        typeOut(ppBody.querySelector(".pi-q span"), li.querySelector(".pq-ask").lastChild.textContent.trim());
         if (ppOn) { ppInfo.classList.remove("on"); void ppInfo.offsetWidth; ppInfo.classList.add("on"); }
       }
       if (on === ppOn) return;
