@@ -443,6 +443,43 @@ body::before {
 /* ---------- Book now ---------- */
 .book { min-height: 100vh; display: grid; place-items: center; padding: 80px 16px; text-align: center; position: relative; overflow: hidden; overflow: clip; }
 .book-inner { position: relative; z-index: 2; }
+/* ---------- The fluid split: Parent Pass rises in under a liquid surface ---------- */
+.pass.split-pass { display: block; height: 170vh; min-height: 0; padding: 0; }
+.split-layer.pass-layer {
+  z-index: 3; display: flex; align-items: center; text-align: left; padding: 90px 16px 60px;
+  background: radial-gradient(ellipse 80% 70% at 30% 40%, #0c2a1d 0%, #08140f 50%, #050807 100%);
+}
+.fluid-edge { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; visibility: hidden; }
+.fluid-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.fluid-bg i { position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%; filter: blur(70px); opacity: .32; animation: blobDrift 18s ease-in-out infinite alternate; }
+.fluid-bg i:nth-child(1) { left: -12vmax; top: -10vmax; background: #1E9E5A; }
+.fluid-bg i:nth-child(2) { right: -15vmax; top: 20%; background: #0f6b6b; animation-duration: 22s; animation-delay: -6s; }
+.fluid-bg i:nth-child(3) { left: 30%; bottom: -25vmax; background: #b88a10; opacity: .2; animation-duration: 26s; animation-delay: -12s; }
+@keyframes blobDrift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(8vmax, 5vmax) scale(1.15); } 100% { transform: translate(-6vmax, 9vmax) scale(.9); } }
+.pass-layer .pass-grid { position: relative; z-index: 1; }
+.split-layer.pass-layer.tall { align-items: flex-start; }
+.pass-layer .pass-grid { will-change: transform; }
+
+/* ---------- The split: Book now is revealed below a slanted cut line ---------- */
+.book.split { display: block; height: 180vh; min-height: 0; padding: 0; overflow: visible; }
+.split-layer {
+  position: fixed; inset: 0; z-index: 4; display: grid; place-items: center; padding: 80px 16px; text-align: center; overflow: hidden;
+  background: radial-gradient(ellipse 70% 60% at 50% 55%, #3a0d0a 0%, #160910 45%, #060408 100%);
+  visibility: hidden; pointer-events: none; clip-path: polygon(0 130%, 100% 100%, 100% 100%, 0 100%);
+}
+.split-layer.full { pointer-events: auto; }
+.warp { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.split-layer .book-inner { opacity: 0; transform: translateY(40px) scale(.96); filter: blur(6px); transition: opacity .6s ease, transform .8s cubic-bezier(.16,.9,.25,1), filter .6s ease; }
+.split-layer.landed .book-inner { opacity: 1; transform: none; filter: none; }
+.split-layer.landed .book-inner h2 { animation: finIn .6s steps(1, end) .1s both; }
+.split-edge { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; overflow: visible; visibility: hidden; }
+.split-edge line { stroke-linecap: round; }
+.se-main { stroke: #FFE2B0; stroke-width: 2.5; }
+.se-glow { stroke: #EE3124; stroke-width: 12; opacity: .55; filter: blur(6px); }
+.se-c { stroke: #00e5ff; stroke-width: 2; opacity: 0; animation: seC 1.1s steps(1, end) infinite; }
+.se-r { stroke: #ff1f4b; stroke-width: 2; opacity: 0; animation: seR 1.3s steps(1, end) infinite; }
+@keyframes seC { 0%, 60%, 100% { opacity: 0; transform: none; } 62% { opacity: .9; transform: translate(-6px, -4px); } 66% { opacity: .7; transform: translate(4px, 3px); } 70% { opacity: 0; } }
+@keyframes seR { 0%, 40%, 100% { opacity: 0; transform: none; } 42% { opacity: .9; transform: translate(6px, 4px); } 47% { opacity: .6; transform: translate(-5px, -2px); } 52% { opacity: 0; } }
 /* Diagonal word banners (top-left and bottom-right corners) */
 .tape {
   position: absolute; z-index: 1; width: 52vw; height: 46px; pointer-events: none;
@@ -509,6 +546,7 @@ body::before {
   .pill-share { display: block; }
   .info { padding: 20px 22px; }
   .pass { padding: 100px 48px; }
+  .split-layer.pass-layer { padding: 100px 48px; }
   .pass-grid { grid-template-columns: 1.15fr .85fr; }
   .glass { padding: 32px; }
 }
@@ -527,4 +565,7 @@ body::before {
   .info.out { visibility: hidden; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .tape, .tape-track, .tape-w.glitch { animation: none; }
+  .se-c, .se-r, .split-layer.landed .book-inner h2 { animation: none; }
+  .fluid-bg i { animation: none; }
+  .split-layer .book-inner { transition: none; }
 }

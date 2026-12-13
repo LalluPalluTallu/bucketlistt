@@ -476,6 +476,21 @@ function start() {
     spin += (reduce ? 0 : 0.22) * dt;
     column.rotation.y = spin + window.scrollY * 0.0016;
     column.position.y = window.scrollY * 0.0019;
+    // The split into Book now: the rope glitches out (flickers, jumps sideways, splits colour) and is gone by the end.
+    const sT = UI.splitT || 0, cv = renderer.domElement;
+    if (sT > 0.01 && !reduce) {
+      const g = Math.min(1, sT * 1.3);
+      column.visible = sT < 0.96 && Math.random() > g * 0.5;
+      column.position.x = (Math.random() - 0.5) * g * 1.1;
+      column.scale.set(1 + (Math.random() - 0.5) * g * 0.6, 1 + (Math.random() - 0.5) * g * 0.2, 1);
+      if (Math.random() < 0.35 + g * 0.4) {
+        const o = (Math.random() * 10 + 2) * g;
+        cv.style.filter = "drop-shadow(" + -o + "px 0 0 rgba(0,229,255,.7)) drop-shadow(" + o + "px 0 0 rgba(255,31,75,.7))";
+        cv.style.clipPath = "inset(" + (Math.random() * 60) + "% 0 " + (Math.random() * 30) + "% 0)";
+      } else { cv.style.filter = ""; cv.style.clipPath = ""; }
+    } else if (column.position.x !== 0 || !column.visible || cv.style.filter) {
+      column.visible = sT < 0.96; column.position.x = 0; column.scale.set(1, 1, 1); cv.style.filter = ""; cv.style.clipPath = "";
+    }
 
     // Camera: close on the rope → orbit view → rope moves aside for Parent Pass → wide for Book now.
     const mz = narrow ? 3.6 : 0;

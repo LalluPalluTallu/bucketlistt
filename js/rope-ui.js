@@ -251,7 +251,7 @@
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("shown"); io.unobserve(en.target); } });
   }, { threshold: 0.2 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  document.querySelectorAll(".reveal").forEach((el) => { if (!el.closest(".split-layer")) io.observe(el); });   // split layers reveal themselves
   /* ---------- Book now: diagonal banners of adventure words that scroll and glitch ---------- */
   const SCR = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*/<>0123456789";
   document.querySelectorAll(".tape-track").forEach((track) => {
@@ -277,6 +277,144 @@
         }, 45);
       }
     }, 650);
+  }
+
+  /* ---------- The fluid split into Parent Pass ----------
+     A liquid surface (wavy, sloshing, throwing droplets) rises up the screen as #parent-pass scrolls in.
+     Below it: the Parent Pass layer. Above it: the adventure cards and rope. */
+  const fpSec = document.getElementById("parent-pass"), fpLayer = document.getElementById("passLayer"), fpCan = document.getElementById("fluidEdge");
+  if (fpSec && fpLayer && fpCan) {
+    const fctx = fpCan.getContext("2d"), fpReveals = [...fpLayer.querySelectorAll(".reveal")], fpGrid = fpLayer.querySelector(".pass-grid");
+    const fpPadY = 150;                                     // top + bottom padding of the layer
+    let fpT = -1, fTime = 0, fLast = performance.now(), drops = [], landed = false;
+    const PTS = 48;
+    const surf = (x, W, H, t, time) => {                   // y of the liquid surface at x
+      const A = H * (W < 720 ? 0.045 : 0.06) * (0.3 + 0.7 * Math.sin(Math.PI * t));
+      const base = (1 - t) * (H + 2.2 * A) - 1.1 * A;
+      const u = x / W * Math.PI * 2;
+      return base + A * (0.55 * Math.sin(u * 1.2 + time * 1.7) + 0.3 * Math.sin(u * 2.9 - time * 2.4) + 0.25 * Math.sin(u * 0.6 + time * 0.8 + 1.3));
+    };
+    function fpDraw(now) {
+      const dt = Math.min((now - fLast) / 1000, 0.05); fLast = now; fTime += reduceMotion ? 0 : dt;
+      let t = enterProgress(fpSec);
+      if (reduceMotion) t = t > 0.5 ? 1 : 0;
+      const W = window.innerWidth, H = window.innerHeight;
+      const on = t > 0 && t < 1;
+      fpLayer.style.visibility = t > 0 ? "visible" : "hidden";
+      fpLayer.classList.toggle("full", t > 0.9);
+      // Tall content (phones): the section gets longer and the content scrolls up inside the layer once it has landed
+      const over = Math.max(0, fpGrid.offsetHeight + fpPadY - H);
+      const wantH = Math.round(H * 1.7 + over);
+      if (fpSec.offsetHeight !== wantH) fpSec.style.height = wantH + "px";
+      fpLayer.classList.toggle("tall", over > 0);
+      const rTop = fpSec.getBoundingClientRect().top;
+      fpGrid.style.transform = over > 0 ? "translateY(" + (-Math.min(over, Math.max(0, -rTop))) + "px)" : "";
+      const push = Math.min(0, fpSec.getBoundingClientRect().bottom - H);      // Book now's split pushes it up later
+      fpLayer.style.transform = push ? "translateY(" + push + "px)" : "";
+      if (t > 0.72 !== landed) { landed = t > 0.72; fpReveals.forEach((el) => el.classList.toggle("shown", landed)); }
+      if (!on) {
+        if (fpT !== t) { fpLayer.style.clipPath = t >= 1 ? "none" : "inset(100% 0 0 0)"; fpCan.style.visibility = "hidden"; drops = []; }
+        fpT = t; return;
+      }
+      fpT = t;
+      // clip the layer to everything below the surface
+      const pts = [];
+      for (let i = 0; i <= PTS; i++) { const x = i / PTS * W; pts.push(x.toFixed(1) + "px " + surf(x, W, H, t, fTime).toFixed(1) + "px"); }
+      fpLayer.style.clipPath = "polygon(" + pts.join(",") + "," + W + "px " + H + "px,0px " + H + "px)";
+      // draw the surface: a glowing double line, a sheen just under it, and droplets thrown up
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      if (fpCan.width !== Math.round(W * dpr) || fpCan.height !== Math.round(H * dpr)) { fpCan.width = Math.round(W * dpr); fpCan.height = Math.round(H * dpr); }
+      fpCan.style.visibility = "visible";
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0); fctx.clearRect(0, 0, W, H);
+      const path = (off, t2) => { fctx.beginPath(); for (let i = 0; i <= PTS; i++) { const x = i / PTS * W, y = surf(x, W, H, t2, fTime + off) ; i ? fctx.lineTo(x, y) : fctx.moveTo(x, y); } };
+      path(0, t); fctx.lineTo(W, H); fctx.lineTo(0, H); fctx.closePath();
+      const yMid = surf(W / 2, W, H, t, fTime), sheen = fctx.createLinearGradient(0, yMid - 40, 0, yMid + 120);
+      sheen.addColorStop(0, "rgba(111,224,163,0)"); sheen.addColorStop(0.3, "rgba(111,224,163,.22)"); sheen.addColorStop(1, "rgba(111,224,163,0)");
+      fctx.fillStyle = sheen; fctx.fill();
+      fctx.lineJoin = "round"; fctx.lineCap = "round";
+      path(0.9, Math.min(1, t + 0.025)); fctx.strokeStyle = "rgba(15,160,140,.45)"; fctx.lineWidth = 2; fctx.stroke();      // a second, lagging ripple
+      path(0, t); fctx.shadowColor = "rgba(111,224,163,.9)"; fctx.shadowBlur = 22; fctx.strokeStyle = "rgba(111,224,163,.85)"; fctx.lineWidth = 5; fctx.stroke();
+      fctx.shadowBlur = 0; fctx.strokeStyle = "#EFFFF5"; fctx.lineWidth = 1.6; fctx.stroke();
+      // droplets
+      const amp = Math.sin(Math.PI * t);
+      if (!reduceMotion && Math.random() < dt * (10 + 30 * amp)) {
+        const x = Math.random() * W, y = surf(x, W, H, t, fTime);
+        drops.push({ x: x, y: y, vx: (Math.random() - 0.5) * 80, vy: -(120 + Math.random() * 260) * (0.5 + amp), r: 2 + Math.random() * 4.5, c: Math.random() < 0.75 ? "111,224,163" : "255,210,122" });
+      }
+      fctx.shadowColor = "rgba(111,224,163,.8)"; fctx.shadowBlur = 12;
+      drops = drops.filter((d) => {
+        d.vy += 620 * dt; d.x += d.vx * dt; d.y += d.vy * dt;
+        if (d.vy > 0 && d.y > surf(d.x, W, H, t, fTime)) return false;   // fell back into the liquid
+        fctx.fillStyle = "rgba(" + d.c + ",.9)"; fctx.beginPath(); fctx.ellipse(d.x, d.y, d.r * 0.8, d.r * (1 + Math.min(Math.abs(d.vy) / 600, 0.8)), 0, 0, Math.PI * 2); fctx.fill();
+        return true;
+      });
+      fctx.shadowBlur = 0;
+    }
+    (function fpLoop(now) { requestAnimationFrame(fpLoop); if (!document.hidden) fpDraw(now); })(performance.now());
+  }
+
+  /* ---------- The split into Book now ----------
+     A slanted cut line sweeps up the screen as #book scrolls in. Below the line: the Book now layer
+     (fixed, so it stays put while the Parent Pass block scrolls away above the line). */
+  const splitBook = document.getElementById("book"), splitLayer = document.getElementById("splitLayer"), splitEdge = document.getElementById("splitEdge");
+  const splitLines = splitEdge ? [...splitEdge.querySelectorAll("line")] : [];
+  let splitT = 0;
+  function updSplit() {
+    if (!splitLayer) return;
+    let t = enterProgress(splitBook);
+    if (reduceMotion) t = t > 0.5 ? 1 : 0;
+    splitT = t;
+    const W = window.innerWidth, H = window.innerHeight, narrow = W < 720;
+    const drop = narrow ? 12 : 30;                         // how much higher the right end of the line is (% of height)
+    const yl = (100 + drop) - (100 + drop) * t, yr = yl - drop;
+    splitLayer.style.visibility = t > 0 ? "visible" : "hidden";
+    splitLayer.style.clipPath = t >= 1 ? "none" : "polygon(0 " + yl + "%, 100% " + yr + "%, 100% 100%, 0 100%)";
+    const push = Math.min(0, splitBook.getBoundingClientRect().bottom - H);   // the footer pushes the layer up at the end
+    splitLayer.style.transform = push ? "translateY(" + push + "px)" : "";
+    splitLayer.classList.toggle("full", t > 0.9);
+    splitLayer.classList.toggle("landed", t > 0.78);
+    const edgeOn = t > 0 && t < 1;
+    splitEdge.style.visibility = edgeOn ? "visible" : "hidden";
+    if (edgeOn) splitLines.forEach((l) => {
+      l.setAttribute("x1", -20); l.setAttribute("y1", yl / 100 * H + (yl - yr) / 100 * H * 20 / W);
+      l.setAttribute("x2", W + 20); l.setAttribute("y2", yr / 100 * H - (yl - yr) / 100 * H * 20 / W);
+    });
+    if (window.RopeUI) window.RopeUI.splitT = t;
+  }
+  let splitTick = false;
+  const splitReq = () => { if (splitTick) return; splitTick = true; requestAnimationFrame(() => { splitTick = false; updSplit(); }); };
+  window.addEventListener("scroll", splitReq, { passive: true });
+  window.addEventListener("resize", splitReq);
+  setTimeout(updSplit, 0);
+
+  /* Book now's own effect: light streaks rushing out of the middle (warp), fast while the split happens, then cruising */
+  const warp = document.getElementById("warp");
+  if (warp && !reduceMotion) {
+    const wctx = warp.getContext("2d"), COLS = ["255,244,222", "255,210,122", "238,49,36", "255,138,61"];
+    const S = (window.innerWidth < 720 ? 160 : 320), stars = [];
+    for (let i = 0; i < S; i++) stars.push({ x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: Math.random(), c: COLS[i % 4] });
+    let wLast = performance.now(), wSpeed = 0.2;
+    (function warpFrame(now) {
+      requestAnimationFrame(warpFrame);
+      const dt = Math.min((now - wLast) / 1000, 0.05); wLast = now;
+      if (splitT <= 0 || document.hidden) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5), W = warp.clientWidth, H = warp.clientHeight;
+      if (warp.width !== Math.round(W * dpr) || warp.height !== Math.round(H * dpr)) { warp.width = Math.round(W * dpr); warp.height = Math.round(H * dpr); }
+      wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      wctx.fillStyle = "rgba(6,4,8,0.32)"; wctx.fillRect(0, 0, W, H);           // short trails
+      const target = splitT < 1 ? 1.6 : 0.28;                                   // warp while splitting, cruise after
+      wSpeed += (target - wSpeed) * (1 - Math.pow(0.08, dt));
+      const cx = W / 2, cy = H * 0.52, sc = Math.max(W, H) * 0.42;
+      wctx.lineCap = "round";
+      for (const st of stars) {
+        const pz = st.z; st.z -= wSpeed * dt * 0.5;
+        if (st.z <= 0.02) { st.x = (Math.random() - 0.5) * 2; st.y = (Math.random() - 0.5) * 2; st.z = 1; continue; }
+        const x1 = cx + st.x / pz * sc, y1 = cy + st.y / pz * sc, x2 = cx + st.x / st.z * sc, y2 = cy + st.y / st.z * sc;
+        const a = Math.min(1, (1 - st.z) * 1.4);
+        wctx.strokeStyle = "rgba(" + st.c + "," + a.toFixed(3) + ")"; wctx.lineWidth = (1 - st.z) * 2.6 + 0.4;
+        wctx.beginPath(); wctx.moveTo(x1, y1); wctx.lineTo(x2, y2); wctx.stroke();
+      }
+    })(performance.now());
   }
 
   /* ---------- Parent Pass block: spotlight follows the pointer, card and phone tilt a little ---------- */

@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/rope.css?v=13">
+  <link rel="stylesheet" href="css/rope.css?v=16">
 
   <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free).
        This is for US to count visitors. Visitors never log in or sign up. -->
@@ -116,7 +116,10 @@
     </section>
 
     <!-- 3. Parent Pass -->
-    <section class="pass" id="parent-pass" aria-labelledby="pass-title">
+    <section class="pass split-pass" id="parent-pass" aria-labelledby="pass-title">
+     <!-- Parent Pass lives on its own fixed layer, revealed under a rising liquid surface as you scroll in (js/rope-ui.js) -->
+     <div class="split-layer pass-layer" id="passLayer">
+      <div class="fluid-bg" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="pass-grid">
         <div class="glass pass-copy reveal">
           <p class="mono label-safe">PARENT PASS</p>
@@ -152,19 +155,27 @@
           </div>
         </div>
       </div>
+     </div>
+     <canvas class="fluid-edge" id="fluidEdge" aria-hidden="true"></canvas>
     </section>
 
     <!-- 4. Book now -->
-    <section class="book" id="book" aria-labelledby="book-title">
+    <section class="book split" id="book" aria-labelledby="book-title">
+     <!-- The Book now scene lives on its own fixed layer. As you scroll in, a slanted glowing cut line sweeps
+          up the screen and reveals it below the line (js/rope-ui.js); the rope glitches out above it (js/rope.js). -->
+     <div class="split-layer" id="splitLayer">
+      <canvas class="warp" id="warp" aria-hidden="true"></canvas>
       <!-- Two diagonal banners of glitchy adventure words (filled and animated by js/rope-ui.js) -->
       <div class="tape tape-a" aria-hidden="true"><div class="tape-track" data-words="BUNGEE|FREEFALL|RIVER RAFTING|RAPIDS|PARAGLIDING|ZIPLINE|HOT-AIR BALLOON|CLIFF JUMP|SKYDIVE|KAYAKING"></div></div>
       <div class="tape tape-b" aria-hidden="true"><div class="tape-track" data-words="TREKKING|CAMPING|ZIPLINE|BUNGEE|SCUBA|CANYON SWING|RAFTING|SUNRISE FLIGHT|PARAGLIDING|ROCK CLIMBING"></div></div>
-      <div class="book-inner reveal">
+      <div class="book-inner">
         <p class="mono label">LAST STEP</p>
         <h2 id="book-title">One squad. One adventure.<br><span class="accent">Zero cold feet.</span></h2>
         <a class="btn btn-book" id="bookNow" href="https://www.bucketlistt.com/?utm_source=thenextbet&amp;utm_medium=webapp&amp;utm_campaign=gods_fav&amp;utm_content=site_booknow" target="_blank" rel="noopener" data-out="site_booknow">Book now on bucketlistt ↗</a>
         <p class="book-note">Opens bucketlistt.com · verified adventure operators</p>
       </div>
+     </div>
+     <svg class="split-edge" id="splitEdge" aria-hidden="true"><line class="se-c"/><line class="se-r"/><line class="se-glow"/><line class="se-main"/></svg>
     </section>
   </main>
 
@@ -176,7 +187,7 @@
   <!-- Our code: data → tracking → page UI (works without 3D) → 3D scene (module) -->
   <script src="js/data.js?v=6"></script>
   <script src="js/track.js"></script>
-  <script src="js/rope-ui.js?v=11"></script>
-  <script type="module" src="js/rope.js?v=12"></script>
+  <script src="js/rope-ui.js?v=14"></script>
+  <script type="module" src="js/rope.js?v=13"></script>
 </body>
 </html>
