@@ -72,6 +72,8 @@
     track(name);
     // Same-page anchors (#adventures) and new-tab clicks don't need the delay.
     if (!href || href.charAt(0) === "#" || e.metaKey || e.ctrlKey || link.target === "_blank") return;
+    // The homepage zooms into the card first and opens the page itself.
+    if (link.hasAttribute("data-zoom") && document.body.classList.contains("has-3d")) return;
     e.preventDefault();
     setTimeout(function () { window.location.href = href; }, 160);
   });
