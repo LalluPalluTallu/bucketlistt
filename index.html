@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/rope.css?v=16">
+  <link rel="stylesheet" href="css/rope.css?v=18">
 
   <!-- Analytics: replace YOUR-CODE with your GoatCounter code (goatcounter.com, free).
        This is for US to count visitors. Visitors never log in or sign up. -->
@@ -120,42 +120,69 @@
      <!-- Parent Pass lives on its own fixed layer, revealed under a rising liquid surface as you scroll in (js/rope-ui.js) -->
      <div class="split-layer pass-layer" id="passLayer">
       <div class="fluid-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="pass-grid">
-        <div class="glass pass-copy reveal">
+      <div class="pass-grid pp">
+        <header class="pp-head reveal">
           <p class="mono label-safe">PARENT PASS</p>
           <h2 id="pass-title">Mummy won't allow? Send her a <span class="pp-shine">Parent Pass.</span></h2>
-          <ol class="steps">
-            <li><span class="step-icon" aria-hidden="true">🫣</span><div><b>Tap what's worrying you</b><span>Safety, parents, "I'll be the only girl".</span></div></li>
-            <li><span class="step-icon" aria-hidden="true">🪪</span><div><b>Get a clean card</b><span>The plan + safety facts, in words parents trust.</span></div></li>
-            <li><span class="step-icon" aria-hidden="true">✅</span><div><b>Send it to Mummy/Papa on WhatsApp</b><span>They tap "Allowed ✅". You tell the squad you're in.</span></div></li>
-          </ol>
-          <a class="btn btn-safe btn-shine" href="parent-pass.html" data-track="cta_parent_pass_block">Make my Parent Pass 🔓</a>
-        </div>
-
-        <div class="phone reveal" aria-hidden="true">
-          <div class="phone-notch"></div>
-          <div class="chat-head"><span class="avatar">M</span><div><b>Mummy 💛</b><small>online</small></div></div>
-          <div class="chat">
-            <div class="bubble out pass-card">
-              <div class="pc-top">🎟️ PARENT PASS</div>
-              <div class="pc-title">Rafting in Rishikesh</div>
-              <ul>
-                <li>✔ Verified adventure operator</li>
-                <li>✔ Going with the squad (6 friends)</li>
-                <li>✔ Full plan inside</li>
-              </ul>
-              <div class="pc-btn">Tap to read →</div>
-              <span class="ticks">✓✓</span>
-            </div>
-            <div class="reply-slot">
-              <div class="bubble in typing"><i></i><i></i><i></i></div>
-              <div class="bubble in reply">Allowed ✅ Dhyan rakhna 😘</div>
-              <span class="heart h1">💛</span><span class="heart h2">💚</span><span class="heart h3">💛</span>
-            </div>
-          </div>
+          <p class="pp-sub">5 questions every parent asks. 5 straight answers. Tap a question to play the answer.</p>
+        </header>
+        <ol class="pq-list reveal">
+          <li class="pq" data-q="1" style="--i:0">
+            <p class="bubble in pq-ask"><span class="pq-who">Mummy</span>Trip to achi h par paise kitne lage ge?</p>
+            <button class="pq-reel" type="button" aria-label="Play answer 1: Trip to achi h par paise kitne lage ge?">
+              <video src="assets/parent/q1.mp4?v=2" poster="assets/parent/q1.jpg?v=2" playsinline preload="none"></video>
+              <span class="pq-num mono">01</span><span class="pq-play" aria-hidden="true"></span><span class="pq-bar"><i></i></span>
+            </button>
+            <blockquote class="pq-quote"><p>“No hassles. No hidden costs. Just an adventure.”</p><a href="https://www.bucketlistt.com/?utm_source=thenextbet&amp;utm_medium=webapp&amp;utm_campaign=gods_fav&amp;utm_content=pp_q1_quote" target="_blank" rel="noopener" data-out="pp_q1_quote">— bucketlistt.com ↗</a></blockquote>
+            <a class="pq-more" href="#orbit" data-track="pp_q1_price">Pick an adventure to see its price ↑</a>
+            <button class="pq-send mono" type="button" data-q="1">Send this answer 📲</button>
+          </li>
+          <li class="pq" data-q="2" style="--i:1">
+            <p class="bubble in pq-ask"><span class="pq-who">Mummy</span>Itne thrilling activities, safety ka dhyan kon rakhe ga?</p>
+            <button class="pq-reel" type="button" aria-label="Play answer 2: Itne thrilling activities, safety ka dhyan kon rakhe ga?">
+              <video src="assets/parent/q2.mp4?v=2" poster="assets/parent/q2.jpg?v=2" playsinline preload="none"></video>
+              <span class="pq-num mono">02</span><span class="pq-play" aria-hidden="true"></span><span class="pq-bar"><i></i></span>
+            </button>
+            <blockquote class="pq-quote"><p>“Your safety is our priority.”</p><a href="https://www.bucketlistt.com/safety-guidelines?utm_source=thenextbet&amp;utm_medium=webapp&amp;utm_campaign=gods_fav&amp;utm_content=pp_q2_quote" target="_blank" rel="noopener" data-out="pp_q2_quote">— Bucketlistt safety guidelines ↗</a></blockquote>
+            
+            <button class="pq-send mono" type="button" data-q="2">Send this answer 📲</button>
+          </li>
+          <li class="pq" data-q="3" style="--i:2">
+            <p class="bubble in pq-ask"><span class="pq-who">Mummy</span>Jha tum jaa rhe ho vo location to thik h na?</p>
+            <button class="pq-reel" type="button" aria-label="Play answer 3: Jha tum jaa rhe ho vo location to thik h na?">
+              <video src="assets/parent/q3.mp4?v=2" poster="assets/parent/q3.jpg?v=2" playsinline preload="none"></video>
+              <span class="pq-num mono">03</span><span class="pq-play" aria-hidden="true"></span><span class="pq-bar"><i></i></span>
+            </button>
+            <blockquote class="pq-quote"><p>“Select verified operators with good reviews and certifications”</p><a href="https://www.bucketlistt.com/safety-guidelines?utm_source=thenextbet&amp;utm_medium=webapp&amp;utm_campaign=gods_fav&amp;utm_content=pp_q3_quote" target="_blank" rel="noopener" data-out="pp_q3_quote">— Bucketlistt safety guidelines ↗</a></blockquote>
+            
+            <button class="pq-send mono" type="button" data-q="3">Send this answer 📲</button>
+          </li>
+          <li class="pq" data-q="4" style="--i:3">
+            <p class="bubble in pq-ask"><span class="pq-who">Mummy</span>Kiss k sath ja rhe ho?</p>
+            <button class="pq-reel" type="button" aria-label="Play answer 4: Kiss k sath ja rhe ho?">
+              <video src="assets/parent/q4.mp4?v=2" poster="assets/parent/q4.jpg?v=2" playsinline preload="none"></video>
+              <span class="pq-num mono">04</span><span class="pq-play" aria-hidden="true"></span><span class="pq-bar"><i></i></span>
+            </button>
+            <blockquote class="pq-quote"><p>“Follow guide instructions at all times”</p><a href="https://www.bucketlistt.com/safety-guidelines?utm_source=thenextbet&amp;utm_medium=webapp&amp;utm_campaign=gods_fav&amp;utm_content=pp_q4_quote" target="_blank" rel="noopener" data-out="pp_q4_quote">— Bucketlistt safety guidelines ↗</a></blockquote>
+            
+            <button class="pq-send mono" type="button" data-q="4">Send this answer 📲</button>
+          </li>
+          <li class="pq" data-q="5" style="--i:4">
+            <p class="bubble in pq-ask"><span class="pq-who">Mummy</span>Abhi he kyu? Kabhi baad me chle jana</p>
+            <button class="pq-reel" type="button" aria-label="Play answer 5: Abhi he kyu? Kabhi baad me chle jana">
+              <video src="assets/parent/q5.mp4?v=2" poster="assets/parent/q5.jpg?v=2" playsinline preload="none"></video>
+              <span class="pq-num mono">05</span><span class="pq-play" aria-hidden="true"></span><span class="pq-bar"><i></i></span>
+            </button>
+            <blockquote class="pq-quote pq-quote-link"><a href="https://www.bucketlistt.com/safety-guidelines?utm_source=thenextbet&amp;utm_medium=webapp&amp;utm_campaign=gods_fav&amp;utm_content=pp_q5_quote" target="_blank" rel="noopener" data-out="pp_q5_quote">Read Bucketlistt's full safety guidelines ↗</a></blockquote>
+            
+            <button class="pq-send mono" type="button" data-q="5">Send this answer 📲</button>
+          </li>
+        </ol>
+        <div class="pp-foot reveal">
+          <button class="btn btn-safe btn-shine" id="ppSend" type="button" data-track="cta_parent_pass_send">Send all 5 answers to Mummy/Papa 📲</button>
+          <p class="pp-note">Opens WhatsApp with a link back to these answers. No login.</p>
         </div>
       </div>
-     </div>
      <canvas class="fluid-edge" id="fluidEdge" aria-hidden="true"></canvas>
     </section>
 
@@ -187,7 +214,7 @@
   <!-- Our code: data → tracking → page UI (works without 3D) → 3D scene (module) -->
   <script src="js/data.js?v=6"></script>
   <script src="js/track.js"></script>
-  <script src="js/rope-ui.js?v=14"></script>
+  <script src="js/rope-ui.js?v=15"></script>
   <script type="module" src="js/rope.js?v=13"></script>
 </body>
 </html>

@@ -224,10 +224,12 @@
       else audio.volume = clamp(next, 0, 1);
     }, 60);
   }
+  let reelHold = false;                 // a Parent Pass answer is playing: keep the music quiet
   function startMusic() {
+    if (reelHold) return;
     audio.volume = 0;
     const p = audio.play();
-    if (p && p.then) p.then(() => { playing = true; paintSound(); fadeTo(0.35); }).catch(() => { playing = false; paintSound(); });
+    if (p && p.then) p.then(() => { if (reelHold) { audio.pause(); return; } playing = true; paintSound(); fadeTo(0.35); }).catch(() => { playing = false; paintSound(); });
   }
   function stopMusic() { playing = false; paintSound(); fadeTo(0, () => audio.pause()); }
   paintSound();
@@ -417,23 +419,71 @@
     })(performance.now());
   }
 
-  /* ---------- Parent Pass block: spotlight follows the pointer, card and phone tilt a little ---------- */
-  if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
-    const passSec = document.querySelector(".pass"), passCard = document.querySelector(".pass-copy"), passPhone = document.querySelector(".pass .phone");
-    if (passSec && passCard && passPhone) {
-      passSec.addEventListener("pointermove", (e) => {
-        const r = passCard.getBoundingClientRect();
-        passCard.style.setProperty("--mx", (e.clientX - r.left) + "px");
-        passCard.style.setProperty("--my", (e.clientY - r.top) + "px");
-        const nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5;
-        passCard.style.setProperty("--ry", (nx * 4).toFixed(2) + "deg");
-        passCard.style.setProperty("--rx", (-ny * 3).toFixed(2) + "deg");
-        passPhone.style.setProperty("--ry", (nx * 14).toFixed(2) + "deg");
-        passPhone.style.setProperty("--rx", (-ny * 10).toFixed(2) + "deg");
-      }, { passive: true });
-      passSec.addEventListener("pointerleave", () => {
-        ["--rx", "--ry"].forEach((k) => { passCard.style.setProperty(k, "0deg"); passPhone.style.setProperty(k, "0deg"); });
-      });
+  /* ---------- Parent Pass: 5 parent questions, each answered by a vertical reel ----------
+     Tap a question (or its reel) to play that answer with sound; the others pause and dim.
+     The background music fades out while an answer plays and comes back after. */
+  const pqItems = [...document.querySelectorAll(".pq")], pqList = document.querySelector(".pq-list");
+  if (pqItems.length) {
+    let musicWasOn = false;
+    const vidOf = (li) => li.querySelector("video");
+    function pqStopAll(except) {
+      pqItems.forEach((li) => { if (li !== except) { vidOf(li).pause(); li.classList.remove("on"); } });
+    }
+    function pqRefresh() {
+      const any = pqItems.some((li) => !vidOf(li).paused);
+      pqList.classList.toggle("has-on", any);
+      if (!any) reelHold = false;
+      if (!any && musicWasOn) { musicWasOn = false; if (wantSound) startMusic(); }
+    }
+    function pqToggle(li) {
+      const v = vidOf(li);
+      if (!v.paused) { v.pause(); return; }
+      pqStopAll(li);
+      reelHold = true;
+      if (playing || !audio.paused) { musicWasOn = true; stopMusic(); }
+      v.muted = false; v.currentTime = v.ended ? 0 : v.currentTime;
+      li.classList.add("on");
+      v.play().catch(() => { li.classList.remove("on"); pqRefresh(); });
+      track("pp_play_q" + li.dataset.q);
+      if (pqList.scrollWidth > pqList.clientWidth + 4) li.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest", inline: "center" });
+    }
+    pqItems.forEach((li) => {
+      const v = vidOf(li), bar = li.querySelector(".pq-bar i");
+      li.querySelector(".pq-reel").addEventListener("click", () => pqToggle(li));
+      li.querySelector(".pq-ask").addEventListener("click", () => pqToggle(li));
+      v.addEventListener("play", () => { li.classList.add("playing"); pqRefresh(); });
+      v.addEventListener("pause", () => { li.classList.remove("playing"); pqRefresh(); });
+      v.addEventListener("ended", () => { li.classList.remove("on"); bar.style.transform = "scaleX(0)"; });
+      v.addEventListener("timeupdate", () => { if (v.duration) bar.style.transform = "scaleX(" + (v.currentTime / v.duration).toFixed(4) + ")"; });
+      li.querySelector(".pq-send").addEventListener("click", () => ppShare(li.dataset.q, li.querySelector(".pq-ask").lastChild.textContent.trim()));
+    });
+    // stop the answers once Parent Pass leaves the screen (back up to the adventures, or on to Book now)
+    window.addEventListener("scroll", () => {
+      const r = fpSec.getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.4 || r.bottom < window.innerHeight * 0.5) { if (pqItems.some((li) => !vidOf(li).paused)) pqStopAll(null); }
+    }, { passive: true });
+
+    // Send to Mummy/Papa on WhatsApp: a link back to this section (?pp=N opens on that answer)
+    async function ppShare(q, question) {
+      const base = (typeof SITE_URL === "string" && SITE_URL.indexOf("YOUR-SITE") === -1) ? SITE_URL : location.origin + location.pathname;
+      const url = base + (base.indexOf("?") === -1 ? "?" : "&") + "ref=parent_pass" + (q ? "&pp=" + q : "") + "#parent-pass";
+      const text = q ? "Mummy, aapka sawaal: \"" + question + "\" Iska jawab ye raha 👇" : "Mummy/Papa, aapke saare sawaalon ke jawab yahan hain 🙏 Ek baar dekh lo 👇";
+      if (navigator.share) {
+        try { await navigator.share({ title: "Parent Pass", text: text, url: url }); track("pp_share_native_" + (q || "all")); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      track("pp_share_whatsapp_" + (q || "all"));
+      window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank", "noopener");
+    }
+    const ppSend = document.getElementById("ppSend");
+    if (ppSend) ppSend.addEventListener("click", () => ppShare(null));
+
+    // Opened from a shared link with ?pp=N: highlight that answer (and bring it into view on phones)
+    const want = parseInt(new URLSearchParams(location.search).get("pp"), 10);
+    const pick = pqItems[want - 1];
+    if (pick) {
+      pick.classList.add("pick");
+      setTimeout(() => { if (pqList.scrollWidth > pqList.clientWidth + 4) pqList.scrollLeft = pick.offsetLeft - (pqList.clientWidth - pick.offsetWidth) / 2; }, 600);
     }
   }
 
