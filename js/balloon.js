@@ -12,9 +12,9 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 /* ---------- Facts (each checked against its source page) ---------- */
 const FACTS = [
-  { h: "A SHEEP, A DUCK, A ROOSTER", t: "The first passengers, on 19 September 1783: a sheep called Montauciel (\"climb-to-the-sky\"), a duck and a rooster.", src: "https://en.wikipedia.org/wiki/Montgolfier_brothers", by: "Wikipedia" },
-  { h: "AN INDIAN HOLDS THE RECORD", t: "In 2005 Vijaypat Singhania flew a hot-air balloon to 21,027 m, the world altitude record.", src: "https://en.wikipedia.org/wiki/Vijaypat_Singhania", by: "Wikipedia" },
-  { h: "THERE'S NO STEERING WHEEL", t: "Pilots can't steer. They climb or sink to catch winds blowing in different directions, so no two flights take the same route.", src: "https://en.wikipedia.org/wiki/Hot_air_balloon", by: "Wikipedia" },
+  { h: "SUNRISE ONLY", t: "The Jaipur flight is a sunrise flight. Sleep through the alarm and the sky goes up without you.", src: "https://www.bucketlistt.com/jaipur/hot-air-balloon-jaipur/hot-air-balloon-indian-adult", by: "bucketlistt" },
+  { h: "THIS ROUTE NEVER REPEATS", t: "The balloon follows the wind, so every flight takes a different route. Nobody will ever fly yours again.", src: "https://www.bucketlistt.com/jaipur/hot-air-balloon-jaipur/hot-air-balloon-indian-adult", by: "bucketlistt" },
+  { h: "THE WIND DECIDES", t: "Every flight depends on the weather, and windy days often get cancelled. A clear morning is not a given.", src: "https://www.stayvista.com/blog/6-best-hot-air-balloon-ride-locations-in-india-2026/", by: "StayVista" },
 ];
 
 const $ = (s) => document.querySelector(s);

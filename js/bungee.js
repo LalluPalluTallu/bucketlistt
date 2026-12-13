@@ -12,9 +12,9 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 /* ---------- Facts (each checked against its source page) ---------- */
 const FACTS = [
-  { h: "109 METRES, THEN SPLASH", t: "Splash Bungy in Shivpuri, Rishikesh drops 109 m. On its 85 m jump, your feet skim the water.", src: "https://www.bucketlistt.com/bungee-jumping-in-rishikesh", by: "bucketlistt" },
-  { h: "ISLANDERS DID IT FIRST", t: "On Pentecost Island in Vanuatu, men dive off 20–30 m wooden towers with vines tied to their ankles.", src: "https://en.wikipedia.org/wiki/Nanggol", by: "Wikipedia" },
-  { h: "APRIL FOOLS' DAY, 1979", t: "The first modern bungee jump: 1 April 1979, 76 m off Bristol's Clifton Suspension Bridge.", src: "https://www.guinnessworldrecords.com/world-records/767684-first-bungee-jump", by: "Guinness World Records" },
+  { h: "2 SECONDS. THAT'S ALL YOU GET.", t: "About 2 seconds of freefall, and most jumpers say everything slows down. Then it's over, and you want it back.", src: "https://www.bucketlistt.com/bungee-jumping-in-rishikesh", by: "bucketlistt" },
+  { h: "MONSOON = NO JUMPS", t: "July to mid-September is a straight no: most operators shut down in the heavy rain. Miss the window and you wait.", src: "https://www.bucketlistt.com/bungee-jumping-in-rishikesh", by: "bucketlistt" },
+  { h: "SUNDAYS FILL UP", t: "Sunday is one of the busiest bungee days in Rishikesh, especially in peak season. Others are already in the queue.", src: "https://www.bucketlistt.com/bungee-jumping-in-rishikesh", by: "bucketlistt" },
 ];
 
 const $ = (s) => document.querySelector(s);

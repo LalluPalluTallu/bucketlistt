@@ -12,9 +12,9 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 /* ---------- Facts (each checked against its source page) ---------- */
 const FACTS = [
-  { h: "TAKE-OFF AT 7,000 FEET", t: "The Mussoorie flights launch from 6,700 to 7,000 ft, and it's a tandem, so a certified pilot does the flying.", src: "https://www.bucketlistt.com/mussoorie/paragliding-with-skywing-adventure/paragliding-short-fly-1-3-mins", by: "bucketlistt" },
-  { h: "NAMED AFTER A FRENCH SLOPE", t: "In 1978 three friends ran off a slope in Mieussy, France. The sport got its first name, parapente: \"pente\" is French for slope.", src: "https://en.wikipedia.org/wiki/Paragliding", by: "Wikipedia" },
-  { h: "609.9 KM. ONE FLIGHT.", t: "The world record for free distance: Sebastien Kayrouz flew a paraglider 609.9 km across Texas in 2021, with no engine.", src: "https://en.wikipedia.org/wiki/Paragliding", by: "Wikipedia" },
+  { h: "1 TO 3 MINUTES. BLINK, IT'S GONE.", t: "The Mussoorie short fly launches from 6,700–7,000 ft and lasts just 1 to 3 minutes in the air.", src: "https://www.bucketlistt.com/mussoorie/paragliding-with-skywing-adventure/paragliding-short-fly-1-3-mins", by: "bucketlistt" },
+  { h: "THE WIND SAYS WHEN", t: "Flights get delayed, rescheduled or cancelled if the wind or weather isn't right. You fly when the sky says yes.", src: "https://www.bucketlistt.com/tehri/tehri-water-sports/paragliding", by: "bucketlistt" },
+  { h: "OVER INDIA'S TALLEST DAM", t: "At Tehri you glide over Tehri Lake, held back by the tallest dam in India: 260.5 m.", src: "https://en.wikipedia.org/wiki/Tehri_Dam", by: "Wikipedia" },
 ];
 
 const $ = (s) => document.querySelector(s);

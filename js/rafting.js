@@ -12,9 +12,9 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 /* ---------- Facts (each checked against its source page) ---------- */
 const FACTS = [
-  { h: "ROLLER COASTER. GOLF COURSE. CLUB HOUSE.", t: "Not a theme park: those are Grade III rapids on the 16 km Shivpuri to NIM Beach run on the Ganga.", src: "https://www.bucketlistt.com/rishikesh/river-rafting/16-km-river-rafting-with-video", by: "bucketlistt" },
-  { h: "CAN'T SWIM? STILL IN.", t: "No experience or swimming needed. You get a life jacket, helmet, certified guide and a safety kayaker on every trip.", src: "https://www.bucketlistt.com/rishikesh/river-rafting/16-km-river-rafting-with-video", by: "bucketlistt" },
-  { h: "THEY CALLED IT THE MAD RIVER", t: "The first recorded attempt to raft Wyoming's Snake River, in 1811, went so badly the river got nicknamed the \"Mad River\".", src: "https://en.wikipedia.org/wiki/Rafting", by: "Wikipedia" },
+  { h: "THE CUT-OFF IS 55", t: "The 16 km run takes riders aged 14 to 55 only. Every birthday is one fewer summer on the Ganga.", src: "https://www.bucketlistt.com/rishikesh/river-rafting/16-km-river-rafting-with-video", by: "bucketlistt" },
+  { h: "CAN'T SWIM? NO EXCUSE.", t: "No swimming needed on the 9, 16, 25 or 35 km runs. The floating jacket is enough.", src: "https://www.bucketlistt.com/river-rafting", by: "bucketlistt" },
+  { h: "PICS OR IT DIDN'T HAPPEN", t: "2 to 2.5 hours on the river, with GoPro photos and video of your raft included. Your squad's story, on camera.", src: "https://www.bucketlistt.com/rishikesh/river-rafting/16-km-river-rafting-with-video", by: "bucketlistt" },
 ];
 
 const $ = (s) => document.querySelector(s);

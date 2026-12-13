@@ -12,9 +12,9 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 /* ---------- Facts (each checked against its source page) ---------- */
 const FACTS = [
-  { h: "800 METRES OVER THE GANGA", t: "The Rishikesh line runs 800 m right across the river. You get 30 minutes of briefing for a ride that lasts a few seconds.", src: "https://www.bucketlistt.com/rishikesh/zip-line-over-ganga/zipline-over-ganga-800m", by: "bucketlistt" },
-  { h: "ZIPPED OVER THE BERLIN WALL", t: "In 1983 Holger Bethke used an improvised zipline to get over the Berlin Wall and escape East Germany.", src: "https://en.wikipedia.org/wiki/Zip_line", by: "Wikipedia" },
-  { h: "106 AND STILL SENDING IT", t: "On his 106th birthday in 2018, Jack Reynolds became the oldest person ever to ride a zip line.", src: "https://en.wikipedia.org/wiki/Zip_line", by: "Wikipedia" },
+  { h: "10,000+ HAVE ALREADY CROSSED", t: "More than 10,000 rides done across the Ganga on this 800 m line. They have the story. Do you?", src: "https://www.bucketlistt.com/rishikesh/zip-line-over-ganga/zipline-over-ganga-800m", by: "bucketlistt" },
+  { h: "30 MINUTES OF PREP. SECONDS OF FLIGHT.", t: "You train and get briefed for 30 minutes, and then the ride lasts only a few seconds.", src: "https://www.bucketlistt.com/rishikesh/zip-line-over-ganga/zipline-over-ganga-800m", by: "bucketlistt" },
+  { h: "MONSOON CAN SHUT IT", t: "From July to September, rides may be suspended for the weather. October to June is your window.", src: "https://www.bucketlistt.com/rishikesh/zip-line-over-ganga/zipline-over-ganga-800m", by: "bucketlistt" },
 ];
 
 const $ = (s) => document.querySelector(s);
